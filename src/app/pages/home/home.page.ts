@@ -27,9 +27,10 @@ export class HomePage implements OnInit {
     const cameraPreviewOptions: CameraPreviewOptions = {
       position: 'rear',
       width: window.screen.width,
-      height: 350,
+      height: 300,
       parent: "content",
       toBack: false,
+      y: 56,
       enableHighResolution: true
     };
     CameraPreview.start(cameraPreviewOptions)
@@ -37,9 +38,9 @@ export class HomePage implements OnInit {
 
   async recVid(){
     CameraPreview.stop();
-    let res = await this.camera.recordVid();
+    let res = await this.camera.recordVid(3);
     if(res){
-      this.general.goToPagewithParam('forms', JSON.stringify(res))
+      this.general.goToPagewithParam('tabs/forms', JSON.stringify(res))
     }
   }
 

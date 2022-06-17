@@ -12,7 +12,6 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 
 import { MediaCapture } from '@awesome-cordova-plugins/media-capture/ngx';
-;
 
 @NgModule({
   declarations: [AppComponent],

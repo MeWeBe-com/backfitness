@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Filesystem, Directory } from '@capacitor/filesystem';
+import { SwiperComponent } from "swiper/angular";
+
+// import Swiper core and required modules
+import SwiperCore, { Pagination } from "swiper";
+SwiperCore.use([Pagination]);
 
 @Component({
   selector: 'app-forms',
@@ -10,7 +15,7 @@ import { Filesystem, Directory } from '@capacitor/filesystem';
 export class FormsPage implements OnInit {
   
   videoData:any;
-  playVideo:any = "";
+  playVideos = [];
 
   constructor(
     private aroute: ActivatedRoute
@@ -20,7 +25,9 @@ export class FormsPage implements OnInit {
     this.aroute.params.subscribe((params: any) => {
       if (params) {
         this.videoData = JSON.parse(params.data);
-        this.getVideoUrl(this.videoData[0].fullPath)
+        this.videoData.map((v)=>{
+          this.getVideoUrl(v.fullPath);
+        })
       }
     });
   }
@@ -29,7 +36,8 @@ export class FormsPage implements OnInit {
     const file = await Filesystem.readFile({
       path: fullPath,
     });
-    this.playVideo =  `data:video/mp4;base64,${file.data}`;
+    let res = `data:video/mp4;base64,${file.data}`;
+    this.playVideos.push({url: res});
   }
 
 

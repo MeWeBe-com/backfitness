@@ -6,8 +6,12 @@
 
 <ion-content>
 
-  <div class="vid ion-padding">
-    <video [src]="playVideo" controls *ngIf="playVideo != ''"></video>
+  <div class="vid ion-padding" *ngIf="playVideos.length != 0">
+    <swiper class="mySwiper" [pagination]="true" >
+      <ng-template swiperSlide *ngFor="let vid of playVideos">
+        <video [src]="vid.url" controls ></video>
+      </ng-template>
+    </swiper>
   </div>
 
 

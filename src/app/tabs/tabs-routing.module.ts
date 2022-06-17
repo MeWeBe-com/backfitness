@@ -16,6 +16,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/forms/forms.module').then(m => m.FormsPageModule)
       },
       {
+        path: 'history',
+        loadChildren: () => import('../pages/history/history.module').then(m => m.HistoryPageModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'
@@ -32,4 +36,4 @@ const routes: Routes = [
 @NgModule({
   imports: [RouterModule.forChild(routes)],
 })
-export class TabsPageRoutingModule {}
+export class TabsPageRoutingModule { }
