@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Insert Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="vid ion-padding">
+    <video [src]="playVideo" controls *ngIf="playVideo != ''"></video>
+  </div>
+
+
+  <div class="ion-padding">
+    <form>
+      <ion-item>
+        <ion-label position="floating">Name</ion-label>
+        <ion-input></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Weight</ion-label>
+        <ion-input type="number"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Gender</ion-label>
+        <ion-select placeholder="Select One">
+          <ion-select-option value="f">Female</ion-select-option>
+          <ion-select-option value="m">Male</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Age Range</ion-label>
+        <ion-range min="18" max="50" dualKnobs="true" step="1" snaps="true">
+          <ion-label slot="start">18</ion-label>
+          <ion-label slot="end">50</ion-label>
+        </ion-range>
+      </ion-item>
+
+      <ion-list>
+        <ion-radio-group value="biff">
+          <ion-list-header>
+            <ion-label>Select Person Type</ion-label>
+          </ion-list-header>
+
+          <ion-item>
+            <ion-label>Adult</ion-label>
+            <ion-radio slot="end" value="biff"></ion-radio>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Child</ion-label>
+            <ion-radio slot="end" value="griff"></ion-radio>
+          </ion-item>
+
+        </ion-radio-group>
+      </ion-list>
+
+      <ion-list>
+        <ion-radio-group value="biff">
+          <ion-list-header>
+            <ion-label>Any Disability</ion-label>
+          </ion-list-header>
+
+          <ion-item>
+            <ion-label>Yes</ion-label>
+            <ion-radio slot="end" value="biff"></ion-radio>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>No</ion-label>
+            <ion-radio slot="end" value="griff"></ion-radio>
+          </ion-item>
+
+        </ion-radio-group>
+      </ion-list>
+
+      <ion-list>
+        <ion-list-header>
+          <ion-label>Tick Disabilities</ion-label>
+        </ion-list-header>
+
+        <ion-item>
+          <ion-label>Asthema</ion-label>
+          <ion-checkbox slot="end"></ion-checkbox>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Eye Sight Issue</ion-label>
+          <ion-checkbox slot="end"></ion-checkbox>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Cancer</ion-label>
+          <ion-checkbox slot="end"></ion-checkbox>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>HIV+</ion-label>
+          <ion-checkbox slot="end"></ion-checkbox>
+        </ion-item>
+
+      </ion-list>
+
+      <ion-item>
+        <ion-label position="floating">Details</ion-label>
+        <ion-textarea rows="4"></ion-textarea>
+      </ion-item>
+      
+      <ion-button expand="block">
+        Submit
+      </ion-button>
+
+    </form>
+  </div>
+</ion-content>

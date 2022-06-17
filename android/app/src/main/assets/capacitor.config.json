@@ -1,0 +1,6 @@
+{
+	"appId": "io.ionic.starter",
+	"appName": "assessmentapp",
+	"webDir": "www",
+	"bundledWebRuntime": false
+}
