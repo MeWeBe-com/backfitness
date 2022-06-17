@@ -20,6 +20,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/history/history.module').then(m => m.HistoryPageModule)
       },
       {
+        path: 'historydetails',
+        loadChildren: () => import('../pages/historydetails/historydetails.module').then( m => m.HistorydetailsPageModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'
