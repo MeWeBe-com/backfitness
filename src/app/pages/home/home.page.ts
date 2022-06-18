@@ -32,7 +32,6 @@ export class HomePage implements OnInit {
         for(let i = 0; i < 50; i++){
           console.log(i)
         }
-        
         BackgroundTask.finish({ taskId });
       });
     });
