@@ -1,0 +1,17 @@
+.data{
+    margin-bottom: 20px;   
+    ion-card{
+        h3{
+            margin: 0 0 20px 0;
+        }
+        box-shadow: 0 0 6px -3px var(--ion-color-dark);
+        .details{
+            div{
+                width: 32%;
+                text-align: center;
+                border-radius: 10px;
+                box-shadow: 0 0 8px -3px var(--ion-color-dark);
+            }
+        }
+    }
+}

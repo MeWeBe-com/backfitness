@@ -8,12 +8,23 @@
 
 <ion-content>
   <div class="data ion-padding">
-    <div>
-      <p>Company: Apple inc.</p>
-      <p>Project: AI Videos</p>
-      <p>Section: Mobility</p>
-      <p>You can capture 3 videos with Sensor data.</p>
-    </div>
+    <ion-card mode="ios" class="ion-no-margin ion-padding">
+      <h3>Apple Inc.</h3>
+      <div class="d-flex justify-content-between details">
+        <div>
+          <h5>Project</h5>
+          <p>Alpha Project</p>
+        </div>
+        <div>
+          <h5>Section</h5>
+          <p>Beta Section</p>
+        </div>
+        <div>
+          <h5>Videos</h5>
+          <p>50</p>
+        </div>
+      </div>
+    </ion-card>
   </div>
   <ion-fab vertical="bottom" horizontal="center" slot="fixed">
     <ion-fab-button (click)="recVid()">
