@@ -6,10 +6,10 @@
 
 <ion-content>
 
-  <div class="vid ion-padding" *ngIf="playVideos.length != 0">
+  <div class="vid" *ngIf="playVideos.length != 0">
     <swiper class="mySwiper" [pagination]="true" >
       <ng-template swiperSlide *ngFor="let vid of playVideos">
-        <video [src]="vid.url" controls ></video>
+        <plyr style="display: block; width: 100%; height: 300px;" [plyrPlaysInline]="true" [plyrSources]="vid.url" (plyrInit)="player = $event"></plyr>
       </ng-template>
     </swiper>
   </div>

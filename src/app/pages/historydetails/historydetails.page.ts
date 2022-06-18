@@ -1,10 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { SwiperComponent } from "swiper/angular";
-
-// import Swiper core and required modules
 import SwiperCore, { Pagination } from "swiper";
+
+import { PlyrComponent } from 'ngx-plyr';
+import * as Plyr from 'plyr';
+
+
 SwiperCore.use([Pagination]);
 
 @Component({
@@ -13,7 +16,8 @@ SwiperCore.use([Pagination]);
   styleUrls: ['./historydetails.page.scss'],
 })
 export class HistorydetailsPage implements OnInit {
-
+  @ViewChild(PlyrComponent, { static: true }) plyr: PlyrComponent;
+  
   videoData:any;
   playVideos = [];
 

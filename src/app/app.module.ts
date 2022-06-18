@@ -12,6 +12,7 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 
 import { MediaCapture } from '@awesome-cordova-plugins/media-capture/ngx';
+import { PlyrModule } from 'ngx-plyr';
 
 @NgModule({
   declarations: [AppComponent],
@@ -19,6 +20,7 @@ import { MediaCapture } from '@awesome-cordova-plugins/media-capture/ngx';
     BrowserModule,
     IonicModule.forRoot(),
     AppRoutingModule,
+    PlyrModule,
     FormsModule,
     HttpClientModule,
     ReactiveFormsModule

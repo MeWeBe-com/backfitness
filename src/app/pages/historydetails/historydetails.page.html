@@ -9,11 +9,11 @@
   <div class="vid ion-padding">
     <swiper class="mySwiper" [pagination]="true" >
       <ng-template swiperSlide>
-        <video src="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" controls ></video>
+        <plyr style="display: block; width: 100%; height: 300px;" [plyrPlaysInline]="true" [plyrSources]="'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'" (plyrInit)="player = $event"></plyr>
       </ng-template>
 
       <ng-template swiperSlide>
-        <video src="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" controls ></video>
+        <plyr style="display: block; width: 100%; height: 300px;" [plyrPlaysInline]="true" [plyrSources]="'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'" (plyrInit)="player = $event"></plyr>
       </ng-template>
     </swiper>
   </div>

@@ -1,11 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Filesystem, Directory } from '@capacitor/filesystem';
+
+import { PlyrComponent } from 'ngx-plyr';
+import * as Plyr from 'plyr';
+
 import { SwiperComponent } from "swiper/angular";
 
 // import Swiper core and required modules
 import SwiperCore, { Pagination } from "swiper";
 SwiperCore.use([Pagination]);
+
 
 @Component({
   selector: 'app-forms',
@@ -13,7 +18,8 @@ SwiperCore.use([Pagination]);
   styleUrls: ['./forms.page.scss'],
 })
 export class FormsPage implements OnInit {
-  
+  @ViewChild(PlyrComponent, { static: true }) plyr: PlyrComponent;
+
   videoData:any;
   playVideos = [];
 

@@ -35,6 +35,8 @@
     "@robingenz/capacitor-background-task": "^1.0.1",
     "cordova-plugin-file": "^7.0.0",
     "cordova-plugin-media-capture": "^4.0.0",
+    "ngx-plyr": "^4.0.0",
+    "plyr": "^3.7.2",
     "rxjs": "~6.6.0",
     "swiper": "^8.2.4",
     "tslib": "^2.2.0",
