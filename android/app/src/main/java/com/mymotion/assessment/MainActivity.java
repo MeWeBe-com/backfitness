@@ -1,4 +1,4 @@
-package io.ionic.starter;
+package com.mymotion.assessment;
 
 import com.getcapacitor.BridgeActivity;
 

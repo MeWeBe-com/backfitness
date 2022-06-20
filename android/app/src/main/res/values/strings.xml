@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">assessmentapp</string>
-    <string name="title_activity_main">assessmentapp</string>
-    <string name="package_name">io.ionic.starter</string>
-    <string name="custom_url_scheme">io.ionic.starter</string>
+    <string name="app_name">MyMotion Assessment</string>
+    <string name="title_activity_main">MyMotion Assessment</string>
+    <string name="package_name">com.mymotion.assessment</string>
+    <string name="custom_url_scheme">com.mymotion.assessment</string>
 </resources>

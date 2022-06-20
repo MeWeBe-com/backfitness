@@ -41,10 +41,6 @@ export class HomePage implements OnInit {
     this.startCamera();
   }
 
-  ionViewWillLeave(){
-    CameraPreview.stop();
-  }
-
   startCamera() {
     const cameraPreviewOptions: CameraPreviewOptions = {
       position: 'rear',
@@ -59,11 +55,13 @@ export class HomePage implements OnInit {
   }
 
   async recVid(){
-    
-    let res = await this.camera.recordVid(3);
-    if(res){
-      this.general.goToPagewithParam('tabs/forms', JSON.stringify(res))
-    }
+    await CameraPreview.stop();
+    setTimeout(async ()=>{
+      let res = await this.camera.recordVid(3);
+      if(res){
+        this.general.goToPagewithParam('tabs/forms', JSON.stringify(res))
+      }
+    })
   }
 
 }

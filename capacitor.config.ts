@@ -1,8 +1,8 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'assessmentapp',
+  appId: 'com.mymotion.assessment',
+  appName: 'MyMotion Assessment',
   webDir: 'www',
   bundledWebRuntime: false
 };
