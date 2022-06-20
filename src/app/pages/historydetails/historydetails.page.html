@@ -7,13 +7,17 @@
 <ion-content>
 
   <div class="vid ion-padding">
-    <swiper class="mySwiper" [pagination]="true" >
+    <swiper class="mySwiper" [pagination]="true">
       <ng-template swiperSlide>
-        <plyr style="display: block; width: 100%; height: 300px;" [plyrPlaysInline]="true" [plyrSources]="'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'" (plyrInit)="player = $event"></plyr>
+        <app-videoplayer
+          [plrOption]="{src: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', type: 'video/mp4'}">
+        </app-videoplayer>
       </ng-template>
 
       <ng-template swiperSlide>
-        <plyr style="display: block; width: 100%; height: 300px;" [plyrPlaysInline]="true" [plyrSources]="'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'" (plyrInit)="player = $event"></plyr>
+        <app-videoplayer
+          [plrOption]="{src: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', type: 'video/mp4'}">
+        </app-videoplayer>
       </ng-template>
     </swiper>
   </div>
@@ -71,12 +75,12 @@
           <ion-label>Pain</ion-label>
           <ion-toggle></ion-toggle>
         </ion-item>
-      
+
         <ion-item>
           <ion-label>Discomfort</ion-label>
           <ion-toggle></ion-toggle>
         </ion-item>
-      
+
         <ion-item>
           <ion-label>Restriction</ion-label>
           <ion-toggle></ion-toggle>
@@ -167,7 +171,7 @@
         <ion-label position="floating">Details</ion-label>
         <ion-textarea rows="4"></ion-textarea>
       </ion-item>
-      
+
       <ion-button expand="block">
         Submit
       </ion-button>

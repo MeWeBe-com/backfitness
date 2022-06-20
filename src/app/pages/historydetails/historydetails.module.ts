@@ -8,7 +8,7 @@ import { HistorydetailsPageRoutingModule } from './historydetails-routing.module
 
 import { HistorydetailsPage } from './historydetails.page';
 import { SwiperModule } from "swiper/angular";
-import { PlyrModule } from 'ngx-plyr';
+import { ComponentsModule } from '../../components/components.module';
 
 @NgModule({
   imports: [
@@ -16,7 +16,7 @@ import { PlyrModule } from 'ngx-plyr';
     FormsModule,
     IonicModule,
     SwiperModule,
-    PlyrModule,
+    ComponentsModule,
     HistorydetailsPageRoutingModule
   ],
   declarations: [HistorydetailsPage]
