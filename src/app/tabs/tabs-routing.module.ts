@@ -21,7 +21,11 @@ const routes: Routes = [
       },
       {
         path: 'historydetails',
-        loadChildren: () => import('../pages/historydetails/historydetails.module').then( m => m.HistorydetailsPageModule)
+        loadChildren: () => import('../pages/historydetails/historydetails.module').then(m => m.HistorydetailsPageModule)
+      },
+      {
+        path: 'videolist',
+        loadChildren: () => import('../pages/videolist/videolist.module').then(m => m.VideolistPageModule)
       },
       {
         path: '',

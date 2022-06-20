@@ -1,7 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Filesystem, Directory } from '@capacitor/filesystem';
-import { Capacitor } from '@capacitor/core';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { PlyrComponent } from 'ngx-plyr';
 import * as Plyr from 'plyr';
 
@@ -20,35 +18,16 @@ SwiperCore.use([Pagination]);
 export class FormsPage implements OnInit {
   @ViewChild(PlyrComponent, { static: true }) plyr: PlyrComponent;
 
-  videoData:any;
-  playVideos = [];
+  videoData = [];
 
-  constructor(
-    private aroute: ActivatedRoute
-  ) { }
+  constructor() { }
 
   ngOnInit() {
-    this.aroute.params.subscribe((params: any) => {
-      if (params) {
-        this.videoData = JSON.parse(params.data);
-        this.videoData.map((v)=>{
-          if(Capacitor.getPlatform() == 'android'){
-            this.getVideoUrl(v.fullPath);
-          }else{
-            this.getVideoUrl(v.localURL);
-          }
-        })
-      }
-    });
   }
 
-  async getVideoUrl(path) {
-    const file = await Filesystem.readFile({
-      path: path,
-    });
-    let res = `data:video/mp4;base64,${file.data}`;
-    this.playVideos.push({url: res});
+  ionViewWillEnter(){
+    this.videoData = GlobaldataService.videoData;
+    console.log(this.videoData)
   }
-
 
 }

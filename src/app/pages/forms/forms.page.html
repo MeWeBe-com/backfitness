@@ -6,10 +6,10 @@
 
 <ion-content>
 
-  <div class="vid" *ngIf="playVideos.length != 0">
+  <div class="vid" *ngIf="videoData.length != 0">
     <swiper class="mySwiper" [pagination]="true" >
-      <ng-template swiperSlide *ngFor="let vid of playVideos">
-        <app-videoplayer [plrOption]="{src: vid.url, type: 'video/mp4'}"></app-videoplayer>
+      <ng-template swiperSlide *ngFor="let vid of videoData">
+        <app-videoplayer [plrOption]="{src: vid.video, type: 'video/mp4'}"></app-videoplayer>
       </ng-template>
     </swiper>
   </div>
@@ -164,7 +164,7 @@
         <ion-textarea rows="4"></ion-textarea>
       </ion-item>
       
-      <ion-button expand="block">
+      <ion-button expand="block" [routerLink]="['/tabs/home']">
         Submit
       </ion-button>
 

@@ -10,6 +10,7 @@ export class GlobaldataService {
   public static deviceToken: string = '';
   public static userObject: any = undefined;
   public static loginToken: any = '';
+  public static videoData: any;
  
 
   static clearGobal() {
