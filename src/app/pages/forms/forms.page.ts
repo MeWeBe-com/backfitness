@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Filesystem, Directory } from '@capacitor/filesystem';
-
+import { Capacitor } from '@capacitor/core';
 import { PlyrComponent } from 'ngx-plyr';
 import * as Plyr from 'plyr';
 
@@ -32,20 +32,23 @@ export class FormsPage implements OnInit {
       if (params) {
         this.videoData = JSON.parse(params.data);
         this.videoData.map((v)=>{
-          this.getVideoUrl(v.fullPath);
+          if(Capacitor.getPlatform() == 'android'){
+            this.getVideoUrl(v.fullPath);
+          }else{
+            this.getVideoUrl(v.localURL);
+          }
         })
       }
     });
   }
 
-  async getVideoUrl(fullPath) {
+  async getVideoUrl(path) {
     const file = await Filesystem.readFile({
-      path: fullPath,
+      path: path,
     });
     let res = `data:video/mp4;base64,${file.data}`;
     this.playVideos.push({url: res});
   }
-
 
 
 }
