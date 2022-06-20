@@ -24,6 +24,26 @@ export class VideolistPage implements OnInit {
     {
       name: 'Yoga',
       video: ''
+    },
+    {
+      name: 'Single-leg deadlifts',
+      video: ''
+    },
+    {
+      name: 'Lunges',
+      video: ''
+    },
+    {
+      name: 'Sit ups',
+      video: ''
+    },
+    {
+      name: 'Squats',
+      video: ''
+    },
+    {
+      name: 'Walking',
+      video: ''
     }
   ]
 
