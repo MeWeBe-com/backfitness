@@ -27,7 +27,6 @@ export class FormsPage implements OnInit {
 
   ionViewWillEnter(){
     this.videoData = GlobaldataService.videoData;
-    console.log(this.videoData)
   }
 
 }

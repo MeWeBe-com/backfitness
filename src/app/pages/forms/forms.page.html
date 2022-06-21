@@ -7,7 +7,7 @@
 <ion-content>
 
   <div class="vid" *ngIf="videoData.length != 0">
-    <swiper class="mySwiper" [pagination]="true" >
+    <swiper class="mySwiper" [pagination]="true">
       <ng-template swiperSlide *ngFor="let vid of videoData">
         <app-videoplayer [plrOption]="{src: vid.video, type: 'video/mp4'}"></app-videoplayer>
       </ng-template>
@@ -17,7 +17,7 @@
 
   <div class="ion-padding">
     <form>
-      
+
       <ion-list mode="ios">
         <ion-radio-group value="biff">
           <ion-list-header>
@@ -42,7 +42,7 @@
         </ion-radio-group>
       </ion-list>
 
-      <ion-list  mode="ios">
+      <ion-list mode="ios">
         <ion-list-header>
           <ion-label>PVLA DSS</ion-label>
         </ion-list-header>
@@ -74,7 +74,7 @@
 
       </ion-list>
 
-      <ion-list  mode="ios">
+      <ion-list mode="ios">
         <ion-radio-group value="biff">
           <ion-list-header>
             <ion-label>Choose Excerise</ion-label>
@@ -108,7 +108,7 @@
         </ion-radio-group>
       </ion-list>
 
-      <ion-item  mode="ios">
+      <ion-item mode="ios">
         <ion-label position="stacked">Age Range</ion-label>
         <ion-range min="18" max="50" dualKnobs="true" step="1" snaps="true">
           <ion-label slot="start">18</ion-label>
@@ -138,8 +138,8 @@
           </ion-item>
         </ion-radio-group>
       </ion-list>
-      
-      <ion-button expand="block" [routerLink]="['/tabs/home']">
+
+      <ion-button expand="block" [routerLink]="['/tabs/history']">
         Submit
       </ion-button>
 

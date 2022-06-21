@@ -1,5 +1,9 @@
 import { Injectable } from '@angular/core';
+import { GeneralService } from './general.service';
 import { MediaCapture, MediaFile, CaptureError, CaptureVideoOptions } from '@awesome-cordova-plugins/media-capture/ngx';
+import { FileTransfer, FileUploadOptions, FileTransferObject } from '@awesome-cordova-plugins/file-transfer/ngx';
+import { File } from '@awesome-cordova-plugins/file/ngx';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -7,7 +11,10 @@ import { MediaCapture, MediaFile, CaptureError, CaptureVideoOptions } from '@awe
 export class CameraService {
 
   constructor(
-    private mediaCapture: MediaCapture
+    private mediaCapture: MediaCapture,
+    private transfer: FileTransfer,
+    private file: File,
+    private general: GeneralService,
   ) { }
 
   recordVid(limit): Promise<any> {
@@ -20,5 +27,24 @@ export class CameraService {
           console.error(err)
         })
     })
+  }
+
+  uploadVideo(path: string, url: string, fileType: string): Observable<any> {
+    const fileTransfer: FileTransferObject = this.transfer.create();
+    let options: FileUploadOptions = {
+      fileKey: "images",
+      fileName: fileType,
+      chunkedMode: false,
+
+    };
+    return new Observable(result => {
+      // Start the official upload
+      fileTransfer.upload(path, this.general.globalUrl + url, options).then((data) => {
+        let res = JSON.parse(data.response);
+        result.next(res);
+      }, err => {
+        result.error(err);
+      });
+    });
   }
 }

@@ -13,6 +13,8 @@ import { AppRoutingModule } from './app-routing.module';
 
 import { MediaCapture } from '@awesome-cordova-plugins/media-capture/ngx';
 import { PlyrModule } from 'ngx-plyr';
+import { File } from '@awesome-cordova-plugins/file/ngx';
+import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
 
 @NgModule({
   declarations: [AppComponent],
@@ -27,6 +29,8 @@ import { PlyrModule } from 'ngx-plyr';
   ],
   providers: [
     MediaCapture,
+    FileTransfer,
+    File,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }
   ],
   bootstrap: [AppComponent],

@@ -68,11 +68,8 @@ export class VideolistPage implements OnInit {
     setTimeout(async () => {
       let res = await this.camera.recordVid(1);
       if (res) {
-        if (Capacitor.getPlatform() == 'android') {
-          this.list[i].video = await this.getVideoUrl(res[0].fullPath)
-        } else {
-          this.list[i].video = await this.getVideoUrl(res[0].localURL)
-        }
+       await this.general.presentLoading();
+        this.uploadVid(res[0].fullPath, i)
       }
     })
   }
@@ -92,10 +89,21 @@ export class VideolistPage implements OnInit {
     GlobaldataService.videoData = this.list;
     this.general.goToPage('tabs/forms');
   }
- 
   
   onChange(){
     let a = this.list.filter(e=> e.video == '');
     return a.length != 0 ? true : false;
+  }
+
+  uploadVid(path, i){
+    this.camera.uploadVideo(path, 'UploadBoxesImage', path.split('/').pop()).subscribe(async (res: any) => {
+      if (res.status == true) {
+        await this.general.stopLoading();
+        this.list[i].video = res.data.url;
+      }
+    }, async (e)=>{
+      console.log(e)
+      await this.general.stopLoading();
+    })
   }
 }
