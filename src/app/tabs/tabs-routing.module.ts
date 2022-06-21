@@ -12,6 +12,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/home/home.module').then(m => m.HomePageModule)
       },
       {
+        path: 'patientdetail',
+        loadChildren: () => import('../pages/patientdetail/patientdetail.module').then(m => m.PatientdetailPageModule)
+      },
+      {
         path: 'forms',
         loadChildren: () => import('../pages/forms/forms.module').then(m => m.FormsPageModule)
       },
