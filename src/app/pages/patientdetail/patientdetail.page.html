@@ -9,61 +9,86 @@
 
 <ion-content class="ion-padding">
 
-  <ion-item>
-    <ion-label position="floating">Full Name</ion-label>
-    <ion-input type="text"></ion-input>
-  </ion-item>
+  <ion-segment (ionChange)="segmentChanged($event)" [value]="segmentValue" mode="ios">
+    <ion-segment-button value="new">
+      <ion-label>New Patient</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="old">
+      <ion-label>Old Patient</ion-label>
+    </ion-segment-button>
+  </ion-segment>
 
-  <ion-item>
-    <ion-label position="floating">Email</ion-label>
-    <ion-input type="email"></ion-input>
-  </ion-item>
+  <ng-container *ngIf="segmentValue == 'new'">
+    <ion-item>
+      <ion-label position="floating">Full Name</ion-label>
+      <ion-input type="text"></ion-input>
+    </ion-item>
 
-  <ion-item>
-    <ion-label position="floating">Age</ion-label>
-    <ion-input type="number"></ion-input>
-  </ion-item>
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input type="email"></ion-input>
+    </ion-item>
 
-  <ion-item>
-    <ion-label position="stacked">Gender</ion-label>
-    <ion-select placeholder="Select One">
-      <ion-select-option value="f">Female</ion-select-option>
-      <ion-select-option value="m">Male</ion-select-option>
-    </ion-select>
-  </ion-item>
+    <ion-item>
+      <ion-label position="stacked">Gender</ion-label>
+      <ion-select placeholder="Select One">
+        <ion-select-option value="f">Female</ion-select-option>
+        <ion-select-option value="m">Male</ion-select-option>
+      </ion-select>
+    </ion-item>
 
-  <ion-item>
-    <ion-label position="floating">Weight</ion-label>
-    <ion-input type="number"></ion-input>
-  </ion-item>
+    <div class="ion-padding-vertical">
+      <ion-button expand="block" [routerLink]="['/tabs/videolist']">
+        Next
+      </ion-button>
+    </div>
+  </ng-container>
 
-  <ion-list>
-    <ion-radio-group value="biff">
-      <ion-list-header>
-        <ion-label>Select Person Type</ion-label>
-      </ion-list-header>
+  <ng-container *ngIf="segmentValue == 'old'">
+
+    <ion-item>
+      <ion-label position="floating">Select Patient</ion-label>
+      <ion-select placeholder="Select One" (ionChange)="userSelect($event)">
+        <ion-select-option *ngFor="let u of patientList" [value]="u?.id">{{u?.name}}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ng-container *ngIf="selectedUser">
 
       <ion-item>
-        <ion-label>Adult</ion-label>
-        <ion-radio slot="end" value="biff"></ion-radio>
+        <ion-label position="floating">Patient ID</ion-label>
+        <ion-input type="text" [(ngModel)]="selectedUser.userId"></ion-input>
       </ion-item>
 
       <ion-item>
-        <ion-label>Child</ion-label>
-        <ion-radio slot="end" value="griff"></ion-radio>
+        <ion-label position="floating">Full Name</ion-label>
+        <ion-input type="text" [(ngModel)]="selectedUser.name"></ion-input>
       </ion-item>
 
-    </ion-radio-group>
-  </ion-list>
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input type="email" [(ngModel)]="selectedUser.email"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Gender</ion-label>
+        <ion-select placeholder="Select One" [(ngModel)]="selectedUser.gender">
+          <ion-select-option value="female">Female</ion-select-option>
+          <ion-select-option value="male">Male</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <div class="ion-padding-vertical">
+        <ion-button expand="block" [routerLink]="['/tabs/videolist']">
+          Next
+        </ion-button>
+      </div>
+    </ng-container>
+
+  </ng-container>
 
 
-  <div class="ion-padding-vertical">
-    <ion-button expand="block" [routerLink]="['/tabs/videolist']">
-      Next
-    </ion-button>
-  </div>
 
 
-  
 
 </ion-content>
