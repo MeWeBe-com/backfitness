@@ -66,7 +66,7 @@ export class VideolistPage implements OnInit {
 
   async recVid(i) {
     setTimeout(async () => {
-      let res = await this.camera.recordVid(1);
+      let res = await this.camera.recordVid(1, 10);
       if (res) {
        await this.general.presentLoading();
         this.uploadVid(res[0].fullPath, i)
