@@ -19,6 +19,7 @@ export class FormsPage implements OnInit {
   @ViewChild(PlyrComponent, { static: true }) plyr: PlyrComponent;
 
   videoData = [];
+  name:any = "Movement Details";
 
   constructor() { }
 
@@ -27,6 +28,7 @@ export class FormsPage implements OnInit {
 
   ionViewWillEnter(){
     this.videoData = GlobaldataService.videoData;
+    this.name = GlobaldataService.patientData.name;
   }
 
 }

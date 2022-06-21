@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { GeneralService } from 'src/app/providers/general.service';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
 
 @Component({
   selector: 'app-patientdetail',
@@ -11,34 +13,39 @@ export class PatientdetailPage implements OnInit {
 
   patientList = [
     {
-      name: 'John Doe',
-      age: 20,
-      gender: 'male',
-      userId: 123,
       id: 1,
-      email: 'johndoe@gmail.com'
+      userId: 123,
+      name: 'John Doe',
+      email: 'johndoe@gmail.com',
+      gender: 'male'
     },
     {
-      name: 'Jane Doe',
-      age: 27,
-      gender: 'female',
-      userId: 456,
       id: 2,
-      email: 'janedoe@gmail.com'
+      userId: 456,
+      name: 'Jane Doe',     
+      email: 'janedoe@gmail.com',
+      gender: 'female'
     },
     {
-      name: 'Micheal Jackson',
-      age: 38,
-      gender: 'male',
-      userId: 789,
       id: 3,
-      email: 'micheal@gmail.com'
+      userId: 789,
+      name: 'Micheal Jackson',     
+      email: 'micheal@gmail.com',
+      gender: 'male'
     }
   ]
 
+  enterUser = {
+    name: '',
+    email: '',
+    gender: ''
+  }
+
   selectedUser:any;
 
-  constructor() { }
+  constructor(
+    public general: GeneralService
+  ) { }
 
   ngOnInit() {
   }
@@ -47,8 +54,28 @@ export class PatientdetailPage implements OnInit {
     this.segmentValue = e.detail.value;
   }
 
+  toNext(){
+    if(this.segmentValue == 'new'){      
+      if(this.enterUser.name == ''){
+        this.general.presentToast('Please Enter Name');
+        return
+      }
+      if(this.enterUser.email == ''){
+        this.general.presentToast('Please Enter Email');
+        return
+      }
+      if(this.enterUser.gender == ''){
+        this.general.presentToast('Please Select Gender');
+        return
+      }
+      this.selectedUser = this.enterUser;
+    }   
+    GlobaldataService.patientData = this.selectedUser;
+    this.general.goToPage('tabs/videolist');
+  }
+
   userSelect(e){
-    this.selectedUser = this.patientList.filter((v)=> v.id == e.detail.value)[0];
+    this.selectedUser = this.patientList.filter((v)=> v.id == e.detail.value)[0];   
   }
 
 }

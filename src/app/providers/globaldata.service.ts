@@ -11,6 +11,7 @@ export class GlobaldataService {
   public static userObject: any = undefined;
   public static loginToken: any = '';
   public static videoData: any;
+  public static patientData: any;
  
 
   static clearGobal() {
