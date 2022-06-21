@@ -14,37 +14,46 @@ export class VideolistPage implements OnInit {
 
   list = [
     {
-      name: 'Push Ups',
+      name: 'Movement 1',
       video: ''
     },
     {
-      name: 'Side planks',
+      name: 'Movement 2',
       video: ''
     },
     {
-      name: 'Yoga',
+      name: 'Movement 3',
       video: ''
     },
     {
-      name: 'Single-leg deadlifts',
+      name: 'Movement 4',
       video: ''
     },
     {
-      name: 'Lunges',
+      name: 'Movement 5',
       video: ''
     },
     {
-      name: 'Sit ups',
+      name: 'Movement 6',
       video: ''
     },
     {
-      name: 'Squats',
+      name: 'Movement 7',
       video: ''
     },
     {
-      name: 'Walking',
+      name: 'Movement 8',
       video: ''
-    }
+    },
+    {
+      name: 'Movement 9',
+      video: ''
+    },
+    {
+      name: 'Movement 10',
+      video: ''
+    },
+
   ]
 
   constructor(
@@ -83,5 +92,10 @@ export class VideolistPage implements OnInit {
     GlobaldataService.videoData = this.list;
     this.general.goToPage('tabs/forms');
   }
+ 
   
+  onChange(){
+    let a = this.list.filter(e=> e.video == '');
+    return a.length != 0 ? true : false;
+  }
 }
