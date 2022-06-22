@@ -25,6 +25,11 @@
           </ion-list-header>
 
           <ion-item>
+            <ion-label>BCF</ion-label>
+            <ion-radio slot="end" value="bcf"></ion-radio>
+          </ion-item>
+
+          <ion-item>
             <ion-label>B</ion-label>
             <ion-radio slot="end" value="b"></ion-radio>
           </ion-item>
@@ -108,14 +113,20 @@
         </ion-radio-group>
       </ion-list>
 
-      <ion-item mode="ios">
-        <ion-label position="stacked">Age Range</ion-label>
-        <ion-range min="18" max="50" dualKnobs="true" step="1" snaps="true">
-          <ion-label slot="start">18</ion-label>
-          <ion-label slot="end">50</ion-label>
-        </ion-range>
-      </ion-item>
+      <ion-list mode="ios">
+        <ion-radio-group value="biff">
+          <ion-list-header>
+            <ion-label>Age Range</ion-label>
+          </ion-list-header>
 
+          <ion-item *ngFor="let a of ageList">
+            <ion-label>{{a?.name}}</ion-label>
+            <ion-radio slot="end" [value]="a?.value"></ion-radio>
+          </ion-item>          
+
+        </ion-radio-group>
+      </ion-list>
+      
       <ion-list mode="ios">
         <ion-radio-group value="biff">
           <ion-list-header>

@@ -7,12 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { VideolistPageRoutingModule } from './videolist-routing.module';
 
 import { VideolistPage } from './videolist.page';
+import { NgChartsModule } from 'ng2-charts';
+import { ComponentsModule } from '../../components/components.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
+    NgChartsModule,
+    ComponentsModule,
     VideolistPageRoutingModule
   ],
   declarations: [VideolistPage]

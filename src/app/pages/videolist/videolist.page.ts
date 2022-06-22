@@ -4,6 +4,7 @@ import { GeneralService } from 'src/app/providers/general.service';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Capacitor } from '@capacitor/core';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+declare var Chart: any
 
 @Component({
   selector: 'app-videolist',
@@ -69,7 +70,8 @@ export class VideolistPage implements OnInit {
       let res = await this.camera.recordVid(1, 10);
       if (res) {
        await this.general.presentLoading();
-        this.uploadVid(res[0].fullPath, i)
+        this.uploadVid(res[0].fullPath, i);
+        this.showChart(i);
       }
     })
   }
@@ -89,11 +91,6 @@ export class VideolistPage implements OnInit {
     GlobaldataService.videoData = this.list;
     this.general.goToPage('tabs/forms');
   }
-  
-  onChange(){
-    let a = this.list.filter(e=> e.video == '');
-    return a.length != 0 ? true : false;
-  }
 
   uploadVid(path, i){
     this.camera.uploadVideo(path, 'UploadBoxesImage', path.split('/').pop()).subscribe(async (res: any) => {
@@ -105,5 +102,49 @@ export class VideolistPage implements OnInit {
       console.log(e)
       await this.general.stopLoading();
     })
+  }
+
+  showChart(i) {
+    let ctx = document.getElementById('vidChart'+i);
+    let myChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [
+          '1',
+          '2',
+          '3',
+          '4',
+          '5',
+          '6'
+        ],
+        datasets: [{
+          label: 'X',
+          lineTension: 0.4,
+          data: [12, 19, 3, 5, 2, 15],
+          borderColor: [
+            'red',
+          ],
+          borderWidth: 1
+        },
+        {
+          label: 'Y',
+          lineTension: 0.4,
+          data: [10, 19, 13, 15, 12, 15],
+          borderColor: [
+            'green',
+          ],
+          borderWidth: 1
+        },
+        {
+          label: 'Z',
+          lineTension: 0.4,
+          data: [5, 19, 23, 35, 20, 15],
+          borderColor: [
+            'blue',
+          ],
+          borderWidth: 1
+        }]
+      }
+    });
   }
 }

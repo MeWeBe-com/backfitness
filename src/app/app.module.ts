@@ -16,6 +16,9 @@ import { PlyrModule } from 'ngx-plyr';
 import { File } from '@awesome-cordova-plugins/file/ngx';
 import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
 
+import { NgChartsModule } from 'ng2-charts';
+
+
 @NgModule({
   declarations: [AppComponent],
   imports: [
@@ -25,7 +28,8 @@ import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
     PlyrModule,
     FormsModule,
     HttpClientModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgChartsModule
   ],
   providers: [
     MediaCapture,
