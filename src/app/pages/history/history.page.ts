@@ -34,12 +34,18 @@ export class HistoryPage implements OnInit {
     },
     {
       id: 5,
+      name: 'Najam Us Saqib',
+      userId: '111',
+      date: '12/01/2022',
+    },
+    {
+      id: 6,
       name: 'Sturat Broad',
       userId: '555',
       date: '08/01/2022',
     },
     {
-      id: 6,
+      id: 7,
       name: 'James Anderson',
       userId: '666',
       date: '06/01/2022',
