@@ -28,7 +28,7 @@
     </ion-item>
 
     <div *ngIf="a?.video != ''" class="ion-padding-vertical">
-      <app-videoplayer [plrOption]="{src: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', type: 'video/mp4'}"></app-videoplayer>
+      <app-videoplayer [plrOption]="{src: a?.video, type: 'video/mp4'}"></app-videoplayer>
     </div>
 
     <div style="display: block;" *ngIf="a?.video != ''">

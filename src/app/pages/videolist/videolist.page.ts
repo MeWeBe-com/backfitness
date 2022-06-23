@@ -71,7 +71,6 @@ export class VideolistPage implements OnInit {
       if (res) {
        await this.general.presentLoading();
         this.uploadVid(res[0].fullPath, i);
-        this.showChart(i);
       }
     })
   }
@@ -97,6 +96,9 @@ export class VideolistPage implements OnInit {
       if (res.status == true) {
         await this.general.stopLoading();
         this.list[i].video = res.data.url;
+        setTimeout(()=>{
+          this.showChart(i);
+        }, 100)
       }
     }, async (e)=>{
       console.log(e)
