@@ -46,49 +46,44 @@
 
   <ng-container *ngIf="segmentValue == 'old'">
 
-    <ion-item>
-      <ion-label position="floating">Select Patient</ion-label>
-      <ion-select placeholder="Select One" (ionChange)="userSelect($event)">
-        <ion-select-option *ngFor="let u of patientList" [value]="u?.id">{{u?.name}}</ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <ng-container *ngIf="selectedUser">
-
-      <ion-item>
-        <ion-label position="floating">Patient ID</ion-label>
-        <ion-input type="text" [(ngModel)]="selectedUser.userId"></ion-input>
-      </ion-item>
-
-      <ion-item>
-        <ion-label position="floating">Full Name</ion-label>
-        <ion-input type="text" [(ngModel)]="selectedUser.name"></ion-input>
-      </ion-item>
-
-      <ion-item>
-        <ion-label position="floating">Email</ion-label>
-        <ion-input type="email" [(ngModel)]="selectedUser.email"></ion-input>
-      </ion-item>
-
-      <ion-item>
-        <ion-label position="stacked">Gender</ion-label>
-        <ion-select placeholder="Select One" [(ngModel)]="selectedUser.gender">
-          <ion-select-option value="female">Female</ion-select-option>
-          <ion-select-option value="male">Male</ion-select-option>
-        </ion-select>
-      </ion-item>
-
-      <div class="ion-padding-vertical">
-        <ion-button expand="block" (click)="toNext()">
-          Next
+    <div class="d-flex search">
+      <div class="srch">
+        <ion-searchbar animated (ionChange)="searchList($event)" debounce="500"></ion-searchbar>
+      </div>
+      <div class="btn">
+        <ion-button icon-only fill="flear" size="large" id="click-trigger">
+          <ion-icon name="filter-outline"></ion-icon>
         </ion-button>
       </div>
-    </ng-container>
+    </div>
+
+    <ion-popover trigger="click-trigger" triggerAction="click">
+      <ng-template>
+        <div class="pop-head">
+          Sort by
+        </div>
+        <ion-list>
+          <ion-item button (click)="sortList('date')">
+            Date
+          </ion-item>
+
+          <ion-item button (click)="sortList('ids')">
+            ID's
+          </ion-item>
+
+          <ion-item button (click)="sortList('name')">
+            Name
+          </ion-item>
+        </ion-list>
+      </ng-template>
+    </ion-popover>
+
+    <ion-list mode="ios">
+      <ion-item button detail *ngFor="let u of list" [routerLink]="['/tabs/forms']">
+        <ion-label>{{u?.userId}} - {{u?.name}}</ion-label>
+      </ion-item>
+    </ion-list>
 
   </ng-container>
-
-
-
-
 
 </ion-content>

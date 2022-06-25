@@ -12,49 +12,47 @@ export class HistoryPage implements OnInit {
       id: 1,
       name: 'Najam Us Saqib',
       userId: '111',
-      date: '03/01/2022',
+      date: '25/06/2022',
     },
     {
       id: 2,
       name: 'Saqib Khan',
       userId: '222',
-      date: '05/01/2022',
+      date: '25/06/2022',
     },
     {
       id: 3,
       name: 'Haseeb Hanif',
       userId: '333',
-      date: '01/01/2022',
+      date: '24/06/2022',
     },
     {
       id: 4,
       name: 'John Doe',
       userId: '444',
-      date: '04/01/2022',
+      date: '23/06/2022',
     },
     {
       id: 5,
       name: 'Najam Us Saqib',
       userId: '111',
-      date: '12/01/2022',
+      date: '22/06/2022',
     },
     {
       id: 6,
       name: 'Sturat Broad',
       userId: '555',
-      date: '08/01/2022',
+      date: '15/06/2022',
     },
     {
       id: 7,
       name: 'James Anderson',
       userId: '666',
-      date: '06/01/2022',
+      date: '10/06/2022',
     }
   ]
 
   list2 = [];
-
-  isPopoverOpen:boolean = false;
 
   constructor() { }
 

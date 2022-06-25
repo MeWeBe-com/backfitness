@@ -118,7 +118,6 @@ export class FormsPage implements OnInit {
   ]
 
 
-
   constructor() { }
 
   ngOnInit() {
@@ -126,7 +125,7 @@ export class FormsPage implements OnInit {
 
   ionViewWillEnter(){
     this.videoData = GlobaldataService.videoData;
-    this.name = GlobaldataService.patientData.name;
+    this.name = GlobaldataService.patientData !== undefined ? GlobaldataService.patientData.name : 'Session Details';
   }
 
   onExceriseSelect(e){

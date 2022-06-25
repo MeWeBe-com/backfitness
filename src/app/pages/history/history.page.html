@@ -8,15 +8,15 @@
 
   <div class="data">
     <ion-card mode="ios" class="ion-no-margin ion-padding">
-      <h3>Apple Inc.</h3>
+      <h3>My Motion</h3>
       <div class="d-flex justify-content-between details">
         <div>
           <h5>Project</h5>
-          <p>Alpha Project</p>
+          <p>Assessments</p>
         </div>
         <div>
           <h5>Section</h5>
-          <p>Beta Section</p>
+          <p>Screenings</p>
         </div>
         <div>
           <h5>Videos</h5>
@@ -61,7 +61,7 @@
 
   <ion-list>
     <ion-item button detail [routerLink]="['/tabs/historydetails']" *ngFor="let u of list">
-      <ion-label>{{u?.name}} - {{u?.userId}}</ion-label>
+      <ion-label>{{u?.userId}} - {{u?.name}}</ion-label>
       <ion-label slot="end">{{u?.date}}</ion-label>
     </ion-item>
   </ion-list>
