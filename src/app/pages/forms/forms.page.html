@@ -6,13 +6,13 @@
 
 <ion-content>
 
-  <div class="vid" *ngIf="videoData.length != 0">
+  <!-- <div class="vid" *ngIf="videoData.length != 0">
     <swiper class="mySwiper" [pagination]="true">
       <ng-template swiperSlide *ngFor="let vid of videoData">
         <app-videoplayer [plrOption]="{src: vid.video, type: 'video/mp4'}"></app-videoplayer>
       </ng-template>
     </swiper>
-  </div>
+  </div> -->
 
 
   <div class="ion-padding">
@@ -80,38 +80,34 @@
       </ion-list>
 
       <ion-list mode="ios">
-        <ion-radio-group value="biff">
-          <ion-list-header>
-            <ion-label>Choose Excerise</ion-label>
-          </ion-list-header>
-
-          <ion-item>
-            <ion-label>Pushups</ion-label>
-            <ion-radio slot="end" value="Pushups"></ion-radio>
-          </ion-item>
-
-          <ion-item>
-            <ion-label>Side planks</ion-label>
-            <ion-radio slot="end" value="planks"></ion-radio>
-          </ion-item>
-
-          <ion-item>
-            <ion-label>Single-leg deadlifts</ion-label>
-            <ion-radio slot="end" value="deadlifts"></ion-radio>
-          </ion-item>
-
-          <ion-item>
-            <ion-label>Lunges.</ion-label>
-            <ion-radio slot="end" value="Lunges."></ion-radio>
-          </ion-item>
-
-          <ion-item>
-            <ion-label>Yoga</ion-label>
-            <ion-radio slot="end" value="Yoga"></ion-radio>
-          </ion-item>
-
-        </ion-radio-group>
+        <ion-list-header>
+          <ion-label>Choose Excerise</ion-label>
+        </ion-list-header>
       </ion-list>
+      <div class="ion-padding-horizontal">
+        <ng-select [items]="excerise" bindLabel="name" bindValue="val" [multiple]="true" [closeOnSelect]="false"
+          dropdownPosition="top" (change)="onExceriseSelect($event)" placeholder="Choose Excerise">
+
+          <ng-template ng-multi-label-tmp>
+            <span style="display:block;">Excerises</span>
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
+
+            <div class="d-flex" [ngStyle]="{'color': item$.selected ? 'blue': 'var(--ion-color-dark)'}">
+              <div style="width: 80%;">{{item.name}}</div>
+              <div style="text-align: center; width: 20%;">
+                <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
+              </div>
+            </div>
+
+          </ng-template>
+        </ng-select>
+
+        <ion-chip *ngFor="let e of selectedEx; let i = index;">
+          <ion-label>{{e?.name}}</ion-label>
+          <!-- <ion-icon name="close" (click)="deleteEx(i)"></ion-icon> -->
+        </ion-chip>
+      </div>
 
       <ion-list mode="ios">
         <ion-radio-group value="biff">
@@ -122,11 +118,11 @@
           <ion-item *ngFor="let a of ageList">
             <ion-label>{{a?.name}}</ion-label>
             <ion-radio slot="end" [value]="a?.value"></ion-radio>
-          </ion-item>          
+          </ion-item>
 
         </ion-radio-group>
       </ion-list>
-      
+
       <ion-list mode="ios">
         <ion-radio-group value="biff">
           <ion-list-header>
@@ -149,6 +145,11 @@
           </ion-item>
         </ion-radio-group>
       </ion-list>
+
+      <ion-item mode="ios">
+        <ion-label position="floating">Notes</ion-label>
+        <ion-textarea rows="4"></ion-textarea>
+      </ion-item>
 
       <ion-button expand="block" [routerLink]="['/tabs/history']">
         Submit

@@ -21,6 +21,67 @@ export class FormsPage implements OnInit {
   videoData = [];
   name:any = "Session Details";
 
+  excerise = [
+    {
+      name: 'Pushups',
+      val: 'Pushups'
+    },
+    {
+      name: 'Squats',
+      val: 'Squats'
+    },
+    {
+      name: 'Lunges',
+      val: 'Lunges'
+    },
+    {
+      name: 'Interval training',
+      val: 'Interval training'
+    },
+    {
+      name: 'Abdominal Crunches.',
+      val: 'Abdominal Crunches.'
+    },
+    {
+      name: 'Bent-over Row',
+      val: 'Bent-over Row'
+    },
+    {
+      name: 'Overhead dumbbell presses',
+      val: 'overhead dumbbell presses'
+    },
+    {
+      name: 'Dumbbell rows',
+      val: 'Dumbbell rows'
+    },{
+      name: 'Single-leg deadlifts',
+      val: 'Single-leg deadlifts'
+    },
+    {
+      name: 'Burpees',
+      val: 'Burpees'
+    },
+    {
+      name: 'Side planks',
+      val: 'Side planks'
+    },
+    {
+      name: 'Planks',
+      val: 'Planks'
+    },
+    {
+      name: 'Glute bridge',
+      val: 'Glute bridge'
+    },
+    {
+      name: 'Side squats',
+      val: 'Side squats'
+    },
+
+
+  ];
+  selectedEx = [];
+
   ageList=[
     {
       name: '5-15',
@@ -56,6 +117,8 @@ export class FormsPage implements OnInit {
     },
   ]
 
+
+
   constructor() { }
 
   ngOnInit() {
@@ -64,6 +127,14 @@ export class FormsPage implements OnInit {
   ionViewWillEnter(){
     this.videoData = GlobaldataService.videoData;
     this.name = GlobaldataService.patientData.name;
+  }
+
+  onExceriseSelect(e){
+    this.selectedEx = e;
+  }
+
+  deleteEx(i){
+    this.selectedEx.splice(i, 1)
   }
 
 }

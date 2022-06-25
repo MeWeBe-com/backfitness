@@ -33,6 +33,7 @@
     "@capacitor/status-bar": "1.0.8",
     "@capacitor/storage": "^1.2.5",
     "@ionic/angular": "^6.1.9",
+    "@ng-select/ng-select": "^9.0.1",
     "@robingenz/capacitor-background-task": "^1.0.1",
     "chart.js": "^3.8.0",
     "cordova-plugin-file": "^7.0.0",

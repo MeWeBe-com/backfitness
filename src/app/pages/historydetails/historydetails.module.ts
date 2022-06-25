@@ -9,6 +9,7 @@ import { HistorydetailsPageRoutingModule } from './historydetails-routing.module
 import { HistorydetailsPage } from './historydetails.page';
 import { SwiperModule } from "swiper/angular";
 import { ComponentsModule } from '../../components/components.module';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
   imports: [
@@ -17,6 +18,7 @@ import { ComponentsModule } from '../../components/components.module';
     IonicModule,
     SwiperModule,
     ComponentsModule,
+    NgSelectModule,
     HistorydetailsPageRoutingModule
   ],
   declarations: [HistorydetailsPage]
