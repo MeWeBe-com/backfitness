@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { PlyrComponent } from 'ngx-plyr';
 import * as Plyr from 'plyr';
-
+declare var Chart: any
 import { SwiperComponent } from "swiper/angular";
 
 // import Swiper core and required modules
@@ -115,8 +115,7 @@ export class FormsPage implements OnInit {
       name: '76+',
       value:'76+'
     },
-  ]
-
+  ];
 
   constructor() { }
 
@@ -126,6 +125,56 @@ export class FormsPage implements OnInit {
   ionViewWillEnter(){
     this.videoData = GlobaldataService.videoData;
     this.name = GlobaldataService.patientData !== undefined ? GlobaldataService.patientData.name : 'Session Details';
+
+    setTimeout(()=>{
+      this.videoData.map((v, i)=>{
+        this.showChart(i);
+      })
+    }, 500)
+  }
+
+  showChart(i) {
+    let ctx = document.getElementById('vidChart'+i);
+    let myChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [
+          '1',
+          '2',
+          '3',
+          '4',
+          '5',
+          '6'
+        ],
+        datasets: [{
+          label: 'X',
+          lineTension: 0.4,
+          data: [12, 19, 3, 5, 2, 15],
+          borderColor: [
+            'red',
+          ],
+          borderWidth: 1
+        },
+        {
+          label: 'Y',
+          lineTension: 0.4,
+          data: [10, 19, 13, 15, 12, 15],
+          borderColor: [
+            'green',
+          ],
+          borderWidth: 1
+        },
+        {
+          label: 'Z',
+          lineTension: 0.4,
+          data: [5, 19, 23, 35, 20, 15],
+          borderColor: [
+            'blue',
+          ],
+          borderWidth: 1
+        }]
+      }
+    });
   }
 
   onExceriseSelect(e){

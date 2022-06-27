@@ -1,5 +1,8 @@
 <ion-header>
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/videolist"></ion-back-button>
+    </ion-buttons>
     <ion-title>{{name}}</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -8,8 +11,17 @@
 
   <div class="vid" *ngIf="videoData.length != 0">
     <swiper class="mySwiper" [pagination]="true">
-      <ng-template swiperSlide *ngFor="let vid of videoData">
+      <ng-template swiperSlide *ngFor="let vid of videoData; let i = index;">
         <app-videoplayer [plrOption]="{src: vid.video, type: 'video/mp4'}"></app-videoplayer>
+
+        <div>
+          <h4 class="ion-padding-horizontal">
+            Video Name {{i + 1}}
+          </h4>
+          <div style="display: block;">
+            <canvas id="vidChart{{i}}"></canvas>
+          </div>
+        </div>
       </ng-template>
     </swiper>
   </div>
