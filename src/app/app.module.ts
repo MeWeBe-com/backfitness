@@ -18,6 +18,7 @@ import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
 
 import { NgChartsModule } from 'ng2-charts';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { CountdownModule } from 'ngx-countdown';
 
 
 @NgModule({
@@ -31,7 +32,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
     HttpClientModule,
     ReactiveFormsModule,
     NgChartsModule,
-    NgSelectModule
+    NgSelectModule,
+    CountdownModule
   ],
   providers: [
     MediaCapture,

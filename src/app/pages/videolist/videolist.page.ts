@@ -55,7 +55,10 @@ export class VideolistPage implements OnInit {
       video: ''
     },
 
-  ]
+  ];
+
+  isOpen: boolean = false;
+  isOpenIndex = null;
 
   constructor(
     public camera: CameraService,
@@ -66,14 +69,22 @@ export class VideolistPage implements OnInit {
   }
 
   async recVid(i) {
-    setTimeout(async () => {
-      let res = await this.camera.recordVid(1, 10);
-      if (res) {
-       await this.general.presentLoading();
-        this.uploadVid(res[0].fullPath, i);
-      }
-    })
+    this.isOpenIndex = i;
+    this.isOpen = true;
   }
+
+  timesUp(event) {
+    if (event.action == "done") {
+      setTimeout(async () => {
+        let res = await this.camera.recordVid(1, 10);
+        if (res) {
+          this.isOpen = false;
+         await this.general.presentLoading();
+          this.uploadVid(res[0].fullPath, this.isOpenIndex);
+        }
+      })
+    }
+}
 
   async getVideoUrl(path) {
     const file = await Filesystem.readFile({
@@ -149,4 +160,6 @@ export class VideolistPage implements OnInit {
       }
     });
   }
+
+  
 }

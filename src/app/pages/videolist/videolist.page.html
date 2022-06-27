@@ -44,4 +44,17 @@
     </ion-button>
   </div>
 
+
+  <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div>
+          <p>10sec Sensor Starting</p>
+          <p>10sec Video Record Starting</p>
+        </div>
+        <countdown #countdown [config]="{leftTime: 3, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!</countdown>
+      </ion-content>
+    </ng-template>
+  </ion-popover>
+
 </ion-content>

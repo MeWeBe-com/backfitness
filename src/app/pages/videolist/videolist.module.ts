@@ -9,6 +9,7 @@ import { VideolistPageRoutingModule } from './videolist-routing.module';
 import { VideolistPage } from './videolist.page';
 import { NgChartsModule } from 'ng2-charts';
 import { ComponentsModule } from '../../components/components.module';
+import { CountdownModule } from 'ngx-countdown';
 
 @NgModule({
   imports: [
@@ -17,7 +18,8 @@ import { ComponentsModule } from '../../components/components.module';
     IonicModule,
     NgChartsModule,
     ComponentsModule,
-    VideolistPageRoutingModule
+    VideolistPageRoutingModule,
+    CountdownModule
   ],
   declarations: [VideolistPage]
 })
