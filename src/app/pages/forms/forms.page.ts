@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { PlyrComponent } from 'ngx-plyr';
 import * as Plyr from 'plyr';
-declare var Chart: any
+declare var Chart: any;
 import { SwiperComponent } from "swiper/angular";
 
 // import Swiper core and required modules

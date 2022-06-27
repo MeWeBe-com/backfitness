@@ -17,16 +17,17 @@
 
   <div class="vid ion-padding">
     <swiper class="mySwiper" [pagination]="true">
-      <ng-template swiperSlide>
-        <app-videoplayer
-          [plrOption]="{src: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', type: 'video/mp4'}">
-        </app-videoplayer>
-      </ng-template>
+      <ng-template swiperSlide *ngFor="let vid of videoData; let i = index;">
+        <app-videoplayer [plrOption]="{src: vid.video, type: 'video/mp4'}"></app-videoplayer>
 
-      <ng-template swiperSlide>
-        <app-videoplayer
-          [plrOption]="{src: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', type: 'video/mp4'}">
-        </app-videoplayer>
+        <div>
+          <h4 class="ion-padding-horizontal">
+            Video Name {{i + 1}}
+          </h4>
+          <div style="display: block;">
+            <canvas id="vidChart{{i}}"></canvas>
+          </div>
+        </div>
       </ng-template>
     </swiper>
   </div>
