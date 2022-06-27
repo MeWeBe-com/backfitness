@@ -7,7 +7,13 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content> 
+  <ion-item lines="none">
+    <ion-label>
+      {{userDetail?.name}}
+    </ion-label>
+    <ion-label slot="end">{{userDetail?.date}}</ion-label>
+  </ion-item>
 
   <div class="vid ion-padding">
     <swiper class="mySwiper" [pagination]="true">

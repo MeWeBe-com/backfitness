@@ -3,7 +3,6 @@ import { ActivatedRoute } from '@angular/router';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { SwiperComponent } from "swiper/angular";
 import SwiperCore, { Pagination } from "swiper";
-
 import { PlyrComponent } from 'ngx-plyr';
 import * as Plyr from 'plyr';
 
@@ -17,8 +16,8 @@ SwiperCore.use([Pagination]);
 })
 export class HistorydetailsPage implements OnInit {
   @ViewChild(PlyrComponent, { static: true }) plyr: PlyrComponent;
-  
-  videoData:any;
+  userDetail: any;
+  videoData: any;
   playVideos = [];
 
   excerise = [
@@ -53,7 +52,7 @@ export class HistorydetailsPage implements OnInit {
     {
       name: 'Dumbbell rows',
       val: 'Dumbbell rows'
-    },{
+    }, {
       name: 'Single-leg deadlifts',
       val: 'Single-leg deadlifts'
     },
@@ -81,53 +80,57 @@ export class HistorydetailsPage implements OnInit {
 
   ];
   selectedEx = [];
-  
-  ageList=[
+
+  ageList = [
     {
       name: '5-15',
-      value:'5-15'
+      value: '5-15'
     },
     {
       name: '16-25',
-      value:'16-25'
+      value: '16-25'
     },
     {
       name: '26-35',
-      value:'26-35'
+      value: '26-35'
     },
     {
       name: '36-45',
-      value:'36-45'
+      value: '36-45'
     },
     {
       name: '46-55',
-      value:'46-55'
+      value: '46-55'
     },
     {
       name: '56-65',
-      value:'56-65'
+      value: '56-65'
     },
     {
       name: '66-75',
-      value:'66-75'
+      value: '66-75'
     },
     {
       name: '76+',
-      value:'76+'
+      value: '76+'
     },
   ]
   constructor(
-    private aroute: ActivatedRoute
+    private aRoute: ActivatedRoute
   ) { }
 
   ngOnInit() {
+
+    this.aRoute.params.subscribe((params: any) => {
+      this.userDetail = JSON.parse(params.data);
+    });
   }
 
-  onExceriseSelect(e){
+  onExceriseSelect(e) {
     this.selectedEx = e;
   }
 
-  deleteEx(i){
+  deleteEx(i) {
     this.selectedEx.splice(i, 1)
   }
 

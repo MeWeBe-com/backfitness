@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { GeneralService } from 'src/app/providers/general.service';
 
 @Component({
   selector: 'app-history',
@@ -54,7 +55,9 @@ export class HistoryPage implements OnInit {
 
   list2 = [];
 
-  constructor() { }
+  constructor(
+    public general: GeneralService
+  ) { }
 
   ngOnInit() {
   }
@@ -92,6 +95,10 @@ export class HistoryPage implements OnInit {
     }else if(type == 'ids'){
       this.list.sort((a,b) => parseInt(a.userId) - parseInt(b.userId));
     }
+  }
+
+  toDetail(u){
+    this.general.goToPagewithParam('tabs/historydetails', JSON.stringify(u));
   }
 
 }
