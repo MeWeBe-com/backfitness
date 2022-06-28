@@ -158,7 +158,10 @@ export class VideolistPage implements OnInit {
 
   toForm() {
     let r = this.list.filter(e=> e.video !== '');
-    console.log(r)
+    if(r.length == 0){
+      this.general.presentToast('Please Upload at least 1 Video.');
+      return
+    }
     GlobaldataService.videoData = r;
     this.general.goToPage('tabs/forms');
   }

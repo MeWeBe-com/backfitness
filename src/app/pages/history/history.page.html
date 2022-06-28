@@ -32,13 +32,13 @@
       <ion-searchbar animated (ionChange)="searchList($event)" debounce="500"></ion-searchbar>
     </div>
     <div class="btn">
-      <ion-button icon-only fill="flear" size="large" id="click-trigger" >
+      <ion-button icon-only fill="flear" size="large" id="hclick-trigger" >
         <ion-icon name="filter-outline"></ion-icon>
       </ion-button>
     </div>
   </div>
 
-  <ion-popover trigger="click-trigger" triggerAction="click">
+  <ion-popover trigger="hclick-trigger" triggerAction="click">
     <ng-template>
       <div class="pop-head">
         Sort by
