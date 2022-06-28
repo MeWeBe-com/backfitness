@@ -25,7 +25,7 @@
             Video Name {{i + 1}}
           </h4>
           <div style="display: block;">
-            <canvas id="vidChart{{i}}"></canvas>
+            <canvas id="hisChart{{i}}"></canvas>
           </div>
         </div>
       </ng-template>
@@ -37,7 +37,7 @@
     <form>
 
       <ion-list mode="ios">
-        <ion-radio-group value="biff">
+        <ion-radio-group value="b">
           <ion-list-header>
             <ion-label>BCF</ion-label>
           </ion-list-header>
@@ -49,7 +49,7 @@
 
           <ion-item>
             <ion-label>B</ion-label>
-            <ion-radio slot="end" value="b"></ion-radio>
+            <ion-radio slot="end" value="b" selected></ion-radio>
           </ion-item>
 
           <ion-item>
@@ -77,7 +77,7 @@
 
         <ion-item>
           <ion-label>V</ion-label>
-          <ion-checkbox slot="end"></ion-checkbox>
+          <ion-checkbox slot="end" checked></ion-checkbox>
         </ion-item>
 
         <ion-item>
@@ -87,7 +87,7 @@
 
         <ion-item>
           <ion-label>A</ion-label>
-          <ion-checkbox slot="end"></ion-checkbox>
+          <ion-checkbox slot="end" checked></ion-checkbox>
         </ion-item>
 
         <ion-item>
@@ -128,7 +128,7 @@
       </div>
 
       <ion-list mode="ios">
-        <ion-radio-group value="biff">
+        <ion-radio-group [value]="ageList[3].value">
           <ion-list-header>
             <ion-label>Age Range</ion-label>
           </ion-list-header>
@@ -142,7 +142,7 @@
       </ion-list>
       
       <ion-list mode="ios">
-        <ion-radio-group value="biff">
+        <ion-radio-group value="f">
           <ion-list-header>
             <ion-label>Responder Speed</ion-label>
           </ion-list-header>
@@ -185,5 +185,63 @@
       </div>
 
     </form>
+
+    <ng-container>
+      <div>
+        <h3>AI Predictions</h3>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>BFC</th>
+                <th>PVLA DSS</th>
+                <th>Excerise</th>
+                <th>Age</th>
+                <th>Responder Speed</th>
+                <th>Suggected Excerise</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Jill</td>
+                <td>Smith</td>
+                <td>B</td>
+                <td>P</td>
+                <td>Planks</td>
+                <td>27</td>
+                <td>Fast</td>
+                <td>5 min Running</td>
+              </tr>
+
+              <tr>
+                <td>Saqib</td>
+                <td>Khan</td>
+                <td>C</td>
+                <td>L</td>
+                <td>Push Ups</td>
+                <td>25</td>
+                <td>Slow</td>
+                <td>Squats</td>
+              </tr>
+
+              <tr>
+                <td>Haseeb</td>
+                <td>Hanif</td>
+                <td>F</td>
+                <td>V</td>
+                <td>Running</td>
+                <td>21</td>
+                <td>Medium</td>
+                <td>Planks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </ng-container>
   </div>
 </ion-content>

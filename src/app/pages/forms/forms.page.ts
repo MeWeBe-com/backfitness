@@ -141,7 +141,7 @@ export class FormsPage implements OnInit {
   }
 
   showChart(i) {
-    let ctx = document.getElementById('vidChart'+i);
+    let ctx = document.getElementById('formChart'+i);
     let myChart = new Chart(ctx, {
       type: 'line',
       data: {

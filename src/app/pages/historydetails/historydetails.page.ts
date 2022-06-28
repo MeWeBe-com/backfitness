@@ -20,11 +20,11 @@ export class HistorydetailsPage implements OnInit {
   videoData = [
     {
       name: 'Movement 1',
-      video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'
+      video: 'https://api.flatmeta.io/assets/uploads/defaultimages/fm_image20220628030450_VID_20220628_200437.mp4'
     },
     {
-      name: 'Movement 1',
-      video: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
+      name: 'Movement 2',
+      video: 'https://api.flatmeta.io/assets/uploads/defaultimages/fm_image20220628030544_VID_20220628_200534.mp4'
     }
   ];
   playVideos = [];
@@ -88,7 +88,16 @@ export class HistorydetailsPage implements OnInit {
 
 
   ];
-  selectedEx = [];
+  selectedEx = [
+    {
+      name: 'Lunges',
+      val: 'Lunges'
+    },
+    {
+      name: 'Interval training',
+      val: 'Interval training'
+    },
+  ];
 
   ageList = [
     {
@@ -152,7 +161,7 @@ export class HistorydetailsPage implements OnInit {
   }
 
   showChart(i) {
-    let ctx = document.getElementById('vidChart'+i);
+    let ctx = document.getElementById('hisChart'+i);
     let myChart = new Chart(ctx, {
       type: 'line',
       data: {
