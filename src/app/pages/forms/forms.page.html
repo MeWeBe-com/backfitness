@@ -30,7 +30,7 @@
     <form>
 
       <ion-list mode="ios">
-        <ion-radio-group value="biff">
+        <ion-radio-group [(ngModel)]="selectedBfc" [ngModelOptions]="{standalone: true}">
           <ion-list-header>
             <ion-label>BCF</ion-label>
           </ion-list-header>
@@ -162,6 +162,13 @@
         <ion-textarea rows="4"></ion-textarea>
       </ion-item>
 
+      <ion-button expand="block" (click)="submit()">
+        Submit
+      </ion-button>
+
+    </form>
+
+    <ng-container *ngIf="showDone">
       <div>
         <h3>AI Predictions</h3>
 
@@ -176,6 +183,7 @@
                 <th>Excerise</th>
                 <th>Age</th>
                 <th>Responder Speed</th>
+                <th>Suggected Excerise</th>
               </tr>
             </thead>
 
@@ -188,6 +196,7 @@
                 <td>Planks</td>
                 <td>27</td>
                 <td>Fast</td>
+                <td>5 min Running</td>
               </tr>
 
               <tr>
@@ -198,6 +207,7 @@
                 <td>Push Ups</td>
                 <td>25</td>
                 <td>Slow</td>
+                <td>Squats</td>
               </tr>
 
               <tr>
@@ -208,6 +218,7 @@
                 <td>Running</td>
                 <td>21</td>
                 <td>Medium</td>
+                <td>Planks</td>
               </tr>
             </tbody>
           </table>
@@ -215,9 +226,8 @@
       </div>
 
       <ion-button expand="block" [routerLink]="['/tabs/history']">
-        Submit
+        Done
       </ion-button>
-
-    </form>
+    </ng-container>
   </div>
 </ion-content>

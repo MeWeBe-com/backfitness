@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { GeneralService } from 'src/app/providers/general.service';
 import { PlyrComponent } from 'ngx-plyr';
 import * as Plyr from 'plyr';
 declare var Chart: any;
@@ -81,6 +82,7 @@ export class FormsPage implements OnInit {
 
   ];
   selectedEx = [];
+  selectedBfc:any = ''; 
 
   ageList=[
     {
@@ -117,7 +119,12 @@ export class FormsPage implements OnInit {
     },
   ];
 
-  constructor() { }
+  showDone: boolean = false;
+
+
+  constructor(
+    public general: GeneralService
+  ) { }
 
   ngOnInit() {
   }
@@ -183,6 +190,19 @@ export class FormsPage implements OnInit {
 
   deleteEx(i){
     this.selectedEx.splice(i, 1)
+  }
+
+  submit(){
+    if(this.selectedBfc == ''){
+      this.general.presentToast('Please Select BFC Option.');
+      return
+    }
+    if(this.selectedEx.length == 0){
+      this.general.presentToast('Please Select Excerise(s)');
+      return
+    }
+
+    this.showDone = !this.showDone;
   }
 
 }
