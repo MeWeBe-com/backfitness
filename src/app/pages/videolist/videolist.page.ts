@@ -97,11 +97,6 @@ export class VideolistPage implements OnInit {
     this.list[i].video = '';
   }
 
-  toForm() {
-    GlobaldataService.videoData = this.list;
-    this.general.goToPage('tabs/forms');
-  }
-
   uploadVid(path, i){
     this.camera.uploadVideo(path, 'UploadBoxesImage', path.split('/').pop()).subscribe(async (res: any) => {
       if (res.status == true) {
@@ -159,6 +154,13 @@ export class VideolistPage implements OnInit {
         }]
       }
     });
+  }
+
+  toForm() {
+    let r = this.list.filter(e=> e.video !== '');
+    console.log(r)
+    GlobaldataService.videoData = r;
+    this.general.goToPage('tabs/forms');
   }
 
   
