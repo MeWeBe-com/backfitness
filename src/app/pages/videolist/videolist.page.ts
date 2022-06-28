@@ -16,11 +16,11 @@ export class VideolistPage implements OnInit {
   list = [
     {
       name: 'Movement 1',
-      video: 'https://api.flatmeta.io/assets/uploads/defaultimages/fm_image20220628030450_VID_20220628_200437.mp4'
+      video: ''
     },
     {
       name: 'Movement 2',
-      video: 'https://api.flatmeta.io/assets/uploads/defaultimages/fm_image20220628030544_VID_20220628_200534.mp4'
+      video: ''
     },
     {
       name: 'Movement 3',
