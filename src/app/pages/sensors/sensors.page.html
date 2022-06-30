@@ -7,12 +7,12 @@
 <ion-content>
 
   <ion-list>
-    <ion-item>
+    <ion-item *ngFor="let s of list">
       <ion-label>
-        DOT 1
-        <div>
-          2c:5e:8h:552:84
-        </div>
+        {{s?.name}}
+        <p>
+          {{s?.mac}}
+        </p>
       </ion-label>
       <ion-toggle slot="end"></ion-toggle>
     </ion-item>
