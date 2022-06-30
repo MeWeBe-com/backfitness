@@ -81,6 +81,8 @@ export class VideolistPage implements OnInit {
   isOpen: boolean = false;
   isOpenIndex = null;
 
+  showForm: boolean = false;
+
   constructor(
     public camera: CameraService,
     public general: GeneralService
@@ -123,6 +125,7 @@ export class VideolistPage implements OnInit {
       if (res.status == true) {
         await this.general.stopLoading();
         this.list[i].video = res.data.url;
+        this.showForm = true;
         setTimeout(() => {
           this.showChart(i);
         }, 100)

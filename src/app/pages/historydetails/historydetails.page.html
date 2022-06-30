@@ -37,31 +37,48 @@
     <form>
 
       <ion-list mode="ios">
-        <ion-radio-group value="b">
+        <ion-radio-group value="no">
+          <ion-list-header>
+            <ion-label>Fall Risk</ion-label>
+          </ion-list-header>
+  
+          <ion-item mode="md">
+            <ion-label>Yes</ion-label>
+            <ion-radio slot="end" value="yes"></ion-radio>
+          </ion-item>
+          <ion-item mode="md">
+            <ion-label>No</ion-label>
+            <ion-radio slot="end" value="no"></ion-radio>
+          </ion-item>
+        </ion-radio-group>
+      </ion-list>
+
+      <ion-list mode="ios">
+        <ion-radio-group [(ngModel)]="selectedBfc" [ngModelOptions]="{standalone: true}">
           <ion-list-header>
             <ion-label>BCF</ion-label>
           </ion-list-header>
-
-          <ion-item>
+  
+          <ion-item mode="md">
             <ion-label>BCF</ion-label>
             <ion-radio slot="end" value="bcf"></ion-radio>
           </ion-item>
-
-          <ion-item>
+  
+          <ion-item mode="md">
             <ion-label>B</ion-label>
-            <ion-radio slot="end" value="b" selected></ion-radio>
+            <ion-radio slot="end" value="b"></ion-radio>
           </ion-item>
-
-          <ion-item>
+  
+          <ion-item mode="md">
             <ion-label>C</ion-label>
             <ion-radio slot="end" value="c"></ion-radio>
           </ion-item>
-
-          <ion-item>
+  
+          <ion-item mode="md">
             <ion-label>F</ion-label>
             <ion-radio slot="end" value="f"></ion-radio>
           </ion-item>
-
+  
         </ion-radio-group>
       </ion-list>
 
@@ -128,36 +145,35 @@
       </div>
 
       <ion-list mode="ios">
-        <ion-radio-group [value]="ageList[3].value">
+        <ion-radio-group value="biff">
           <ion-list-header>
-            <ion-label>Age Range</ion-label>
+            <ion-label>Has Client improved?</ion-label>
           </ion-list-header>
-
-          <ion-item *ngFor="let a of ageList">
-            <ion-label>{{a?.name}}</ion-label>
-            <ion-radio slot="end" [value]="a?.value"></ion-radio>
-          </ion-item>          
-
+  
+          <ion-item *ngFor="let i of improved"  mode="md">
+            <ion-label>{{i?.name}}</ion-label>
+            <ion-radio slot="end" [value]="i?.value"></ion-radio>
+          </ion-item>
         </ion-radio-group>
       </ion-list>
       
       <ion-list mode="ios">
-        <ion-radio-group value="f">
+        <ion-radio-group value="c">
           <ion-list-header>
             <ion-label>Responder Speed</ion-label>
           </ion-list-header>
-
-          <ion-item>
+  
+          <ion-item mode="md">
             <ion-label>Fast</ion-label>
             <ion-radio slot="end" value="b"></ion-radio>
           </ion-item>
-
-          <ion-item>
+  
+          <ion-item mode="md">
             <ion-label>Medium</ion-label>
             <ion-radio slot="end" value="c"></ion-radio>
           </ion-item>
-
-          <ion-item>
+  
+          <ion-item mode="md">
             <ion-label>Slow</ion-label>
             <ion-radio slot="end" value="f"></ion-radio>
           </ion-item>
