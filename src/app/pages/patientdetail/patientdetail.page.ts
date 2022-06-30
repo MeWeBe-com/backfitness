@@ -127,6 +127,8 @@ export class PatientdetailPage implements OnInit {
 
   selectedUser:any;
 
+  age:string = "";
+
   constructor(
     public general: GeneralService,
     private pickerCtrl: PickerController
@@ -205,27 +207,27 @@ export class PatientdetailPage implements OnInit {
           name: 'Feets',
           options: [
             {
-              text: '2 Ft.',
+              text: '2 foot',
               value: '2',
             },
             {
-              text: '3 Ft.',
+              text: '3 foot',
               value: '3',
             },
             {
-              text: '4 Ft.',
+              text: '4 foot',
               value: '4',
             },
             {
-              text: '5 Ft.',
+              text: '5 foot',
               value: '5',
             },
             {
-              text: '6 Ft.',
+              text: '6 foot',
               value: '6',
             },
             {
-              text: '7 Ft.',
+              text: '7 foot',
               value: '7',
             },
           ],
@@ -234,59 +236,55 @@ export class PatientdetailPage implements OnInit {
           name: 'Inches',
           options: [
             {
-              text: '0 in',
+              text: '0 inches',
               value: '0',
             },
             {
-              text: '1 in',
+              text: '1 inches',
               value: '1',
             },
             {
-              text: '2 in',
+              text: '2 inches',
               value: '2',
             },
             {
-              text: '3 in',
+              text: '3 inches',
               value: '3',
             },
             {
-              text: '4 in',
+              text: '4 inches',
               value: '4',
             },
             {
-              text: '5 in',
+              text: '5 inches',
               value: '5',
             },
             {
-              text: '6 in',
+              text: '6 inches',
               value: '6',
             },
             {
-              text: '7 in',
+              text: '7 inches',
               value: '7',
             },
             {
-              text: '8 in',
+              text: '8 inches',
               value: '8',
             },
             {
-              text: '9 in',
-              value: '1',
+              text: '9 inches',
+              value: '9',
             },
             {
-              text: '91 in',
-              value: '1',
-            },
-            {
-              text: '10 in',
+              text: '10 inches',
               value: '10',
             },
             {
-              text: '11 in',
+              text: '11 inches',
               value: '11',
             },
             {
-              text: '12 in',
+              text: '12 inches',
               value: '12',
             },
           ],
@@ -301,6 +299,7 @@ export class PatientdetailPage implements OnInit {
           text: 'Confirm',
           handler: (value) => {
             console.log(value)
+            this.age = value.Feets.value+'.'+value.Inches.value+'"';
           },
         },
       ],
