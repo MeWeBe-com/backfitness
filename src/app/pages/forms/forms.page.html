@@ -35,22 +35,22 @@
             <ion-label>BCF</ion-label>
           </ion-list-header>
 
-          <ion-item>
+          <ion-item mode="md">
             <ion-label>BCF</ion-label>
             <ion-radio slot="end" value="bcf"></ion-radio>
           </ion-item>
 
-          <ion-item>
+          <ion-item mode="md">
             <ion-label>B</ion-label>
             <ion-radio slot="end" value="b"></ion-radio>
           </ion-item>
 
-          <ion-item>
+          <ion-item mode="md">
             <ion-label>C</ion-label>
             <ion-radio slot="end" value="c"></ion-radio>
           </ion-item>
 
-          <ion-item>
+          <ion-item mode="md">
             <ion-label>F</ion-label>
             <ion-radio slot="end" value="f"></ion-radio>
           </ion-item>
@@ -96,7 +96,7 @@
         </ion-list-header>
       </ion-list>
       <div class="ion-padding-horizontal">
-        <ng-select [items]="excerise" bindLabel="name" bindValue="val" [multiple]="true" [closeOnSelect]="false"
+        <ng-select class="custom-ng-select" [items]="excerise" bindLabel="name" bindValue="val" [multiple]="true" [closeOnSelect]="false"
           dropdownPosition="top" (change)="onExceriseSelect($event)" placeholder="Choose Excerise">
 
           <ng-template ng-multi-label-tmp>
@@ -119,6 +119,19 @@
           <!-- <ion-icon name="close" (click)="deleteEx(i)"></ion-icon> -->
         </ion-chip>
       </div>
+
+      <ion-list mode="ios">
+        <ion-radio-group value="biff">
+          <ion-list-header>
+            <ion-label>Has Client improved?</ion-label>
+          </ion-list-header>
+
+          <ion-item *ngFor="let i of improved">
+            <ion-label>{{i?.name}}</ion-label>
+            <ion-radio slot="end" [value]="i?.value"></ion-radio>
+          </ion-item>
+        </ion-radio-group>
+      </ion-list>
 
       <ion-list mode="ios">
         <ion-radio-group value="biff">

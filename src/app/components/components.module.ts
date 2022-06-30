@@ -6,23 +6,27 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
 import { PlyrModule } from 'ngx-plyr';
-
+import { NgSelectModule } from '@ng-select/ng-select';
 
 import { VideoplayerComponent } from "./videoplayer/videoplayer.component";
+import { FormComponent } from "./form/form.component";
 
 @NgModule({
   declarations: [
-    VideoplayerComponent
+    VideoplayerComponent,
+    FormComponent
   ],
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
     RouterModule,
-    PlyrModule
+    PlyrModule,
+    NgSelectModule
   ],
   exports: [
-    VideoplayerComponent
+    VideoplayerComponent,
+    FormComponent
   ]
 })
 

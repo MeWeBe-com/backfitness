@@ -15,44 +15,65 @@ export class VideolistPage implements OnInit {
 
   list = [
     {
-      name: 'Movement 1',
-      video: ''
+      name: 'Movement',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 2',
-      video: ''
+      name: 'Movement',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 3',
-      video: ''
+      name: 'Movement',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 4',
-      video: ''
+      name: 'Movement ',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 5',
-      video: ''
+      name: 'Movement ',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 6',
-      video: ''
+      name: 'Movement ',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 7',
-      video: ''
+      name: 'Movement ',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 8',
-      video: ''
+      name: 'Movement ',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 9',
-      video: ''
+      name: 'Movement',
+      video: '',
+      aboveFifty: false
     },
     {
-      name: 'Movement 10',
-      video: ''
+      name: 'Movement',
+      video: '',
+      aboveFifty: false
+    },
+
+    {
+      name: 'Movement',
+      video: '',
+      aboveFifty: true
+    },
+    {
+      name: 'Movement',
+      video: '',
+      aboveFifty: true
     },
 
   ];
@@ -79,12 +100,12 @@ export class VideolistPage implements OnInit {
         let res = await this.camera.recordVid(1, 10);
         if (res) {
           this.isOpen = false;
-         await this.general.presentLoading();
+          await this.general.presentLoading();
           this.uploadVid(res[0].fullPath, this.isOpenIndex);
         }
       })
     }
-}
+  }
 
   async getVideoUrl(path) {
     const file = await Filesystem.readFile({
@@ -93,27 +114,27 @@ export class VideolistPage implements OnInit {
     return `data:video/mp4;base64,${file.data}`;
   }
 
-  deleteVideo(i){
+  deleteVideo(i) {
     this.list[i].video = '';
   }
 
-  uploadVid(path, i){
+  uploadVid(path, i) {
     this.camera.uploadVideo(path, 'UploadBoxesImage', path.split('/').pop()).subscribe(async (res: any) => {
       if (res.status == true) {
         await this.general.stopLoading();
         this.list[i].video = res.data.url;
-        setTimeout(()=>{
+        setTimeout(() => {
           this.showChart(i);
         }, 100)
       }
-    }, async (e)=>{
+    }, async (e) => {
       console.log(e)
       await this.general.stopLoading();
     })
   }
 
   showChart(i) {
-    let ctx = document.getElementById('vidChart'+i);
+    let ctx = document.getElementById('vidChart' + i);
     let myChart = new Chart(ctx, {
       type: 'line',
       data: {
@@ -157,8 +178,8 @@ export class VideolistPage implements OnInit {
   }
 
   toForm() {
-    let r = this.list.filter(e=> e.video !== '');
-    if(r.length == 0){
+    let r = this.list.filter(e => e.video !== '');
+    if (r.length == 0) {
       this.general.presentToast('Please Upload at least 1 Video.');
       return
     }
@@ -166,5 +187,5 @@ export class VideolistPage implements OnInit {
     this.general.goToPage('tabs/forms');
   }
 
-  
+
 }

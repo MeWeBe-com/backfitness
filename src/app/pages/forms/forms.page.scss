@@ -47,3 +47,32 @@ table {
         background-color: var(--ion-color-medium);
     }
 }
+
+.ng-select {
+    padding-bottom: 0;
+}
+
+.ng-select.custom-ng-select ::ng-deep .ng-select-container {
+    color: var(--ion-color-light)!important;
+
+    .ng-value-container{
+        color: var(--ion-color-dark);
+
+        .ng-placeholder {
+            color: var(--ion-color-dark);
+        }
+    
+        .ng-value {
+            color: var(--ion-color-dark);
+        }
+    }
+
+}
+
+.ng-select.custom-ng-select ::ng-deep .ng-dropdown-panel {
+    .ng-option {
+        background-color: var(--ion-color-light);
+        color: var(--ion-color-dark);
+        border-bottom: 1px solid var(--ion-color-medium);
+    }
+}

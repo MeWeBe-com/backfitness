@@ -9,20 +9,27 @@
 
 <ion-content>
 
-  
   <ion-card *ngFor="let a of list; let i = index;" mode="ios">
+    <ng-container *ngIf="a?.aboveFifty && !list[i-1].aboveFifty">
+      <h4 class="ion-padding-horizontal">
+        <ion-text color="primary">
+          Over 50's Screenings
+        </ion-text>
+      </h4>
+    </ng-container>
+
     <ion-item lines="none">
-      <ion-label>{{a?.name}}</ion-label>
+      <ion-label>{{a?.name + ' ' + (i+1)}}</ion-label>
       <ng-container *ngIf="a?.video == ''">
-        <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)" >Start Recording</ion-button>
+        <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
       </ng-container>
-      
+
       <ng-container *ngIf="a?.video != ''">
         <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
       </ng-container>
 
       <ng-container *ngIf="a?.video != ''">
-        <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)" >Retake</ion-button>
+        <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
       </ng-container>
 
     </ion-item>
@@ -35,15 +42,29 @@
       <canvas id="vidChart{{i}}"></canvas>
     </div>
 
+    <div *ngIf="a?.video != ''">
+
+      <ion-list mode="ios">
+        <ion-radio-group value="biff">
+          <ion-list-header>
+            <ion-label>Is there any pain or discomfort?</ion-label>
+          </ion-list-header>
+
+          <ion-item>
+            <ion-label>Yes</ion-label>
+            <ion-radio slot="end" value="yes"></ion-radio>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>No</ion-label>
+            <ion-radio slot="end" value="no"></ion-radio>
+          </ion-item>
+        </ion-radio-group>
+      </ion-list>
+
+    </div>
+
   </ion-card>
-  
-
-  <div  class="ion-padding">
-    <ion-button expand="block" (click)="toForm()">
-      Next
-    </ion-button>
-  </div>
-
 
   <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false">
     <ng-template>
@@ -52,9 +73,14 @@
           <p>10sec Sensor Starting</p>
           <p>10sec Video Record Starting</p>
         </div>
-        <countdown #countdown [config]="{leftTime: 3, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!</countdown>
+        <countdown #countdown [config]="{leftTime: 3, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!
+        </countdown>
       </ion-content>
     </ng-template>
   </ion-popover>
+
+  <ng-container>
+    <app-form></app-form>
+  </ng-container>
 
 </ion-content>
