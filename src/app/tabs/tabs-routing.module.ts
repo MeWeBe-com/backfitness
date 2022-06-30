@@ -16,10 +16,6 @@ const routes: Routes = [
         loadChildren: () => import('../pages/patientdetail/patientdetail.module').then(m => m.PatientdetailPageModule)
       },
       {
-        path: 'forms',
-        loadChildren: () => import('../pages/forms/forms.module').then(m => m.FormsPageModule)
-      },
-      {
         path: 'history',
         loadChildren: () => import('../pages/history/history.module').then(m => m.HistoryPageModule)
       },
