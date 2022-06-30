@@ -16,31 +16,31 @@ export class PatientdetailPage implements OnInit {
   list = [
     {
       id: 1,
-      name: 'Najam Us Saqib',
+      name: 'Mark Wood',
       userId: '111',
       date: '25/06/2022',
     },
     {
       id: 2,
-      name: 'Saqib Khan',
+      name: 'Ian Bell',
       userId: '222',
       date: '25/06/2022',
     },
     {
       id: 3,
-      name: 'Haseeb Hanif',
+      name: 'Liam Dawson',
       userId: '333',
       date: '24/06/2022',
     },
     {
       id: 4,
-      name: 'John Doe',
+      name: 'David Payne',
       userId: '444',
       date: '23/06/2022',
     },
     {
       id: 5,
-      name: 'Najam Us Saqib',
+      name: 'Mark Wood',
       userId: '111',
       date: '22/06/2022',
     },
