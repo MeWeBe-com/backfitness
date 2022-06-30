@@ -60,38 +60,38 @@ export class PatientdetailPage implements OnInit {
 
   list2 = [];
 
-  ageList=[
+  ageList = [
     {
       name: '5-15',
-      value:'5-15'
+      value: '5-15'
     },
     {
       name: '16-25',
-      value:'16-25'
+      value: '16-25'
     },
     {
       name: '26-35',
-      value:'26-35'
+      value: '26-35'
     },
     {
       name: '36-45',
-      value:'36-45'
+      value: '36-45'
     },
     {
       name: '46-55',
-      value:'46-55'
+      value: '46-55'
     },
     {
       name: '56-65',
-      value:'56-65'
+      value: '56-65'
     },
     {
       name: '66-75',
-      value:'66-75'
+      value: '66-75'
     },
     {
       name: '76+',
-      value:'76+'
+      value: '76+'
     },
   ];
 
@@ -106,14 +106,14 @@ export class PatientdetailPage implements OnInit {
     {
       id: 2,
       userId: 456,
-      name: 'Jane Doe',     
+      name: 'Jane Doe',
       email: 'janedoe@gmail.com',
       gender: 'female'
     },
     {
       id: 3,
       userId: 789,
-      name: 'Micheal Jackson',     
+      name: 'Micheal Jackson',
       email: 'micheal@gmail.com',
       gender: 'male'
     }
@@ -125,9 +125,9 @@ export class PatientdetailPage implements OnInit {
     gender: ''
   }
 
-  selectedUser:any;
+  selectedUser: any;
 
-  age:string = "";
+  age: string = "";
 
   constructor(
     public general: GeneralService,
@@ -137,43 +137,43 @@ export class PatientdetailPage implements OnInit {
   ngOnInit() {
   }
 
+  ionViewDidEnter() {
+    this.list2 = [...this.list];
+  }
+
   segmentChanged(e) {
     this.segmentValue = e.detail.value;
   }
 
-  toNext(){
-    if(this.segmentValue == 'new'){      
-      if(this.enterUser.name == ''){
+  toNext() {
+    if (this.segmentValue == 'new') {
+      if (this.enterUser.name == '') {
         this.general.presentToast('Please Enter Name');
         return
       }
-      if(this.enterUser.email == ''){
+      if (this.enterUser.email == '') {
         this.general.presentToast('Please Enter Email');
         return
       }
-      if(this.enterUser.gender == ''){
+      if (this.enterUser.gender == '') {
         this.general.presentToast('Please Select Gender');
         return
       }
       this.selectedUser = this.enterUser;
-    }   
+    }
     GlobaldataService.patientData = this.selectedUser;
     this.general.goToPage('tabs/videolist');
   }
 
-  userSelect(e){
-    this.selectedUser = this.patientList.filter((v)=> v.id == e.detail.value)[0];   
-  }
-
-  ionViewDidEnter(){
-    this.list2 = [...this.list];
+  userSelect(e) {
+    this.selectedUser = this.patientList.filter((v) => v.id == e.detail.value)[0];
   }
 
   initializeItems(): void {
     this.list = this.list2;
   }
 
-  searchList(e){
+  searchList(e) {
     this.initializeItems();
     const searchTerm = e.detail.value;
     if (!searchTerm) {
@@ -189,14 +189,14 @@ export class PatientdetailPage implements OnInit {
     });
   }
 
-  sortList(type){
-    if(type == 'name'){
-      this.list.sort((a,b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+  sortList(type) {
+    if (type == 'name') {
+      this.list.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
     }
-    else if(type == 'date'){
-      this.list.sort((a,b) => (a.date > b.date) ? 1 : ((b.date > a.date) ? -1 : 0))
-    }else if(type == 'ids'){
-      this.list.sort((a,b) => parseInt(a.userId) - parseInt(b.userId));
+    else if (type == 'date') {
+      this.list.sort((a, b) => (a.date > b.date) ? 1 : ((b.date > a.date) ? -1 : 0))
+    } else if (type == 'ids') {
+      this.list.sort((a, b) => parseInt(a.userId) - parseInt(b.userId));
     }
   }
 
@@ -299,7 +299,7 @@ export class PatientdetailPage implements OnInit {
           text: 'Confirm',
           handler: (value) => {
             console.log(value)
-            this.age = value.Feets.value+'.'+value.Inches.value+'"';
+            this.age = value.Feets.value + '.' + value.Inches.value + '"';
           },
         },
       ],
@@ -307,6 +307,6 @@ export class PatientdetailPage implements OnInit {
 
     await picker.present();
   }
-  
+
 
 }
