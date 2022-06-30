@@ -19,7 +19,7 @@
     </ng-container>
 
     <ion-item lines="none">
-      <ion-label>{{a?.name + ' ' + (i+1)}}</ion-label>
+      <ion-label>{{a?.name }}</ion-label>
       <ng-container *ngIf="a?.video == ''">
         <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
       </ng-container>

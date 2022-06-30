@@ -15,52 +15,52 @@ export class VideolistPage implements OnInit {
 
   list = [
     {
-      name: 'Movement',
+      name: 'Neck rotation (left)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement',
+      name: 'Neck rotation (right)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement',
+      name: 'Neck flexion (down)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement ',
+      name: 'Neck extension (up)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement ',
+      name: 'Shoulder (arms up)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement ',
+      name: 'Shoulder (arms sides up)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement ',
+      name: 'Trunk flexion (touch toes)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement ',
+      name: 'Trunk extension (bend backwards)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement',
+      name: 'Side bend (left)',
       video: '',
       aboveFifty: false
     },
     {
-      name: 'Movement',
+      name: 'Side bend (right)',
       video: '',
       aboveFifty: false
     },
