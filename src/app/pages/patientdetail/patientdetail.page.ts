@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GeneralService } from 'src/app/providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { PickerController } from '@ionic/angular';
 
 @Component({
   selector: 'app-patientdetail',
@@ -127,7 +128,8 @@ export class PatientdetailPage implements OnInit {
   selectedUser:any;
 
   constructor(
-    public general: GeneralService
+    public general: GeneralService,
+    private pickerCtrl: PickerController
   ) { }
 
   ngOnInit() {
@@ -195,5 +197,117 @@ export class PatientdetailPage implements OnInit {
       this.list.sort((a,b) => parseInt(a.userId) - parseInt(b.userId));
     }
   }
+
+  async openPicker() {
+    const picker = await this.pickerCtrl.create({
+      columns: [
+        {
+          name: 'Feets',
+          options: [
+            {
+              text: '2 Ft.',
+              value: '2',
+            },
+            {
+              text: '3 Ft.',
+              value: '3',
+            },
+            {
+              text: '4 Ft.',
+              value: '4',
+            },
+            {
+              text: '5 Ft.',
+              value: '5',
+            },
+            {
+              text: '6 Ft.',
+              value: '6',
+            },
+            {
+              text: '7 Ft.',
+              value: '7',
+            },
+          ],
+        },
+        {
+          name: 'Inches',
+          options: [
+            {
+              text: '0 in',
+              value: '0',
+            },
+            {
+              text: '1 in',
+              value: '1',
+            },
+            {
+              text: '2 in',
+              value: '2',
+            },
+            {
+              text: '3 in',
+              value: '3',
+            },
+            {
+              text: '4 in',
+              value: '4',
+            },
+            {
+              text: '5 in',
+              value: '5',
+            },
+            {
+              text: '6 in',
+              value: '6',
+            },
+            {
+              text: '7 in',
+              value: '7',
+            },
+            {
+              text: '8 in',
+              value: '8',
+            },
+            {
+              text: '9 in',
+              value: '1',
+            },
+            {
+              text: '91 in',
+              value: '1',
+            },
+            {
+              text: '10 in',
+              value: '10',
+            },
+            {
+              text: '11 in',
+              value: '11',
+            },
+            {
+              text: '12 in',
+              value: '12',
+            },
+          ],
+        }
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+        },
+        {
+          text: 'Confirm',
+          handler: (value) => {
+            console.log(value)
+          },
+        },
+      ],
+    });
+
+    await picker.present();
+  }
+  
 
 }
