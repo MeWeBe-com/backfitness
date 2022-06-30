@@ -84,40 +84,6 @@ export class FormsPage implements OnInit {
   selectedEx = [];
   selectedBfc:any = ''; 
 
-  ageList=[
-    {
-      name: '5-15',
-      value:'5-15'
-    },
-    {
-      name: '16-25',
-      value:'16-25'
-    },
-    {
-      name: '26-35',
-      value:'26-35'
-    },
-    {
-      name: '36-45',
-      value:'36-45'
-    },
-    {
-      name: '46-55',
-      value:'46-55'
-    },
-    {
-      name: '56-65',
-      value:'56-65'
-    },
-    {
-      name: '66-75',
-      value:'66-75'
-    },
-    {
-      name: '76+',
-      value:'76+'
-    },
-  ];
 
   showDone: boolean = false;
 

@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/home"></ion-back-button>
     </ion-buttons>
-    <ion-title>Add Patient</ion-title>
+    <ion-title>Add Client</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -11,10 +11,10 @@
 
   <ion-segment (ionChange)="segmentChanged($event)" [value]="segmentValue" mode="ios">
     <ion-segment-button value="new">
-      <ion-label>New Patient</ion-label>
+      <ion-label>New Client</ion-label>
     </ion-segment-button>
     <ion-segment-button value="old">
-      <ion-label>Old Patient</ion-label>
+      <ion-label>Old Client</ion-label>
     </ion-segment-button>
   </ion-segment>
 
@@ -36,6 +36,20 @@
         <ion-select-option value="male">Male</ion-select-option>
       </ion-select>
     </ion-item>
+
+    <ion-list mode="ios">
+      <ion-radio-group value="biff">
+        <ion-list-header>
+          <ion-label>Age Range</ion-label>
+        </ion-list-header>
+
+        <ion-item *ngFor="let a of ageList">
+          <ion-label>{{a?.name}}</ion-label>
+          <ion-radio slot="end" [value]="a?.value"></ion-radio>
+        </ion-item>
+
+      </ion-radio-group>
+    </ion-list>
 
     <div class="ion-padding-vertical">
       <ion-button expand="block" (click)="toNext()">

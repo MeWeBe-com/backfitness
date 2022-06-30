@@ -32,6 +32,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/videolist/videolist.module').then(m => m.VideolistPageModule)
       },
       {
+        path: 'sensors',
+        loadChildren: () => import('../pages/sensors/sensors.module').then(m => m.SensorsPageModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full'
