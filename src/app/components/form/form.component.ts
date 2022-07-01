@@ -115,9 +115,7 @@ export class FormComponent implements OnInit {
       value: 10
     },
     
-  ]
-
-  showDone: boolean = true;
+  ];
 
   constructor(
     public general: GeneralService
@@ -187,7 +185,7 @@ export class FormComponent implements OnInit {
       return
     }
 
-    this.showDone = !this.showDone;
+    this.general.goToPage('tabs/history')
   }
 
 }
