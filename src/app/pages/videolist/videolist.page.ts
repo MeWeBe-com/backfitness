@@ -81,7 +81,7 @@ export class VideolistPage implements OnInit {
   isOpen: boolean = false;
   isOpenIndex = null;
 
-  showForm: boolean = true;
+  showForm: boolean = false;
 
   constructor(
     public camera: CameraService,
