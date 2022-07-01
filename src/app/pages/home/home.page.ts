@@ -12,6 +12,7 @@ import { BackgroundTask } from '@robingenz/capacitor-background-task';
   styleUrls: ['./home.page.scss'],
 })
 export class HomePage implements OnInit {
+  appInfo: any;
 
   constructor(
     public general: GeneralService
@@ -35,12 +36,18 @@ export class HomePage implements OnInit {
     // });
   }
 
-  ionViewDidEnter(){
+  ionViewDidEnter() {
+    this.getAppInfo();
     this.startCamera();
   }
 
-  async ionViewWillLeave(){
+  async ionViewWillLeave() {
     await CameraPreview.stop()
+  }
+
+  async getAppInfo() {
+    this.appInfo = await App.getInfo();
+    console.log(this.appInfo)
   }
 
   startCamera() {

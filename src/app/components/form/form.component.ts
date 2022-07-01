@@ -117,7 +117,7 @@ export class FormComponent implements OnInit {
     
   ]
 
-  showDone: boolean = false;
+  showDone: boolean = true;
 
   constructor(
     public general: GeneralService

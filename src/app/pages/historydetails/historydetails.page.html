@@ -7,7 +7,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content> 
+<ion-content>
   <ion-item lines="none">
     <ion-label>
       {{userDetail?.name}}
@@ -41,7 +41,7 @@
           <ion-list-header>
             <ion-label color="primary">Fall Risk</ion-label>
           </ion-list-header>
-  
+
           <ion-item mode="md">
             <ion-label>Yes</ion-label>
             <ion-radio slot="end" value="yes"></ion-radio>
@@ -58,27 +58,27 @@
           <ion-list-header>
             <ion-label color="primary">BCF</ion-label>
           </ion-list-header>
-  
+
           <ion-item mode="md">
             <ion-label>BCF</ion-label>
             <ion-radio slot="end" value="bcf"></ion-radio>
           </ion-item>
-  
+
           <ion-item mode="md">
             <ion-label>B</ion-label>
             <ion-radio slot="end" value="b"></ion-radio>
           </ion-item>
-  
+
           <ion-item mode="md">
             <ion-label>C</ion-label>
             <ion-radio slot="end" value="c"></ion-radio>
           </ion-item>
-  
+
           <ion-item mode="md">
             <ion-label>F</ion-label>
             <ion-radio slot="end" value="f"></ion-radio>
           </ion-item>
-  
+
         </ion-radio-group>
       </ion-list>
 
@@ -128,7 +128,8 @@
           </ng-template>
           <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
 
-            <div class="d-flex" [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
+            <div class="d-flex"
+              [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
               <div style="width: 80%;">{{item.name}}</div>
               <div style="text-align: center; width: 20%;">
                 <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
@@ -149,30 +150,30 @@
           <ion-list-header>
             <ion-label color="primary">Has Client improved?</ion-label>
           </ion-list-header>
-  
-          <ion-item *ngFor="let i of improved"  mode="md">
+
+          <ion-item *ngFor="let i of improved" mode="md">
             <ion-label>{{i?.name}}</ion-label>
             <ion-radio slot="end" [value]="i?.value"></ion-radio>
           </ion-item>
         </ion-radio-group>
       </ion-list>
-      
+
       <ion-list mode="ios">
         <ion-radio-group value="c">
           <ion-list-header>
             <ion-label color="primary">Responder Speed</ion-label>
           </ion-list-header>
-  
+
           <ion-item mode="md">
             <ion-label>Fast</ion-label>
             <ion-radio slot="end" value="b"></ion-radio>
           </ion-item>
-  
+
           <ion-item mode="md">
             <ion-label>Medium</ion-label>
             <ion-radio slot="end" value="c"></ion-radio>
           </ion-item>
-  
+
           <ion-item mode="md">
             <ion-label>Slow</ion-label>
             <ion-radio slot="end" value="f"></ion-radio>
@@ -184,7 +185,7 @@
         <ion-label position="floating">Notes</ion-label>
         <ion-textarea rows="4"></ion-textarea>
       </ion-item>
-      
+
       <div class="d-flex btns">
         <div>
           <ion-button expand="block" color="danger" fill="outline" [routerLink]="['/tabs/history']">
@@ -195,7 +196,7 @@
         <div>
           <ion-button expand="block" [routerLink]="['/tabs/history']">
             Update
-          </ion-button>  
+          </ion-button>
         </div>
 
       </div>
@@ -204,56 +205,33 @@
 
     <ng-container>
       <div>
-        <h3>AI Predictions</h3>
+        <h3>
+          <ion-text color="primary">
+            AI Predictions
+          </ion-text>
+        </h3>
 
         <div style="overflow-x:auto;">
           <table>
             <thead>
               <tr>
-                <th>First Name</th>
-                <th>Last Name</th>
+                <th>Fall Risk</th>
                 <th>BFC</th>
                 <th>PVLA DSS</th>
                 <th>Excerise</th>
-                <th>Age</th>
                 <th>Responder Speed</th>
-                <th>Suggected Excerise</th>
               </tr>
             </thead>
 
             <tbody>
               <tr>
-                <td>Jill</td>
-                <td>Smith</td>
-                <td>B</td>
-                <td>P</td>
-                <td>Planks</td>
-                <td>27</td>
-                <td>Fast</td>
-                <td>5 min Running</td>
-              </tr>
-
-              <tr>
-                <td>Saqib</td>
-                <td>Khan</td>
-                <td>C</td>
-                <td>L</td>
-                <td>Push Ups</td>
-                <td>25</td>
-                <td>Slow</td>
-                <td>Squats</td>
-              </tr>
-
-              <tr>
-                <td>Haseeb</td>
-                <td>Hanif</td>
+                <td>No</td>
                 <td>F</td>
-                <td>V</td>
-                <td>Running</td>
-                <td>21</td>
-                <td>Medium</td>
+                <td>L</td>
                 <td>Planks</td>
+                <td>Fast</td>
               </tr>
+
             </tbody>
           </table>
         </div>

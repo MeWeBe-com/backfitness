@@ -10,7 +10,7 @@
   <div class="data ion-padding">
     <ion-card mode="ios" class="ion-no-margin ion-padding">
       <h3>
-        <ion-text color="primary">MyMotion</ion-text>
+        <ion-text color="primary">MyMotion Alpha v{{appInfo?.version}}</ion-text>
       </h3>
       <div class="d-flex justify-content-between details">
         <div>
@@ -32,9 +32,4 @@
       <ion-button expand="block" [routerLink]="['/tabs/patientdetail']">Start New Session</ion-button>
     </div>
   </div>
-  <!-- <ion-fab vertical="bottom" horizontal="center" slot="fixed">
-    <ion-fab-button [routerLink]="['/tabs/videolist']">
-      <ion-icon name="videocam-outline"></ion-icon>
-    </ion-fab-button>
-  </ion-fab> -->
 </ion-content>

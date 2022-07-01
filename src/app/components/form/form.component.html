@@ -1,5 +1,59 @@
 <div class="ion-padding">
+  <ng-container *ngIf="showDone">
+    <div>
+      <h3>
+        <ion-text color="primary">
+          AI Predictions
+        </ion-text>
+      </h3>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Fall Risk</th>
+              <th>BFC</th>
+              <th>PVLA DSS</th>
+              <th>Excerise</th>
+              <th>Responder Speed</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>No</td>
+              <td>F</td>
+              <td>L</td>
+              <td>Planks</td>
+              <td>Fast</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="d-flex ai-btns ion-padding-vertical">
+      <div>
+        <ion-button expand="block" fill="outline">
+          Ignore
+        </ion-button>
+      </div>
+      <div>
+        <ion-button expand="block">
+          Autofill Form
+        </ion-button>
+      </div>
+    </div>
+
+  </ng-container>
+
   <form>
+    <h3>
+      <ion-text color="primary">
+        AI/ML Training Form
+      </ion-text>
+    </h3>
 
     <ion-list mode="ios">
       <ion-radio-group>
@@ -156,67 +210,5 @@
       Submit
     </ion-button>
 
-  </form>
-
-  <ng-container *ngIf="showDone">
-    <div>
-      <h3>AI Predictions</h3>
-
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>First Name</th>
-              <th>Last Name</th>
-              <th>BFC</th>
-              <th>PVLA DSS</th>
-              <th>Excerise</th>
-              <th>Age</th>
-              <th>Responder Speed</th>
-              <th>Suggected Excerise</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>Jill</td>
-              <td>Smith</td>
-              <td>B</td>
-              <td>P</td>
-              <td>Planks</td>
-              <td>27</td>
-              <td>Fast</td>
-              <td>5 min Running</td>
-            </tr>
-
-            <tr>
-              <td>Saqib</td>
-              <td>Khan</td>
-              <td>C</td>
-              <td>L</td>
-              <td>Push Ups</td>
-              <td>25</td>
-              <td>Slow</td>
-              <td>Squats</td>
-            </tr>
-
-            <tr>
-              <td>Haseeb</td>
-              <td>Hanif</td>
-              <td>F</td>
-              <td>V</td>
-              <td>Running</td>
-              <td>21</td>
-              <td>Medium</td>
-              <td>Planks</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <ion-button expand="block" [routerLink]="['/tabs/history']">
-      Done
-    </ion-button>
-  </ng-container>
+  </form> 
 </div>
