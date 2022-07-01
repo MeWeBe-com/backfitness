@@ -37,13 +37,13 @@
       </ion-select>
     </ion-item>
 
-    <ion-list>
+    <ion-list mode="ios">
       <ion-radio-group>
         <ion-list-header>
-          <ion-label>Age Range</ion-label>
+          <ion-label color="primary">Age Range</ion-label>
         </ion-list-header>
 
-        <ion-item *ngFor="let a of ageList">
+        <ion-item *ngFor="let a of ageList" mode="md">
           <ion-label>{{a?.name}}</ion-label>
           <ion-radio slot="end" [value]="a?.value"></ion-radio>
         </ion-item>
