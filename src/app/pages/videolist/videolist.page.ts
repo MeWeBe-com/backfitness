@@ -15,102 +15,119 @@ export class VideolistPage implements OnInit {
 
   list = [
     {
+      id: 1,
       name: 'Standing (Shoulder stance)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 2,
       name: 'Standing (Narrow stance)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 3,
       name: 'Standing 1 leg heal (Left)',
       video: '',
       aboveFifty: true
     },
     {
+      id: 4,
       name: 'Standing 1 leg heal (right)',
       video: '',
       aboveFifty: true
     },
     {
+      id: 5,
       name: 'Standing 1 leg (Right)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 6,
       name: 'Standing 1 leg (Left)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 7,
       name: 'Standing 1 leg squat (Right)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 8,
       name: 'Standing 1 leg squat (Left)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 9,
       name: 'Standing squat',
       video: '',
       aboveFifty: false
     },
     {
+      id: 10,
       name: 'Neck rotation (left)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 11,
       name: 'Neck rotation (right)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 12,
       name: 'Neck flexion (down)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 13,
       name: 'Neck extension (up)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 14,
       name: 'Shoulder (arms up)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 15,
       name: 'Shoulder (arms sides up)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 16,
       name: 'Trunk flexion (touch toes)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 17,
       name: 'Trunk extension (bend backwards)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 18,
       name: 'Side bend (left)',
       video: '',
       aboveFifty: false
     },
     {
+      id: 19,
       name: 'Side bend (right)',
       video: '',
       aboveFifty: false
-    },
-   
-
+    }
   ];
 
   isOpen: boolean = false;
