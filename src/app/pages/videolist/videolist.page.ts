@@ -15,6 +15,41 @@ export class VideolistPage implements OnInit {
 
   list = [
     {
+      name: 'Standing (Shoulder stance)',
+      video: '',
+      aboveFifty: false
+    },
+    {
+      name: 'Standing (Narrow stance)',
+      video: '',
+      aboveFifty: false
+    },
+    {
+      name: 'Standing 1 leg (Right)',
+      video: '',
+      aboveFifty: false
+    },
+    {
+      name: 'Standing 1 leg (Left)',
+      video: '',
+      aboveFifty: false
+    },
+    {
+      name: 'Standing 1 leg squat (Right)',
+      video: '',
+      aboveFifty: false
+    },
+    {
+      name: 'Standing 1 leg squat (Left)',
+      video: '',
+      aboveFifty: false
+    },
+    {
+      name: 'Standing squat',
+      video: '',
+      aboveFifty: false
+    },
+    {
       name: 'Neck rotation (left)',
       video: '',
       aboveFifty: false
@@ -64,14 +99,13 @@ export class VideolistPage implements OnInit {
       video: '',
       aboveFifty: false
     },
-
     {
-      name: 'Movement',
+      name: 'Standing 1 leg heal (Left)',
       video: '',
       aboveFifty: true
     },
     {
-      name: 'Movement',
+      name: 'Standing 1 leg heal (right)',
       video: '',
       aboveFifty: true
     },
