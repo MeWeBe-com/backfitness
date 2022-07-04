@@ -25,6 +25,16 @@ export class VideolistPage implements OnInit {
       aboveFifty: false
     },
     {
+      name: 'Standing 1 leg heal (Left)',
+      video: '',
+      aboveFifty: true
+    },
+    {
+      name: 'Standing 1 leg heal (right)',
+      video: '',
+      aboveFifty: true
+    },
+    {
       name: 'Standing 1 leg (Right)',
       video: '',
       aboveFifty: false
@@ -99,16 +109,7 @@ export class VideolistPage implements OnInit {
       video: '',
       aboveFifty: false
     },
-    {
-      name: 'Standing 1 leg heal (Left)',
-      video: '',
-      aboveFifty: true
-    },
-    {
-      name: 'Standing 1 leg heal (right)',
-      video: '',
-      aboveFifty: true
-    },
+   
 
   ];
 
