@@ -22,7 +22,7 @@
 
       <ion-item lines="none">
         <ion-label color="primary">
-          {{a?.name }}
+          {{(i+1) +') '+ a?.name }}
           <p *ngIf="a?.aboveFifty == true">*Option only for over 50's</p>
         </ion-label>
         <ng-container *ngIf="a?.video == ''">
