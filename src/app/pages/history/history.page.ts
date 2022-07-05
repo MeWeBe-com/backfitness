@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GeneralService } from 'src/app/providers/general.service';
+import { HttpService } from 'src/app/providers/http.service';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
 
 @Component({
   selector: 'app-history',
@@ -8,77 +10,43 @@ import { GeneralService } from 'src/app/providers/general.service';
 })
 export class HistoryPage implements OnInit {
 
-  list = [
-    {
-      id: 1,
-      name: 'Mark Wood',
-      userId: '111',
-      date: '25/06/2022',
-    },
-    {
-      id: 2,
-      name: 'Ian Bell',
-      userId: '222',
-      date: '25/06/2022',
-    },
-    {
-      id: 3,
-      name: 'Liam Dawson',
-      userId: '333',
-      date: '24/06/2022',
-    },
-    {
-      id: 4,
-      name: 'David Payne',
-      userId: '444',
-      date: '23/06/2022',
-    },
-    {
-      id: 5,
-      name: 'Mark Wood',
-      userId: '111',
-      date: '22/06/2022',
-    },
-    {
-      id: 6,
-      name: 'Sturat Broad',
-      userId: '555',
-      date: '15/06/2022',
-    },
-    {
-      id: 7,
-      name: 'James Anderson',
-      userId: '666',
-      date: '10/06/2022',
-    }
-  ]
-
+  list = []
   list2 = [];
 
   constructor(
-    public general: GeneralService
+    public general: GeneralService,
+    public http: HttpService
   ) { }
 
   ngOnInit() {
   }
+  ionViewWillEnter(){
+    this.getClientList();
+  }
 
-  ionViewDidEnter(){
-    this.list2 = [...this.list];
+  getClientList(){
+    this.http.get2('GetClients', false).subscribe((res:any)=>{
+      console.log(res);
+      if(res.status == true){
+          this.list = res.data.users;
+          this.list2 = res.data.users;
+      }
+    })
   }
 
   initializeItems(): void {
     this.list = this.list2;
   }
 
-  searchList(e){
+  searchList(e) {
     this.initializeItems();
     const searchTerm = e.detail.value;
     if (!searchTerm) {
       return;
     }
-    this.list = this.list2.filter(currentSer => {
+    this.list = this.list2.filter(currentSer => {     
       if (currentSer.name && searchTerm) {
-        if (currentSer.name.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1 || currentSer.userId.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1) {
+        if (currentSer.name.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1 || currentSer.id.toString().indexOf(searchTerm.toLowerCase()) > -1) {
           return true;
         }
         return false;
@@ -86,14 +54,14 @@ export class HistoryPage implements OnInit {
     });
   }
 
-  sortList(type){
-    if(type == 'name'){
-      this.list.sort((a,b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
+  sortList(type) {
+    if (type == 'name') {
+      this.list.sort((a, b) => (a.name > b.name) ? 1 : ((b.name > a.name) ? -1 : 0))
     }
-    else if(type == 'date'){
-      this.list.sort((a,b) => (a.date > b.date) ? 1 : ((b.date > a.date) ? -1 : 0))
-    }else if(type == 'ids'){
-      this.list.sort((a,b) => parseInt(a.userId) - parseInt(b.userId));
+    else if (type == 'date') {
+      this.list.sort((a, b) => (a.date > b.date) ? 1 : ((b.date > a.date) ? -1 : 0))
+    } else if (type == 'ids') {
+      this.list.sort((a, b) => parseInt(a.id) - parseInt(b.id));
     }
   }
 
