@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { GeneralService } from 'src/app/providers/general.service';
+import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { PickerController } from '@ionic/angular';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
@@ -101,6 +102,7 @@ export class PatientdetailPage implements OnInit {
     public general: GeneralService,
     private pickerCtrl: PickerController,
     public formBuilder: FormBuilder,
+    public http: HttpService
   ) { }
 
   ngOnInit() {
@@ -135,10 +137,17 @@ export class PatientdetailPage implements OnInit {
       this.general.presentToast('Please Fill Form Correctly!');
       return
     }
-    console.log(this.clientForm.value);
     
-    // GlobaldataService.patientData = this.selectedUser;
-    // this.general.goToPage('tabs/videolist');
+    this.http.post2('AddNewClient', this.clientForm.value, true).subscribe((res:any)=>{
+      this.general.stopLoading();
+      if(res.status == true){
+        GlobaldataService.patientData = res.data;
+        this.general.goToPage('tabs/videolist');
+      }
+    }, (e)=>{
+      this.general.stopLoading();
+      console.log(e)
+    })
   }
 
   initializeItems(): void {
