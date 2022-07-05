@@ -32,7 +32,7 @@ export class CameraService {
   uploadVideo(path: string, url: string, fileType: string): Observable<any> {
     const fileTransfer: FileTransferObject = this.transfer.create();
     let options: FileUploadOptions = {
-      fileKey: "images",
+      fileKey: "videos",
       fileName: fileType,
       chunkedMode: false,
 

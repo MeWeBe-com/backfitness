@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { GeneralService } from 'src/app/providers/general.service';
-
+import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 declare var Chart: any;
 
 @Component({
@@ -10,6 +10,8 @@ declare var Chart: any;
   styleUrls: ['./form.component.scss'],
 })
 export class FormComponent implements OnInit {
+
+  @Input() data = [];
 
   excerise = [
     {
@@ -117,54 +119,22 @@ export class FormComponent implements OnInit {
     
   ];
 
+
+  patientForm: FormGroup;
+
   constructor(
-    public general: GeneralService
+    public general: GeneralService,
+    public formBuilder: FormBuilder
   ) { }
 
-  ngOnInit() {}
+  ngOnInit() {
+    console.log(this.data)
+  }
 
-  showChart(i) {
-    let ctx = document.getElementById('formChart'+i);
-    let myChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: [
-          '1',
-          '2',
-          '3',
-          '4',
-          '5',
-          '6'
-        ],
-        datasets: [{
-          label: 'X',
-          lineTension: 0.4,
-          data: [12, 19, 3, 5, 2, 15],
-          borderColor: [
-            'red',
-          ],
-          borderWidth: 1
-        },
-        {
-          label: 'Y',
-          lineTension: 0.4,
-          data: [10, 19, 13, 15, 12, 15],
-          borderColor: [
-            'green',
-          ],
-          borderWidth: 1
-        },
-        {
-          label: 'Z',
-          lineTension: 0.4,
-          data: [5, 19, 23, 35, 20, 15],
-          borderColor: [
-            'blue',
-          ],
-          borderWidth: 1
-        }]
-      }
-    });
+  initForm(){
+    this.patientForm = this.formBuilder.group({
+
+    })
   }
 
   onExceriseSelect(e){

@@ -9,60 +9,52 @@
 
 <ion-content>
 
-  <ng-container *ngFor="let a of list; let i = index;">
-    <!-- <ng-container *ngIf="a?.aboveFifty && !list[i-1].aboveFifty">
-      <h4 class="ion-padding-horizontal">
-        <ion-text color="primary">
-          Over 50's Screenings
-        </ion-text>
-      </h4>
-    </ng-container> -->
-
+  <ng-container *ngFor="let a of videosList; let i = index;">
     <ion-card mode="ios">
 
       <ion-item lines="none">
         <ion-label color="primary">
           {{(i+1) +') '+ a?.name }}
-          <p *ngIf="a?.aboveFifty == true">*Option only for over 50's</p>
+          <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
         </ion-label>
-        <ng-container *ngIf="a?.video == ''">
+        <ng-container *ngIf="a?.url == ''">
           <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
         </ng-container>
 
-        <ng-container *ngIf="a?.video != ''">
+        <ng-container *ngIf="a?.url != ''">
           <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
         </ng-container>
 
-        <ng-container *ngIf="a?.video != ''">
+        <ng-container *ngIf="a?.url != ''">
           <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
         </ng-container>
 
       </ion-item>
 
-      <div *ngIf="a?.video != ''" class="ion-padding-vertical">
-        <app-videoplayer [plrOption]="{src: a?.video, type: 'video/mp4'}"></app-videoplayer>
+      <div *ngIf="a?.url != ''" class="ion-padding-vertical">
+        <app-videoplayer [plrOption]="{src: a?.url, type: 'video/mp4'}"></app-videoplayer>
       </div>
 
-      <div style="display: block;" *ngIf="a?.video != ''">
+      <div style="display: block;" *ngIf="a?.url != ''">
         <canvas id="vidChart{{i}}"></canvas>
       </div>
 
-      <div *ngIf="a?.video != ''">
+      <div *ngIf="a?.url != ''">
 
         <ion-list mode="ios">
-          <ion-radio-group value="biff">
+          <ion-radio-group [value]="a?.pain" (ionChange)="selectPain($event, i)">
             <ion-list-header>
               <ion-label>Is there any pain or discomfort?</ion-label>
             </ion-list-header>
 
-            <ion-item>
+            <ion-item mode="md">
               <ion-label>Yes</ion-label>
-              <ion-radio slot="end" value="yes"></ion-radio>
+              <ion-radio slot="end" value="true"></ion-radio>
             </ion-item>
 
-            <ion-item>
+            <ion-item mode="md">
               <ion-label>No</ion-label>
-              <ion-radio slot="end" value="no"></ion-radio>
+              <ion-radio slot="end" value="false"></ion-radio>
             </ion-item>
           </ion-radio-group>
         </ion-list>
@@ -86,7 +78,7 @@
   </ion-popover>
 
   <ng-container *ngIf="showForm">
-    <app-form></app-form>
+    <app-form [data]="formData"></app-form>
   </ng-container>
 
 </ion-content>

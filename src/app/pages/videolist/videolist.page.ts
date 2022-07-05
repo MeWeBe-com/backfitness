@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CameraService } from 'src/app/providers/camera.service';
 import { GeneralService } from 'src/app/providers/general.service';
-import { Filesystem, Directory } from '@capacitor/filesystem';
-import { Capacitor } from '@capacitor/core';
+import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 declare var Chart: any
 
@@ -13,134 +12,43 @@ declare var Chart: any
 })
 export class VideolistPage implements OnInit {
 
-  list = [
-    {
-      id: 1,
-      name: 'Standing (Shoulder stance)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 2,
-      name: 'Standing (Narrow stance)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 3,
-      name: 'Standing 1 leg heal (Left)',
-      video: '',
-      aboveFifty: true
-    },
-    {
-      id: 4,
-      name: 'Standing 1 leg heal (right)',
-      video: '',
-      aboveFifty: true
-    },
-    {
-      id: 5,
-      name: 'Standing 1 leg (Right)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 6,
-      name: 'Standing 1 leg (Left)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 7,
-      name: 'Standing 1 leg squat (Right)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 8,
-      name: 'Standing 1 leg squat (Left)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 9,
-      name: 'Standing squat',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 10,
-      name: 'Neck rotation (left)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 11,
-      name: 'Neck rotation (right)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 12,
-      name: 'Neck flexion (down)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 13,
-      name: 'Neck extension (up)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 14,
-      name: 'Shoulder (arms up)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 15,
-      name: 'Shoulder (arms sides up)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 16,
-      name: 'Trunk flexion (touch toes)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 17,
-      name: 'Trunk extension (bend backwards)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 18,
-      name: 'Side bend (left)',
-      video: '',
-      aboveFifty: false
-    },
-    {
-      id: 19,
-      name: 'Side bend (right)',
-      video: '',
-      aboveFifty: false
-    }
-  ];
+  videosList = [];
 
   isOpen: boolean = false;
   isOpenIndex = null;
 
   showForm: boolean = false;
+  formData: any;
 
   constructor(
     public camera: CameraService,
-    public general: GeneralService
+    public general: GeneralService,
+    public http: HttpService
   ) { }
 
   ngOnInit() {
+  }
+
+  ionViewWillEnter() {
+    this.getVideoList();
+    this.getFormData();
+  }
+
+  getVideoList() {
+    this.http.get2('GetVideos', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.videosList = res.data.videos;
+      }
+    })
+  }
+
+  getFormData() {
+    this.http.get2('GetForm', false).subscribe((res:any)=>{
+      if(res.status == true){
+        this.formData = res.data.form;
+        this.showForm = true;        
+      }
+    })
   }
 
   async recVid(i) {
@@ -151,9 +59,9 @@ export class VideolistPage implements OnInit {
   timesUp(event) {
     if (event.action == "done") {
       setTimeout(async () => {
+        this.isOpen = false;
         let res = await this.camera.recordVid(1, 10);
         if (res) {
-          this.isOpen = false;
           await this.general.presentLoading();
           this.uploadVid(res[0].fullPath, this.isOpenIndex);
         }
@@ -161,22 +69,15 @@ export class VideolistPage implements OnInit {
     }
   }
 
-  async getVideoUrl(path) {
-    const file = await Filesystem.readFile({
-      path: path,
-    });
-    return `data:video/mp4;base64,${file.data}`;
-  }
-
   deleteVideo(i) {
-    this.list[i].video = '';
+    this.videosList[i].video = '';
   }
 
   uploadVid(path, i) {
-    this.camera.uploadVideo(path, 'UploadBoxesImage', path.split('/').pop()).subscribe(async (res: any) => {
+    this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop()).subscribe(async (res: any) => {
       if (res.status == true) {
         await this.general.stopLoading();
-        this.list[i].video = res.data.url;
+        this.videosList[i].url = res.data;
         this.showForm = true;
         setTimeout(() => {
           this.showChart(i);
@@ -232,8 +133,12 @@ export class VideolistPage implements OnInit {
     });
   }
 
+  selectPain(e, i) {
+    this.videosList[i].pain = e.detail.value;
+  }
+
   toForm() {
-    let r = this.list.filter(e => e.video !== '');
+    let r = this.videosList.filter(e => e.video !== '');
     if (r.length == 0) {
       this.general.presentToast('Please Upload at least 1 Video.');
       return
@@ -241,6 +146,5 @@ export class VideolistPage implements OnInit {
     GlobaldataService.videoData = r;
     this.general.goToPage('tabs/forms');
   }
-
 
 }
