@@ -2,7 +2,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.mymotion.assessment',
-  appName: 'MyMotion Assessment',
+  appName: 'MyMotion Alpha',
   webDir: 'www',
   bundledWebRuntime: false,
   plugins: {
