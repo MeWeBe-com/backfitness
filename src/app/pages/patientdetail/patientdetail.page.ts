@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { GeneralService } from 'src/app/providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { PickerController } from '@ionic/angular';
+import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 
 @Component({
   selector: 'app-patientdetail',
@@ -11,7 +12,44 @@ import { PickerController } from '@ionic/angular';
 export class PatientdetailPage implements OnInit {
 
   segmentValue: string = 'new';
+  ageList = [
+    {
+      name: '5-15',
+      value: '5-15'
+    },
+    {
+      name: '16-25',
+      value: '16-25'
+    },
+    {
+      name: '26-35',
+      value: '26-35'
+    },
+    {
+      name: '36-45',
+      value: '36-45'
+    },
+    {
+      name: '46-55',
+      value: '46-55'
+    },
+    {
+      name: '56-65',
+      value: '56-65'
+    },
+    {
+      name: '66-75',
+      value: '66-75'
+    },
+    {
+      name: '76+',
+      value: '76+'
+    },
+  ];
 
+  age: string = "";
+  clientForm: FormGroup;
+  submitted: boolean = false;
 
   list = [
     {
@@ -57,84 +95,30 @@ export class PatientdetailPage implements OnInit {
       date: '10/06/2022',
     }
   ]
-
   list2 = [];
-
-  ageList = [
-    {
-      name: '5-15',
-      value: '5-15'
-    },
-    {
-      name: '16-25',
-      value: '16-25'
-    },
-    {
-      name: '26-35',
-      value: '26-35'
-    },
-    {
-      name: '36-45',
-      value: '36-45'
-    },
-    {
-      name: '46-55',
-      value: '46-55'
-    },
-    {
-      name: '56-65',
-      value: '56-65'
-    },
-    {
-      name: '66-75',
-      value: '66-75'
-    },
-    {
-      name: '76+',
-      value: '76+'
-    },
-  ];
-
-  patientList = [
-    {
-      id: 1,
-      userId: 123,
-      name: 'John Doe',
-      email: 'johndoe@gmail.com',
-      gender: 'male'
-    },
-    {
-      id: 2,
-      userId: 456,
-      name: 'Jane Doe',
-      email: 'janedoe@gmail.com',
-      gender: 'female'
-    },
-    {
-      id: 3,
-      userId: 789,
-      name: 'Micheal Jackson',
-      email: 'micheal@gmail.com',
-      gender: 'male'
-    }
-  ]
-
-  enterUser = {
-    name: '',
-    email: '',
-    gender: ''
-  }
-
-  selectedUser: any;
-
-  age: string = "";
 
   constructor(
     public general: GeneralService,
-    private pickerCtrl: PickerController
+    private pickerCtrl: PickerController,
+    public formBuilder: FormBuilder,
   ) { }
 
   ngOnInit() {
+    this.initClientForm();
+  }
+
+  initClientForm() {
+    this.clientForm = this.formBuilder.group({
+      full_name: ['', Validators.required],
+      email_address: ['', Validators.required],
+      gender: ['', Validators.required],
+      age_range: ['', Validators.required],
+      height: ['', Validators.required]
+    })
+  }
+  
+  get getControl() {
+    return this.clientForm.controls;
   }
 
   ionViewDidEnter() {
@@ -145,28 +129,16 @@ export class PatientdetailPage implements OnInit {
     this.segmentValue = e.detail.value;
   }
 
-  toNext() {
-    if (this.segmentValue == 'new') {
-      if (this.enterUser.name == '') {
-        this.general.presentToast('Please Enter Name');
-        return
-      }
-      if (this.enterUser.email == '') {
-        this.general.presentToast('Please Enter Email');
-        return
-      }
-      if (this.enterUser.gender == '') {
-        this.general.presentToast('Please Select Gender');
-        return
-      }
-      this.selectedUser = this.enterUser;
+  onSubmit() {
+    this.submitted = true;
+    if(this.clientForm.invalid){
+      this.general.presentToast('Please Fill Form Correctly!');
+      return
     }
-    GlobaldataService.patientData = this.selectedUser;
-    this.general.goToPage('tabs/videolist');
-  }
-
-  userSelect(e) {
-    this.selectedUser = this.patientList.filter((v) => v.id == e.detail.value)[0];
+    console.log(this.clientForm.value);
+    
+    // GlobaldataService.patientData = this.selectedUser;
+    // this.general.goToPage('tabs/videolist');
   }
 
   initializeItems(): void {

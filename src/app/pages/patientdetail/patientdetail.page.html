@@ -19,48 +19,57 @@
   </ion-segment>
 
   <ng-container *ngIf="segmentValue == 'new'">
-    <ion-item>
-      <ion-label position="floating">Full Name</ion-label>
-      <ion-input type="text" [(ngModel)]="enterUser.name"></ion-input>
-    </ion-item>
+    <form [formGroup]="clientForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
+      <ion-item>
+        <ion-label position="floating">Full Name</ion-label>
+        <ion-input type="text" formControlName="full_name" ></ion-input>
+        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.full_name.errors?.required">Full Name is required*</ion-note>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Email</ion-label>
-      <ion-input type="email" [(ngModel)]="enterUser.email"></ion-input>
-    </ion-item>
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input type="email" formControlName="email_address"></ion-input>
+        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.email_address.errors?.required">Email is required*</ion-note>
+      </ion-item>
 
-    <ion-item>
-      <ion-label position="stacked">Gender</ion-label>
-      <ion-select placeholder="Select One" [(ngModel)]="enterUser.gender">
-        <ion-select-option value="female">Female</ion-select-option>
-        <ion-select-option value="male">Male</ion-select-option>
-      </ion-select>
-    </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Gender</ion-label>
+        <ion-select placeholder="Select One" formControlName="gender">
+          <ion-select-option value="female">Female</ion-select-option>
+          <ion-select-option value="male">Male</ion-select-option>
+        </ion-select>
+        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.gender.errors?.required">Gender is required*</ion-note>
+      </ion-item>
 
-    <ion-list mode="ios">
-      <ion-radio-group>
-        <ion-list-header>
-          <ion-label color="primary">Age Range</ion-label>
-        </ion-list-header>
+      <ion-list mode="ios" >
+        <ion-radio-group formControlName="age_range">
+          <ion-list-header>
+            <ion-label color="primary">Age Range</ion-label>
+          </ion-list-header>
 
-        <ion-item *ngFor="let a of ageList" mode="md">
-          <ion-label>{{a?.name}}</ion-label>
-          <ion-radio slot="end" [value]="a?.value"></ion-radio>
-        </ion-item>
+          <ion-item *ngFor="let a of ageList" mode="md" >
+            <ion-label>{{a?.name}}</ion-label>
+            <ion-radio slot="end" [value]="a?.value"></ion-radio>
+            
+          </ion-item>
+          
+        </ion-radio-group>
+        <ion-note slot="error" style="font-size: 12px;padding-left: 16px;" color="danger" *ngIf="submitted && getControl.age_range.errors?.required">Age is required*</ion-note>
+      </ion-list>
 
-      </ion-radio-group>
-    </ion-list>
+      <ion-item (click)="openPicker()">
+        <ion-label position="floating">Select Height</ion-label>
+        <ion-input [value]="age" readonly formControlName="height"></ion-input>
+        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.height.errors?.required">Height is required*</ion-note>
+      </ion-item>
 
-    <ion-item (click)="openPicker()">
-      <ion-label position="floating">Select Height</ion-label>
-      <ion-input [value]="age" readonly></ion-input>
-    </ion-item>
+      <div class="ion-padding-vertical">
+        <ion-button expand="block" type="submit">
+          Next
+        </ion-button>
+      </div>
 
-    <div class="ion-padding-vertical">
-      <ion-button expand="block" (click)="toNext()">
-        Next
-      </ion-button>
-    </div>
+    </form>
   </ng-container>
 
   <ng-container *ngIf="segmentValue == 'old'">
