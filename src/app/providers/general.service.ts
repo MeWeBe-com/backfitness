@@ -10,7 +10,9 @@ import { Location } from '@angular/common';
 export class GeneralService {
   loading: any;
 
-  globalUrl: string = 'https://api.flatmeta.io/api/';
+  //globalUrl: string = 'https://api.flatmeta.io/api/';
+  globalUrl: string = 'http://mm.mewebe.net/API/index.php?action=';
+  
 
   constructor(
     public alertController: AlertController,

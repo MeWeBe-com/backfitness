@@ -37,6 +37,10 @@ export class HomePage implements OnInit {
     // });
   }
 
+  ionViewWillEnter() {
+    this.getAppData();
+  }
+
   ionViewDidEnter() {
     this.getAppInfo();
     this.startCamera();
@@ -74,15 +78,14 @@ export class HomePage implements OnInit {
       });
   }
 
-  getAppData(){
-      this.http.get('', false).subscribe((res:any)=>{
-        console.log(res);
-        if(res.status == true){
-          this.appData = res.data;
-        }
-      }, (e)=>{
-        console.log(e)
-      })
+  getAppData() {
+    this.http.get2('GetCompanyDetails&id=1', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.appData = res.data;
+      }
+    }, (e) => {
+      console.log(e)
+    })
   }
 
 }
