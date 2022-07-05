@@ -46,7 +46,7 @@ export class VideolistPage implements OnInit {
     this.http.get2('GetForm', false).subscribe((res:any)=>{
       if(res.status == true){
         this.formData = res.data.form;
-        this.showForm = true;        
+        this.showForm = true; // 
       }
     })
   }
