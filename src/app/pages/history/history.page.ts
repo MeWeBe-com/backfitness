@@ -9,7 +9,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
   styleUrls: ['./history.page.scss'],
 })
 export class HistoryPage implements OnInit {
-
+  appData: any;
   list = []
   list2 = [];
 
@@ -21,7 +21,18 @@ export class HistoryPage implements OnInit {
   ngOnInit() {
   }
   ionViewWillEnter(){
+    this.getAppData();
     this.getClientList();
+  }
+  
+  getAppData() {
+    this.http.get2('GetCompanyDetails&id=1', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.appData = res.data;
+      }
+    }, (e) => {
+      console.log(e)
+    })
   }
 
   getClientList(){

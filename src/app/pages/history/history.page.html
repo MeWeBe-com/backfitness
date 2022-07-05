@@ -9,20 +9,20 @@
   <div class="data">
     <ion-card mode="ios" class="ion-no-margin ion-padding">
       <h3>
-        <ion-text color="primary">MyMotion</ion-text>
+        <ion-text color="primary">MyMotion Alpha</ion-text>
       </h3>
       <div class="d-flex justify-content-between details">
         <div>
           <h5><ion-text color="primary">Project</ion-text></h5>
-          <p><ion-text color="primary">Assessments</ion-text></p>
+          <p><ion-text color="primary">{{appData?.project_name}}</ion-text></p>
         </div>
         <div>
           <h5><ion-text color="primary">Section</ion-text></h5>
-          <p><ion-text color="primary">Screenings</ion-text></p>
+          <p><ion-text color="primary">{{appData?.session_name}}</ion-text></p>
         </div>
         <div>
           <h5><ion-text color="primary">Videos</ion-text></h5>
-          <p><ion-text color="primary">50</ion-text></p>
+          <p><ion-text color="primary">{{appData?.video_count}}</ion-text></p>
         </div>
       </div>
     </ion-card>
@@ -63,7 +63,7 @@
 
   <ion-list>
     <ion-item button detail *ngFor="let u of list" (click)="toDetail(u)">
-      <ion-label>{{u?.userId}} - {{u?.name}}</ion-label>
+      <ion-label>{{u?.id}} - {{u?.name}}</ion-label>
       <ion-label slot="end">{{u?.date}}</ion-label>
     </ion-item>
   </ion-list>
