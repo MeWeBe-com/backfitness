@@ -22,6 +22,7 @@ import { FormComponent } from "./form/form.component";
     IonicModule,
     RouterModule,
     PlyrModule,
+    ReactiveFormsModule,
     NgSelectModule
   ],
   exports: [

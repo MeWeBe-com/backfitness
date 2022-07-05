@@ -119,7 +119,6 @@ export class FormComponent implements OnInit {
     
   ];
 
-
   patientForm: FormGroup;
 
   constructor(
@@ -129,12 +128,27 @@ export class FormComponent implements OnInit {
 
   ngOnInit() {
     console.log(this.data)
+    this.initForm()
   }
 
   initForm(){
     this.patientForm = this.formBuilder.group({
-
+      formName: 'patienForm',
+      formData: this.formBuilder.array(this.data.map(e=> this.createItem(e))),
     })
+
+    console.log(this.patientForm.value)
+  }
+
+
+  createItem(e): FormGroup {
+    return this.formBuilder.group({
+      id: e.id,
+      question: [e.question, Validators.required],
+      sub_heading: [e.sub_heading, Validators.required],
+      type: [e.type, Validators.required],
+      option: [e.option, Validators.required]
+    });
   }
 
   onExceriseSelect(e){
