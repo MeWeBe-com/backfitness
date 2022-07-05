@@ -20,6 +20,8 @@ import { NgChartsModule } from 'ng2-charts';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CountdownModule } from 'ngx-countdown';
 
+import { CameraPreview } from '@awesome-cordova-plugins/camera-preview/ngx';
+
 
 @NgModule({
   declarations: [AppComponent],
@@ -36,6 +38,7 @@ import { CountdownModule } from 'ngx-countdown';
     CountdownModule
   ],
   providers: [
+    CameraPreview,
     MediaCapture,
     FileTransfer,
     File,

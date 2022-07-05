@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { CameraPreview, CameraPreviewOptions } from '@capacitor-community/camera-preview';
-import '@capacitor-community/camera-preview'
 import { GeneralService } from 'src/app/providers/general.service';
+import { HttpService } from 'src/app/providers/http.service';
 import { App } from '@capacitor/app';
-import { BackgroundTask } from '@robingenz/capacitor-background-task';
-
+import { CameraPreview, CameraPreviewOptions } from '@awesome-cordova-plugins/camera-preview/ngx';
 
 @Component({
   selector: 'app-home',
@@ -13,9 +11,12 @@ import { BackgroundTask } from '@robingenz/capacitor-background-task';
 })
 export class HomePage implements OnInit {
   appInfo: any;
+  appData: any;
 
   constructor(
-    public general: GeneralService
+    public general: GeneralService,
+    public http: HttpService,
+    private cameraPreview: CameraPreview
   ) { }
 
   ngOnInit() {
@@ -42,7 +43,7 @@ export class HomePage implements OnInit {
   }
 
   async ionViewWillLeave() {
-    await CameraPreview.stop()
+    await this.cameraPreview.stopCamera();
   }
 
   async getAppInfo() {
@@ -51,16 +52,37 @@ export class HomePage implements OnInit {
   }
 
   startCamera() {
-    const cameraPreviewOptions: CameraPreviewOptions = {
-      position: 'rear',
+    const cameraPreviewOpts: CameraPreviewOptions = {
+      x: 0,
+      y: 56,
       width: window.screen.width,
       height: 300,
-      parent: "content",
+      camera: 'back',
       toBack: false,
-      y: 56,
-      enableHighResolution: true
-    };
-    CameraPreview.start(cameraPreviewOptions)
+      tapFocus: false,
+      previewDrag: false,
+      storeToFile: false,
+      disableExifHeaderStripping: false
+    }
+
+    this.cameraPreview.startCamera(cameraPreviewOpts).then(
+      (res) => {
+        console.log(res)
+      },
+      (err) => {
+        console.log(err)
+      });
+  }
+
+  getAppData(){
+      this.http.get('', false).subscribe((res:any)=>{
+        console.log(res);
+        if(res.status == true){
+          this.appData = res.data;
+        }
+      }, (e)=>{
+        console.log(e)
+      })
   }
 
 }
