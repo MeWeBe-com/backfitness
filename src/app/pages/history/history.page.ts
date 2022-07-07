@@ -76,8 +76,4 @@ export class HistoryPage implements OnInit {
     }
   }
 
-  toDetail(u) {
-    this.general.goToPagewithParam('tabs/historydetails', JSON.stringify(u));
-  }
-
 }

@@ -1,10 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { GeneralService } from 'src/app/providers/general.service';
+import { HttpService } from 'src/app/providers/http.service';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { SwiperComponent } from "swiper/angular";
 import SwiperCore, { Pagination } from "swiper";
-import { PlyrComponent } from 'ngx-plyr';
-import * as Plyr from 'plyr';
 declare var Chart: any;
 
 SwiperCore.use([Pagination]);
@@ -15,19 +15,8 @@ SwiperCore.use([Pagination]);
   styleUrls: ['./historydetails.page.scss'],
 })
 export class HistorydetailsPage implements OnInit {
-  @ViewChild(PlyrComponent, { static: true }) plyr: PlyrComponent;
+
   userDetail: any;
-  videoData = [
-    {
-      name: 'Movement 1',
-      video: 'https://api.flatmeta.io/assets/uploads/defaultimages/fm_image20220628030450_VID_20220628_200437.mp4'
-    },
-    {
-      name: 'Movement 2',
-      video: 'https://api.flatmeta.io/assets/uploads/defaultimages/fm_image20220628030544_VID_20220628_200534.mp4'
-    }
-  ];
-  playVideos = [];
 
   excerise = [
     {
@@ -175,25 +164,44 @@ export class HistorydetailsPage implements OnInit {
       name: 10,
       value: 10
     },
-    
-  ]
+
+  ];
+
   constructor(
-    private aRoute: ActivatedRoute
+    private aRoute: ActivatedRoute,
+    public general: GeneralService,
+    public http: HttpService
   ) { }
 
   ngOnInit() {
-
     this.aRoute.params.subscribe((params: any) => {
-      this.userDetail = JSON.parse(params.data);
+      this.getData(JSON.parse(params.id))
     });
   }
 
-  ionViewWillEnter(){
-    setTimeout(()=>{
-      this.videoData.map((v, i)=>{
-        this.showChart(i);
-      })
-    }, 500)
+  getData(id) {
+    this.http.get2('GetSessionData&id=' + id, true).subscribe((res: any) => {
+      this.general.stopLoading()
+      if (res.status == true) {
+        this.userDetail = {
+          user: res.data.clients,
+          date: res.data.created_at,
+          formData: res.data.formData,
+          videoData: res.data.videos
+        }
+
+        console.log(this.userDetail)
+
+        setTimeout(() => {
+          this.userDetail.videoData.map((val, i) => {
+            this.showChart(i)
+          })
+        }, 500)
+      }
+
+    }, (e) => {
+      this.general.stopLoading()
+    })
   }
 
   onExceriseSelect(e) {
@@ -205,7 +213,7 @@ export class HistorydetailsPage implements OnInit {
   }
 
   showChart(i) {
-    let ctx = document.getElementById('hisChart'+i);
+    let ctx = document.getElementById('hisChart' + i);
     let myChart = new Chart(ctx, {
       type: 'line',
       data: {

@@ -11,7 +11,8 @@ declare var Chart: any;
 })
 export class FormComponent implements OnInit {
 
-  @Input() data = [];
+  @Input() data: any;
+  @Input() showAutoFill: boolean;
 
   pvladss = [
     {
@@ -158,6 +159,9 @@ export class FormComponent implements OnInit {
 
   ngOnInit() {
     this.initForm()
+    if(this.showAutoFill == false){
+      this.autoFillFormHistory(this.data);
+    }
   }
 
   initForm(){
@@ -173,6 +177,27 @@ export class FormComponent implements OnInit {
 
   get getControl() {
     return this.patientForm.controls;
+  }
+  
+  autoFillFormHistory(data){
+    this.patientForm.get('fallRisk').setValue(data.fallRisk);
+    this.pvladss.forEach((e)=>{
+      data.pvladss.map((v)=>{
+        if(e.value == v.value){
+          e.selected = v.selected;
+        }
+      })
+    })
+    this.excerise.forEach((e)=>{
+      data.excerise.map((v)=>{
+        if(e.val == v.value){
+          this.selectedEx.push(e)
+        }
+      })
+    })
+    this.patientForm.get('clientImproved').setValue(data.clientImproved);
+    this.patientForm.get('responderSpeed').setValue(data.responderSpeed);
+    this.patientForm.get('notes').setValue(data.notes);
   }
 
   autoFillForm(){

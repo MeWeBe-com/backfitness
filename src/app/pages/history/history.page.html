@@ -62,7 +62,7 @@
   </ion-popover>
 
   <ion-list>
-    <ion-item button detail *ngFor="let u of list" (click)="toDetail(u)">
+    <ion-item button detail *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.id]">
       <ion-label>{{u?.user_id}} - {{u?.user_name}}</ion-label>
       <ion-label slot="end">{{u?.date}}</ion-label>
     </ion-item>

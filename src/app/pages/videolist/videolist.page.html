@@ -78,7 +78,7 @@
   </ion-popover>
 
   <ng-container *ngIf="showForm">
-    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)"></app-form>
+    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="true"></app-form>
   </ng-container>
 
 </ion-content>

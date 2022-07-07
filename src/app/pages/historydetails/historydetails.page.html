@@ -10,19 +10,19 @@
 <ion-content>
   <ion-item lines="none">
     <ion-label>
-      {{userDetail?.name}}
+      {{userDetail?.user?.user_name}}
     </ion-label>
     <ion-label slot="end">{{userDetail?.date}}</ion-label>
   </ion-item>
 
   <div class="vid ion-padding">
     <swiper class="mySwiper" [pagination]="true">
-      <ng-template swiperSlide *ngFor="let vid of videoData; let i = index;">
-        <app-videoplayer [plrOption]="{src: vid.video, type: 'video/mp4'}"></app-videoplayer>
+      <ng-template swiperSlide *ngFor="let vid of userDetail?.videoData; let i = index;">
+        <app-videoplayer [plrOption]="{src: vid.url, type: 'video/mp4'}"></app-videoplayer>
 
         <div>
           <h4 class="ion-padding-horizontal">
-            Video Name {{i + 1}}
+            {{i + 1}} - {{vid?.video_name}} 
           </h4>
           <div style="display: block;">
             <canvas id="hisChart{{i}}"></canvas>
@@ -33,209 +33,7 @@
   </div>
 
 
-  <div class="ion-padding">
-    <form>
-
-      <ion-list mode="ios">
-        <ion-radio-group value="no">
-          <ion-list-header>
-            <ion-label color="primary">Fall Risk</ion-label>
-          </ion-list-header>
-
-          <ion-item mode="md">
-            <ion-label>Yes</ion-label>
-            <ion-radio slot="end" value="yes"></ion-radio>
-          </ion-item>
-          <ion-item mode="md">
-            <ion-label>No</ion-label>
-            <ion-radio slot="end" value="no"></ion-radio>
-          </ion-item>
-        </ion-radio-group>
-      </ion-list>
-
-      <ion-list mode="ios">
-        <ion-radio-group value="f">
-          <ion-list-header>
-            <ion-label color="primary">BCF</ion-label>
-          </ion-list-header>
-
-          <ion-item mode="md">
-            <ion-label>BCF</ion-label>
-            <ion-radio slot="end" value="bcf"></ion-radio>
-          </ion-item>
-
-          <ion-item mode="md">
-            <ion-label>B</ion-label>
-            <ion-radio slot="end" value="b"></ion-radio>
-          </ion-item>
-
-          <ion-item mode="md">
-            <ion-label>C</ion-label>
-            <ion-radio slot="end" value="c"></ion-radio>
-          </ion-item>
-
-          <ion-item mode="md">
-            <ion-label>F</ion-label>
-            <ion-radio slot="end" value="f"></ion-radio>
-          </ion-item>
-
-        </ion-radio-group>
-      </ion-list>
-
-      <ion-list mode="ios">
-        <ion-list-header>
-          <ion-label color="primary">PVLA DSS</ion-label>
-        </ion-list-header>
-
-        <ion-item>
-          <ion-label>P</ion-label>
-          <ion-checkbox slot="end"></ion-checkbox>
-        </ion-item>
-
-        <ion-item>
-          <ion-label>V</ion-label>
-          <ion-checkbox slot="end" checked></ion-checkbox>
-        </ion-item>
-
-        <ion-item>
-          <ion-label>L</ion-label>
-          <ion-checkbox slot="end"></ion-checkbox>
-        </ion-item>
-
-        <ion-item>
-          <ion-label>A</ion-label>
-          <ion-checkbox slot="end" checked></ion-checkbox>
-        </ion-item>
-
-        <ion-item>
-          <ion-label>DSS</ion-label>
-          <ion-checkbox slot="end"></ion-checkbox>
-        </ion-item>
-
-      </ion-list>
-
-      <ion-list mode="ios">
-        <ion-list-header>
-          <ion-label color="primary">Choose Excerise</ion-label>
-        </ion-list-header>
-      </ion-list>
-      <div class="ion-padding-horizontal">
-        <ng-select [items]="excerise" bindLabel="name" bindValue="val" [multiple]="true" [closeOnSelect]="false"
-          dropdownPosition="top" (change)="onExceriseSelect($event)" placeholder="Choose Excerise">
-
-          <ng-template ng-multi-label-tmp>
-            <span style="display:block;">Excerises</span>
-          </ng-template>
-          <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
-
-            <div class="d-flex"
-              [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
-              <div style="width: 80%;">{{item.name}}</div>
-              <div style="text-align: center; width: 20%;">
-                <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
-              </div>
-            </div>
-
-          </ng-template>
-        </ng-select>
-
-        <ion-chip *ngFor="let e of selectedEx; let i = index;">
-          <ion-label>{{e?.name}}</ion-label>
-          <!-- <ion-icon name="close" (click)="deleteEx(i)"></ion-icon> -->
-        </ion-chip>
-      </div>
-
-      <ion-list mode="ios">
-        <ion-radio-group value="biff">
-          <ion-list-header>
-            <ion-label color="primary">Has Client improved?</ion-label>
-          </ion-list-header>
-
-          <ion-item *ngFor="let i of improved" mode="md">
-            <ion-label>{{i?.name}}</ion-label>
-            <ion-radio slot="end" [value]="i?.value"></ion-radio>
-          </ion-item>
-        </ion-radio-group>
-      </ion-list>
-
-      <ion-list mode="ios">
-        <ion-radio-group value="c">
-          <ion-list-header>
-            <ion-label color="primary">Responder Speed</ion-label>
-          </ion-list-header>
-
-          <ion-item mode="md">
-            <ion-label>Fast</ion-label>
-            <ion-radio slot="end" value="b"></ion-radio>
-          </ion-item>
-
-          <ion-item mode="md">
-            <ion-label>Medium</ion-label>
-            <ion-radio slot="end" value="c"></ion-radio>
-          </ion-item>
-
-          <ion-item mode="md">
-            <ion-label>Slow</ion-label>
-            <ion-radio slot="end" value="f"></ion-radio>
-          </ion-item>
-        </ion-radio-group>
-      </ion-list>
-
-      <ion-item mode="ios">
-        <ion-label position="floating">Notes</ion-label>
-        <ion-textarea rows="4"></ion-textarea>
-      </ion-item>
-
-      <div class="d-flex btns">
-        <div>
-          <ion-button expand="block" color="danger" fill="outline" [routerLink]="['/tabs/history']">
-            Delete Session
-          </ion-button>
-        </div>
-
-        <div>
-          <ion-button expand="block" [routerLink]="['/tabs/history']">
-            Update
-          </ion-button>
-        </div>
-
-      </div>
-
-    </form>
-
-    <ng-container>
-      <div>
-        <h3>
-          <ion-text color="primary">
-            AI Predictions
-          </ion-text>
-        </h3>
-
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Fall Risk</th>
-                <th>BFC</th>
-                <th>PVLA DSS</th>
-                <th>Excerise</th>
-                <th>Responder Speed</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>No</td>
-                <td>F</td>
-                <td>L</td>
-                <td>Planks</td>
-                <td>Fast</td>
-              </tr>
-
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </ng-container>
+  <div *ngIf="userDetail != undefined">
+    <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="false"></app-form>
   </div>
 </ion-content>
