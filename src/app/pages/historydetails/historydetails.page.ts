@@ -255,7 +255,7 @@ export class HistorydetailsPage implements OnInit {
     });
   }
 
-  deleteSession(){
+  deletesSession(e){
     this.http.get2('DeleteSessionData&id='+this.sessionId, true).subscribe((res:any)=>{
       this.general.stopLoading();
       if(res.status == true){

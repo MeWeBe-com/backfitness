@@ -237,6 +237,7 @@ export class FormComponent implements OnInit {
       pvladss : this.pvladss
     })
     this.submitEvent.emit(this.patientForm.value);
+    this.patientForm.reset();
   }
 
   sessionDelete(){

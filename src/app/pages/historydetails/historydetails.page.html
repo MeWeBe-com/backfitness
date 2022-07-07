@@ -34,6 +34,6 @@
 
 
   <div *ngIf="userDetail != undefined">
-    <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="false" (deleteSession)="deleteSession($event)"></app-form>
+    <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="false" (deleteSession)="deletesSession($event)"></app-form>
   </div>
 </ion-content>

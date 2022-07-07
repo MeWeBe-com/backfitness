@@ -151,6 +151,7 @@ export class VideolistPage implements OnInit {
     this.http.post2('SaveForm', data, true).subscribe((res:any)=>{
       this.general.stopLoading();
       if(res.status){
+        this.showForm = false;
         this.general.presentToast('Session Saved Successfully!')
         this.general.goToPage('tabs/history');
       }
