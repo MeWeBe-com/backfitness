@@ -10,8 +10,5 @@
 			"splashImmersive": false,
 			"androidScaleType": "CENTER_CROP"
 		}
-	},
-	"server": {
-		"url": "http://192.168.43.249:8100"
 	}
 }
