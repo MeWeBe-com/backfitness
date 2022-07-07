@@ -240,9 +240,24 @@
       <ion-textarea rows="4" formControlName="notes"></ion-textarea>
     </ion-item>
 
-    <ion-button expand="block" type="submit">
+    <ion-button expand="block" type="submit"  *ngIf="showAutoFill">
       Submit
     </ion-button>
+
+    <div class="d-flex btns"  *ngIf="!showAutoFill">
+      <div>
+        <ion-button expand="block" color="danger" fill="outline" (click)="sessionDelete()">
+          Delete Session
+        </ion-button>
+      </div>
+
+      <div>
+        <ion-button expand="block" type="submit">
+          Update
+        </ion-button>
+      </div>
+
+    </div>
 
   </form>
 

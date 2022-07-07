@@ -32,8 +32,6 @@ export class VideolistPage implements OnInit {
   ionViewWillEnter() {
     this.getVideoList();
     this.getFormData();
-
-    console.log(GlobaldataService.patientData)
   }
 
   getVideoList() {
@@ -47,8 +45,7 @@ export class VideolistPage implements OnInit {
   getFormData() {
     this.http.get2('GetForm', false).subscribe((res:any)=>{
       if(res.status == true){
-        this.formData = res.data.form;
-        this.showForm = true; // 
+        this.formData = res.data.form;  
       }
     })
   }
@@ -146,10 +143,12 @@ export class VideolistPage implements OnInit {
       user_id: GlobaldataService.patientData.id
     };
 
-    console.log(data)
-
+    let v = this.videosList.filter(e=>e.url == '')
+    if(v.length == this.videosList.length){
+      this.general.presentToast('Please Record atleast 1 Video.')
+      //return
+    }
     this.http.post2('SaveForm', data, true).subscribe((res:any)=>{
-      console.log(res);
       this.general.stopLoading();
       if(res.status){
         this.general.presentToast('Session Saved Successfully!')

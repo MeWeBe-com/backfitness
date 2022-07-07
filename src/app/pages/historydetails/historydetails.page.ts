@@ -16,6 +16,7 @@ SwiperCore.use([Pagination]);
 })
 export class HistorydetailsPage implements OnInit {
 
+  sessionId:any;
   userDetail: any;
 
   excerise = [
@@ -175,6 +176,7 @@ export class HistorydetailsPage implements OnInit {
 
   ngOnInit() {
     this.aRoute.params.subscribe((params: any) => {
+      this.sessionId = JSON.parse(params.id);
       this.getData(JSON.parse(params.id))
     });
   }
@@ -189,9 +191,6 @@ export class HistorydetailsPage implements OnInit {
           formData: res.data.formData,
           videoData: res.data.videos
         }
-
-        console.log(this.userDetail)
-
         setTimeout(() => {
           this.userDetail.videoData.map((val, i) => {
             this.showChart(i)
@@ -254,6 +253,31 @@ export class HistorydetailsPage implements OnInit {
         }]
       }
     });
+  }
+
+  deleteSession(){
+    this.http.get2('DeleteSessionData&id='+this.sessionId, true).subscribe((res:any)=>{
+      this.general.stopLoading();
+      if(res.status == true){
+        this.general.presentToast(res.data.message)
+        this.general.goBack();
+      }
+    },(e)=>{
+      console.log(e)
+    })
+  }
+
+  formSubmitEvent(e){
+    let data = {
+      formData: e,
+      id: this.sessionId
+    }
+    this.http.post2('UpdateForm', data, true).subscribe((res:any)=>{
+      this.general.stopLoading();
+      this.general.presentToast('Record Updated!')
+    },(e)=>{
+      console.log(e)
+    })
   }
 
 }

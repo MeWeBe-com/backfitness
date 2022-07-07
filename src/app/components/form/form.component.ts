@@ -151,6 +151,7 @@ export class FormComponent implements OnInit {
   patientForm: FormGroup;
 
   @Output() submitEvent = new EventEmitter<any>();
+  @Output() deleteSession = new EventEmitter<any>();
 
   constructor(
     public general: GeneralService,
@@ -179,7 +180,7 @@ export class FormComponent implements OnInit {
     return this.patientForm.controls;
   }
   
-  autoFillFormHistory(data){
+  autoFillFormHistory(data){   
     this.patientForm.get('fallRisk').setValue(data.fallRisk);
     this.pvladss.forEach((e)=>{
       data.pvladss.map((v)=>{
@@ -189,8 +190,8 @@ export class FormComponent implements OnInit {
       })
     })
     this.excerise.forEach((e)=>{
-      data.excerise.map((v)=>{
-        if(e.val == v.value){
+      data.excerise.map((v)=>{       
+        if(e.val == v){
           this.selectedEx.push(e)
         }
       })
@@ -236,16 +237,10 @@ export class FormComponent implements OnInit {
       pvladss : this.pvladss
     })
     this.submitEvent.emit(this.patientForm.value);
-    // if(this.selectedBfc == ''){
-    //   this.general.presentToast('Please Select BFC Option.');
-    //   return
-    // }
-    // if(this.selectedEx.length == 0){
-    //   this.general.presentToast('Please Select Excerise(s)');
-    //   return
-    // }
+  }
 
-    // this.general.goToPage('tabs/history')
+  sessionDelete(){
+    this.deleteSession.emit(true);
   }
 
 }
