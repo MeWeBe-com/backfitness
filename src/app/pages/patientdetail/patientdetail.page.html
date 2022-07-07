@@ -107,7 +107,7 @@
     </ion-popover>
 
     <ion-list mode="ios">
-      <ion-item button detail *ngFor="let u of list" [routerLink]="['/tabs/videolist']">
+      <ion-item button detail *ngFor="let u of list" (click)="selectClient(u)">
         <ion-label>{{u?.id}} - {{u?.name}}</ion-label>
       </ion-item>
     </ion-list>

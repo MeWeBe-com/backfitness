@@ -256,4 +256,9 @@ export class PatientdetailPage implements OnInit {
     }
   }
 
+  selectClient(c){
+    GlobaldataService.patientData = c;
+    this.general.goToPage('tabs/videolist');
+  }
+
 }
