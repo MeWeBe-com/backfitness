@@ -137,14 +137,15 @@ export class VideolistPage implements OnInit {
     this.videosList[i].pain = e.detail.value;
   }
 
-  toForm() {
-    let r = this.videosList.filter(e => e.video !== '');
-    if (r.length == 0) {
-      this.general.presentToast('Please Upload at least 1 Video.');
-      return
+  formSubmitEvent($event){
+    let data = {
+      videos: this.videosList,
+      formData: $event
     }
-    GlobaldataService.videoData = r;
-    this.general.goToPage('tabs/forms');
+
+    console.log(data)
+
+
   }
 
 }

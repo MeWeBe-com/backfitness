@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { GeneralService } from 'src/app/providers/general.service';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
@@ -12,6 +12,34 @@ declare var Chart: any;
 export class FormComponent implements OnInit {
 
   @Input() data = [];
+
+  pvladss = [
+    {
+      name: 'P',
+      value: 'p',
+      selected: false
+    },
+    {
+      name: 'V',
+      value: 'v',
+      selected: false
+    },
+    {
+      name: 'L',
+      value: 'l',
+      selected: false
+    },
+    {
+      name: 'A',
+      value: 'a',
+      selected: false
+    },
+    {
+      name: 'DSS',
+      value: 'dss',
+      selected: false
+    }
+  ]
 
   excerise = [
     {
@@ -121,25 +149,44 @@ export class FormComponent implements OnInit {
 
   patientForm: FormGroup;
 
+  @Output() submitEvent = new EventEmitter<any>();
+
   constructor(
     public general: GeneralService,
     public formBuilder: FormBuilder
   ) { }
 
   ngOnInit() {
-    console.log(this.data)
     this.initForm()
   }
 
   initForm(){
     this.patientForm = this.formBuilder.group({
-      formName: 'patienForm',
-      formData: this.formBuilder.array(this.data.map(e=> this.createItem(e))),
+      fallRisk: [''],
+      pvladss: [''],
+      excerise: [''],
+      clientImproved: [''],
+      responderSpeed: [''],
+      notes:['']
     })
-
-    console.log(this.patientForm.value)
   }
 
+  get getControl() {
+    return this.patientForm.controls;
+  }
+
+  autoFillForm(){
+    this.patientForm.get('fallRisk').setValue('yes');
+    this.pvladss[2].selected = true;
+    this.selectedEx = [this.excerise[2], this.excerise[3]];
+    this.patientForm.get('excerise').setValue([this.excerise[2], this.excerise[3]]);
+    this.patientForm.get('clientImproved').setValue(7);
+    this.patientForm.get('responderSpeed').setValue('medium');
+  }
+
+  onPvlaChange(e, i){
+    this.pvladss[i].selected = e.detail.checked;
+  }
 
   createItem(e): FormGroup {
     return this.formBuilder.group({
@@ -159,17 +206,21 @@ export class FormComponent implements OnInit {
     this.selectedEx.splice(i, 1)
   }
 
-  submit(){
-    if(this.selectedBfc == ''){
-      this.general.presentToast('Please Select BFC Option.');
-      return
-    }
-    if(this.selectedEx.length == 0){
-      this.general.presentToast('Please Select Excerise(s)');
-      return
-    }
+  onSubmit(){
+    this.patientForm.patchValue({
+      pvladss : this.pvladss
+    })
+    this.submitEvent.emit(this.patientForm.value);
+    // if(this.selectedBfc == ''){
+    //   this.general.presentToast('Please Select BFC Option.');
+    //   return
+    // }
+    // if(this.selectedEx.length == 0){
+    //   this.general.presentToast('Please Select Excerise(s)');
+    //   return
+    // }
 
-    this.general.goToPage('tabs/history')
+    // this.general.goToPage('tabs/history')
   }
 
 }
