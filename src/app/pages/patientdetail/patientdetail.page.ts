@@ -4,6 +4,7 @@ import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { PickerController } from '@ionic/angular';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-patientdetail',
@@ -55,6 +56,7 @@ export class PatientdetailPage implements OnInit {
   list = [];
   list2 = [];
 
+  pltfrm: string;
   constructor(
     public general: GeneralService,
     private pickerCtrl: PickerController,
@@ -67,6 +69,8 @@ export class PatientdetailPage implements OnInit {
   }
 
   ionViewWillEnter(){
+    this.pltfrm = Capacitor.getPlatform();
+    console.log(this.pltfrm)
     this.getClientList();
   }
 
@@ -162,11 +166,7 @@ export class PatientdetailPage implements OnInit {
             {
               text: '11 inches',
               value: '11',
-            },
-            {
-              text: '12 inches',
-              value: '12',
-            },
+            }
           ],
         }
       ],
@@ -199,6 +199,7 @@ export class PatientdetailPage implements OnInit {
       this.general.stopLoading();
       if(res.status == true){
         GlobaldataService.patientData = res.data;
+        this.clientForm.reset();
         this.general.goToPage('tabs/videolist');
       }
     }, (e)=>{

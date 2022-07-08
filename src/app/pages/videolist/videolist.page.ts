@@ -12,6 +12,7 @@ declare var Chart: any
 })
 export class VideolistPage implements OnInit {
 
+  userData: any;
   videosList = [];
 
   isOpen: boolean = false;
@@ -30,6 +31,8 @@ export class VideolistPage implements OnInit {
   }
 
   ionViewWillEnter() {
+    this.userData = GlobaldataService.patientData;
+    console.log(this.userData)
     this.getVideoList();
     this.getFormData();
   }
@@ -140,7 +143,7 @@ export class VideolistPage implements OnInit {
     let data = {
       videos: this.videosList,
       formData: $event,
-      user_id: GlobaldataService.patientData.id
+      user_id: this.userData.id
     };
 
     let v = this.videosList.filter(e=>e.url == '')

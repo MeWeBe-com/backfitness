@@ -21,19 +21,19 @@
   <ng-container *ngIf="segmentValue == 'new'">
     <form [formGroup]="clientForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
       <ion-item>
-        <ion-label position="floating">Full Name</ion-label>
+        <ion-label position="stacked">Full Name</ion-label>
         <ion-input type="text" formControlName="full_name" ></ion-input>
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.full_name.errors?.required">Full Name is required*</ion-note>
       </ion-item>
 
       <ion-item>
-        <ion-label position="floating">Email</ion-label>
+        <ion-label position="stacked">Email</ion-label>
         <ion-input type="email" formControlName="email_address"></ion-input>
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.email_address.errors?.required">Email is required*</ion-note>
       </ion-item>
 
       <ion-item>
-        <ion-label position="floating">Gender</ion-label>
+        <ion-label position="stacked">Gender</ion-label>
         <ion-select formControlName="gender">
           <ion-select-option value="female">Female</ion-select-option>
           <ion-select-option value="male">Male</ion-select-option>
@@ -44,10 +44,10 @@
       <ion-list mode="ios" >
         <ion-radio-group formControlName="age_range">
           <ion-list-header mode="md">
-            <ion-label>Age Range</ion-label>
+            <ion-label [ngClass]="pltfrm == 'ios' ? 'age-label-ios' : 'age-label-md'">Age Range</ion-label>
           </ion-list-header>
 
-          <ion-item *ngFor="let a of ageList" mode="md" >
+          <ion-item *ngFor="let a of ageList" mode="md" [ngClass]="pltfrm == 'ios' ? 'age-list-padd-ios' : ''">
             <ion-label>{{a?.name}}</ion-label>
             <ion-radio slot="end" [value]="a?.value"></ion-radio>
             
@@ -58,7 +58,7 @@
       </ion-list>
 
       <ion-item (click)="openPicker()">
-        <ion-label position="floating">Select Height</ion-label>
+        <ion-label position="stacked">Select Height</ion-label>
         <ion-input [value]="age" readonly formControlName="height"></ion-input>
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.height.errors?.required">Height is required*</ion-note>
       </ion-item>

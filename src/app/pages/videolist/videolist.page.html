@@ -9,6 +9,10 @@
 
 <ion-content>
 
+  <p color="primary" class="ion-text-center name">
+    {{userData?.name}}
+  </p>
+
   <ng-container *ngFor="let a of videosList; let i = index;">
     <ion-card mode="ios">
 
