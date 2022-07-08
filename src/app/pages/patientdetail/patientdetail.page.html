@@ -14,7 +14,7 @@
       <ion-label>New Client</ion-label>
     </ion-segment-button>
     <ion-segment-button value="old">
-      <ion-label>Old Client</ion-label>
+      <ion-label>Existing Client</ion-label>
     </ion-segment-button>
   </ion-segment>
 
@@ -33,8 +33,8 @@
       </ion-item>
 
       <ion-item>
-        <ion-label position="stacked">Gender</ion-label>
-        <ion-select placeholder="Select One" formControlName="gender">
+        <ion-label position="floating">Gender</ion-label>
+        <ion-select formControlName="gender">
           <ion-select-option value="female">Female</ion-select-option>
           <ion-select-option value="male">Male</ion-select-option>
         </ion-select>
@@ -43,8 +43,8 @@
 
       <ion-list mode="ios" >
         <ion-radio-group formControlName="age_range">
-          <ion-list-header>
-            <ion-label color="primary">Age Range</ion-label>
+          <ion-list-header mode="md">
+            <ion-label>Age Range</ion-label>
           </ion-list-header>
 
           <ion-item *ngFor="let a of ageList" mode="md" >

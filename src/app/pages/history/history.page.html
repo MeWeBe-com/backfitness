@@ -21,7 +21,7 @@
           <p><ion-text color="primary">{{appData?.session_name}}</ion-text></p>
         </div>
         <div>
-          <h5><ion-text color="primary">Videos</ion-text></h5>
+          <h5><ion-text color="primary">Sessions</ion-text></h5>
           <p><ion-text color="primary">{{appData?.video_count}}</ion-text></p>
         </div>
       </div>
@@ -62,7 +62,7 @@
   </ion-popover>
 
   <ion-list>
-    <ion-item button detail *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.id]">
+    <ion-item button detail *ngFor="let u of list.reverse()" [routerLink]="['/tabs/historydetails/'+ u?.id]">
       <ion-label>{{u?.user_id}} - {{u?.user_name}}</ion-label>
       <ion-label slot="end">{{u?.date}}</ion-label>
     </ion-item>

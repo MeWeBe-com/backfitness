@@ -95,14 +95,6 @@ export class PatientdetailPage implements OnInit {
           name: 'Feets',
           options: [
             {
-              text: '2 foot',
-              value: '2',
-            },
-            {
-              text: '3 foot',
-              value: '3',
-            },
-            {
               text: '4 foot',
               value: '4',
             },
@@ -199,7 +191,7 @@ export class PatientdetailPage implements OnInit {
   onSubmit() {
     this.submitted = true;
     if(this.clientForm.invalid){
-      this.general.presentToast('Please Fill Form Correctly!');
+      this.general.presentToast('Please fill form correctly');
       return
     }
     

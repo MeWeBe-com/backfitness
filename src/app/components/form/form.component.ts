@@ -14,6 +14,21 @@ export class FormComponent implements OnInit {
   @Input() data: any;
   @Input() showAutoFill: boolean;
 
+  bcfOptions = [
+    {
+      name: 'B',
+      value: 'b'
+    },
+    {
+      name: 'C',
+      value: 'c'
+    },
+    {
+      name: 'F',
+      value: 'f'
+    },
+  ]
+
   pvladss = [
     {
       name: 'P',
@@ -102,7 +117,6 @@ export class FormComponent implements OnInit {
 
   ];
   selectedEx = [];
-  selectedBfc:any = ''; 
 
   improved = [
     {
@@ -168,6 +182,7 @@ export class FormComponent implements OnInit {
   initForm(){
     this.patientForm = this.formBuilder.group({
       fallRisk: [''],
+      bcf: ['', [Validators.required]],
       pvladss: [''],
       excerise: [''],
       clientImproved: [''],
@@ -182,6 +197,7 @@ export class FormComponent implements OnInit {
   
   autoFillFormHistory(data){   
     this.patientForm.get('fallRisk').setValue(data.fallRisk);
+    this.patientForm.get('bcf').setValue(data.bcf);
     this.pvladss.forEach((e)=>{
       data.pvladss.map((v)=>{
         if(e.value == v.value){
@@ -203,6 +219,7 @@ export class FormComponent implements OnInit {
 
   autoFillForm(){
     this.patientForm.get('fallRisk').setValue('yes');
+    this.patientForm.get('bcf').setValue('c');
     this.pvladss[2].selected = true;
     this.selectedEx = [this.excerise[2], this.excerise[3]];
     this.patientForm.get('excerise').setValue([this.excerise[2], this.excerise[3]]);
@@ -236,6 +253,11 @@ export class FormComponent implements OnInit {
     this.patientForm.patchValue({
       pvladss : this.pvladss
     })
+
+    if(this.patientForm.invalid){
+      this.general.presentToast('Please Select BFC Option');
+      return false;
+    }
     this.submitEvent.emit(this.patientForm.value);
     this.patientForm.reset();
   }

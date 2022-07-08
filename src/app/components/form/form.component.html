@@ -12,6 +12,7 @@
           <thead>
             <tr>
               <th>Fall Risk</th>
+              <th>BFC</th>
               <th>PVLA DSS</th>
               <th>Excerise</th>
               <th>Responder Speed</th>
@@ -21,8 +22,13 @@
           <tbody>
             <tr>
               <td>No</td>
+              <td>F</td>
               <td>L</td>
-              <td>Planks</td>
+              <td>
+                <div>Pushups</div>
+                <div>Squats</div>
+                <div>Lunges</div>
+              </td>
               <td>Fast</td>
             </tr>
 
@@ -151,6 +157,21 @@
           <ion-radio slot="end" value="no"></ion-radio>
         </ion-item>
       </ion-radio-group>
+    </ion-list>
+
+    <ion-list mode="ios">
+      <ion-radio-group formControlName="bcf">
+        <ion-list-header>
+          <ion-label color="primary">BCF</ion-label>
+        </ion-list-header>
+
+        <ion-item mode="md" *ngFor="let bf of bcfOptions">
+          <ion-label>{{bf?.name}}</ion-label>
+          <ion-radio slot="end" [value]="bf?.value"></ion-radio>
+        </ion-item>
+
+      </ion-radio-group>
+      <ion-note slot="error" color="danger" *ngIf="getControl.bcf.touched && getControl.bcf.errors?.required">Please Select 1 option*</ion-note>
     </ion-list>
 
     <ion-list mode="ios">
