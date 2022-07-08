@@ -38,7 +38,6 @@ export class VideolistPage implements OnInit {
     this.http.get2('GetVideos', false).subscribe((res: any) => {
       if (res.status == true) {
         this.videosList = res.data.videos;
-        this.showForm =true;
       }
     })
   }

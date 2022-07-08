@@ -64,7 +64,7 @@
   <ion-list>
     <ion-item button detail *ngFor="let u of list.reverse()" [routerLink]="['/tabs/historydetails/'+ u?.id]">
       <ion-label>{{u?.user_id}} - {{u?.user_name}}</ion-label>
-      <ion-label slot="end">{{u?.date}}</ion-label>
+      <ion-label slot="end">{{u?.date | date : 'dd-MM-yyy'}}</ion-label>
     </ion-item>
   </ion-list>
 
