@@ -11,10 +11,15 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { VideoplayerComponent } from "./videoplayer/videoplayer.component";
 import { FormComponent } from "./form/form.component";
 
+import { DatesPipe } from 'src/app/pipes/dates.pipe';
+import { TimesPipe } from 'src/app/pipes/times.pipe';
+
 @NgModule({
   declarations: [
     VideoplayerComponent,
-    FormComponent
+    FormComponent,
+    DatesPipe,
+    TimesPipe
   ],
   imports: [
     CommonModule,
@@ -27,7 +32,9 @@ import { FormComponent } from "./form/form.component";
   ],
   exports: [
     VideoplayerComponent,
-    FormComponent
+    FormComponent,
+    DatesPipe,
+    TimesPipe
   ]
 })
 

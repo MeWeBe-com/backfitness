@@ -7,15 +7,16 @@ import { IonicModule } from '@ionic/angular';
 import { HistoryPageRoutingModule } from './history-routing.module';
 
 import { HistoryPage } from './history.page';
-import { DatesPipe } from 'src/app/pipes/dates.pipe';
+import { ComponentsModule } from 'src/app/components/components.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    HistoryPageRoutingModule
+    HistoryPageRoutingModule,
+    ComponentsModule
   ],
-  declarations: [HistoryPage, DatesPipe]
+  declarations: [HistoryPage]
 })
 export class HistoryPageModule {}

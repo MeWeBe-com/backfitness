@@ -10,8 +10,6 @@ import { HistorydetailsPage } from './historydetails.page';
 import { SwiperModule } from "swiper/angular";
 import { ComponentsModule } from '../../components/components.module';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { DatesPipe } from '../../pipes/dates.pipe';
-import { TimesPipe } from 'src/app/pipes/times.pipe';
 
 @NgModule({
   imports: [
@@ -23,6 +21,6 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     NgSelectModule,
     HistorydetailsPageRoutingModule
   ],
-  declarations: [HistorydetailsPage, DatesPipe, TimesPipe]
+  declarations: [HistorydetailsPage]
 })
-export class HistorydetailsPageModule { }
+export class HistorydetailsPageModule {}

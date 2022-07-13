@@ -21,10 +21,9 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { CountdownModule } from 'ngx-countdown';
 
 import { CameraPreview } from '@awesome-cordova-plugins/camera-preview/ngx';
-import { TimesPipe } from './pipes/times.pipe';
 
 @NgModule({
-  declarations: [AppComponent, TimesPipe],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     IonicModule.forRoot(),
