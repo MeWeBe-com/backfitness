@@ -8,12 +8,12 @@
 </ion-header>
 
 <ion-content>
-  <ion-item lines="none">
+  <ion-item lines="none" *ngIf="userDetail">
     <ion-label>
       {{userDetail?.user?.user_name}}
     </ion-label>
-    <ion-label slot="end">{{userDetail?.date | date :'dd-MM-yyyy'}}
-      <p>{{userDetail?.date | date :'hh:mm a'}}</p>
+    <ion-label slot="end">{{userDetail?.date | dates }}
+      <p>{{userDetail?.date | times }}</p>
     </ion-label>
   </ion-item>
 
