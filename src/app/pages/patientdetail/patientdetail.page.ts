@@ -70,7 +70,6 @@ export class PatientdetailPage implements OnInit {
 
   ionViewWillEnter(){
     this.pltfrm = Capacitor.getPlatform();
-    console.log(this.pltfrm)
     this.getClientList();
   }
 
@@ -178,7 +177,6 @@ export class PatientdetailPage implements OnInit {
         {
           text: 'Confirm',
           handler: (value) => {
-            console.log(value)
             this.age = value.Feets.value + '.' + value.Inches.value + '"';
           },
         },
@@ -199,6 +197,7 @@ export class PatientdetailPage implements OnInit {
       this.general.stopLoading();
       if(res.status == true){
         GlobaldataService.patientData = res.data;
+        this.submitted = false;
         this.clientForm.reset();
         this.general.goToPage('tabs/videolist');
       }
@@ -210,7 +209,6 @@ export class PatientdetailPage implements OnInit {
 
   getClientList(){
     this.http.get2('GetClients', false).subscribe((res:any)=>{
-      console.log(res);
       if(res.status == true){
           this.list = res.data.users;
           this.list2 = res.data.users;

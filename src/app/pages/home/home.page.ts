@@ -20,21 +20,6 @@ export class HomePage implements OnInit {
   ) { }
 
   ngOnInit() {
-    // App.addListener('appStateChange', async ({ isActive }) => {
-    //   console.log('App state changed. Is active?', isActive);
-
-    //   if (isActive) {
-    //     return;
-    //   }
-    //   // The app state has been changed to inactive.
-    //   // Start the background task by calling `beforeExit`.
-    //   const taskId = await BackgroundTask.beforeExit(async () => {
-    //     for(let i = 0; i < 50; i++){
-    //       console.log(i)
-    //     }
-    //     BackgroundTask.finish({ taskId });
-    //   });
-    // });
   }
 
   ionViewWillEnter() {
@@ -52,7 +37,6 @@ export class HomePage implements OnInit {
 
   async getAppInfo() {
     this.appInfo = await App.getInfo();
-    console.log(this.appInfo)
   }
 
   startCamera() {
@@ -71,7 +55,6 @@ export class HomePage implements OnInit {
 
     this.cameraPreview.startCamera(cameraPreviewOpts).then(
       (res) => {
-        console.log(res)
       },
       (err) => {
         console.log(err)

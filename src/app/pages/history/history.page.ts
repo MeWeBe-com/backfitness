@@ -20,6 +20,7 @@ export class HistoryPage implements OnInit {
 
   ngOnInit() {
   }
+  
   ionViewWillEnter() {
     this.getAppData();
     this.getClientList();
@@ -37,7 +38,6 @@ export class HistoryPage implements OnInit {
 
   getClientList() {
     this.http.get2('GetClientsHistory', false).subscribe((res: any) => {
-      console.log(res);
       if (res.status == true) {
         this.list = res.data.clients;
         this.list2 = res.data.clients;
