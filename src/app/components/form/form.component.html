@@ -194,7 +194,7 @@
     <div class="ion-padding-horizontal">
       <ng-select class="custom-ng-select" [items]="excerise" bindLabel="name" bindValue="val" [multiple]="true"
         [closeOnSelect]="false" dropdownPosition="top" (change)="onExceriseSelect($event)" placeholder="Choose Excerise"
-        [searchable]="false" formControlName="excerise">
+        [searchable]="false" formControlName="excerise" [(ngModel)]="selectedExVal">
 
         <ng-template ng-multi-label-tmp>
           <span style="display:block;">Excerises</span>
@@ -218,7 +218,7 @@
       </ion-chip>
     </div>
 
-    <ion-list mode="ios">
+    <!-- <ion-list mode="ios">
       <ion-radio-group formControlName="clientImproved">
         <ion-list-header>
           <ion-label color="primary">Has Client improved?
@@ -231,7 +231,36 @@
           <ion-radio slot="end" [value]="i?.value"></ion-radio>
         </ion-item>
       </ion-radio-group>
+    </ion-list> -->
+
+    <ion-list mode="ios">
+      <ion-list-header>
+        <ion-label color="primary">Has Client improved?
+          <p>1 Least - Most 10</p>
+        </ion-label>
+      </ion-list-header>
     </ion-list>
+    <div class="ion-padding-horizontal">
+      <ng-select class="custom-ng-select" [items]="improved" bindLabel="name" bindValue="value" [multiple]="false"
+        [closeOnSelect]="false" dropdownPosition="top" placeholder="Client improved?"
+        [searchable]="false" formControlName="clientImproved">
+
+        <ng-template ng-multi-label-tmp>
+          <span style="display:block;">Client improved</span>
+        </ng-template>
+        <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
+
+          <div class="d-flex"
+            [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
+            <div style="width: 80%;">{{item.name}}</div>
+            <div style="text-align: center; width: 20%;">
+              <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
+            </div>
+          </div>
+
+        </ng-template>
+      </ng-select>
+    </div>
 
     <ion-list mode="ios">
       <ion-radio-group formControlName="responderSpeed">

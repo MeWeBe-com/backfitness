@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { PatientdetailPageRoutingModule } from './patientdetail-routing.module';
 
 import { PatientdetailPage } from './patientdetail.page';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
   imports: [
@@ -14,6 +15,7 @@ import { PatientdetailPage } from './patientdetail.page';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
+    NgSelectModule,
     PatientdetailPageRoutingModule
   ],
   declarations: [PatientdetailPage]

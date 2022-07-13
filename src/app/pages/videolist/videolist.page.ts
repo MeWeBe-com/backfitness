@@ -33,7 +33,6 @@ export class VideolistPage implements OnInit {
 
   ionViewWillEnter() {
     this.userData = GlobaldataService.patientData;
-    console.log(this.userData);
     this.getVideoList();
     this.getFormData();
   }

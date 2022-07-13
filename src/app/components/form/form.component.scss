@@ -53,6 +53,63 @@ table {
     }
 }
 
+
+.ng-padding-ios{
+    padding-left: 15px;
+}
+.ng-padding-md{
+    padding-left: 10px;
+    border-bottom: 1px solid lightgrey;
+}
+.ng-select {
+    padding-top: 10px;
+    padding-bottom: 0;
+}
+.ng-select.custom-ng-select-md ::ng-deep .ng-select-container {
+    color: var(--ion-color-light) !important;
+    .ng-value-container {
+        color: var(--ion-color-dark);
+
+        .ng-placeholder {
+            color: #000;
+            padding-left: 8px;
+        }
+
+        .ng-value {
+            color: var(--ion-color-dark);
+            padding-left: 5px;
+        }
+
+        
+    }
+    &:after{
+        border-bottom: 0px;
+    }
+
+}
+.ng-select.custom-ng-select-ios ::ng-deep .ng-select-container {
+    color: var(--ion-color-light) !important;
+    border-bottom: 1px solid lightgrey;
+    .ng-value-container {
+        color: var(--ion-color-dark);
+
+        .ng-placeholder {
+            color: #000;
+            font-size: 18px;
+            padding-left: 8px;
+        }
+
+        .ng-value {
+            color: var(--ion-color-dark);
+            padding-left: 5px; 
+        }
+    }
+    &:after{
+        border-bottom: 0px;
+    }
+
+}
+
 .btns{
     div{
         width: 50%;

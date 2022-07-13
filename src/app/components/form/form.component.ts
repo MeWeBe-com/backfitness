@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { GeneralService } from 'src/app/providers/general.service';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
+import { Capacitor } from '@capacitor/core';
 declare var Chart: any;
 
 @Component({
@@ -117,7 +118,7 @@ export class FormComponent implements OnInit {
 
   ];
   selectedEx = [];
-
+  selectedExVal = [];
   improved = [
     {
       name: 1,
@@ -167,10 +168,14 @@ export class FormComponent implements OnInit {
   @Output() submitEvent = new EventEmitter<any>();
   @Output() deleteSession = new EventEmitter<any>();
 
+  pltfrm: string;
+
   constructor(
     public general: GeneralService,
     public formBuilder: FormBuilder
-  ) { }
+  ) { 
+    this.pltfrm = Capacitor.getPlatform();
+  }
 
   ngOnInit() {
     this.initForm()
@@ -207,8 +212,9 @@ export class FormComponent implements OnInit {
     })
     this.excerise.forEach((e)=>{
       data.excerise.map((v)=>{       
-        if(e.val == v){
-          this.selectedEx.push(e)
+        if(e.val == v.val){
+          this.selectedEx.push(e);
+          this.selectedExVal.push(e.val)
         }
       })
     })

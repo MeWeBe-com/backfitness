@@ -41,7 +41,7 @@
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.gender.errors?.required">Gender is required*</ion-note>
       </ion-item>
 
-      <ion-list mode="ios" >
+      <!-- <ion-list mode="ios" >
         <ion-radio-group formControlName="age_range">
           <ion-list-header mode="md">
             <ion-label [ngClass]="pltfrm == 'ios' ? 'age-label-ios' : 'age-label-md'">Age Range</ion-label>
@@ -55,7 +55,30 @@
           
         </ion-radio-group>
         <ion-note slot="error" style="font-size: 12px;padding-left: 16px;" color="danger" *ngIf="submitted && getControl.age_range.errors?.required">Age is required*</ion-note>
-      </ion-list>
+      </ion-list> -->
+
+      <div [ngClass]="pltfrm == 'ios' ? 'ng-padding-ios' : 'ng-padding-md'">
+        <ng-select [ngClass]="pltfrm == 'ios' ? 'custom-ng-select-ios' : 'custom-ng-select-md'" [items]="ageList" bindLabel="name" bindValue="value" [multiple]="false"
+          [closeOnSelect]="true" placeholder="Age Range"
+          [searchable]="false" formControlName="age_range">
+  
+          <ng-template ng-multi-label-tmp>
+            <span style="display:block;">Age Range</span>
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
+  
+            <div class="d-flex"
+              [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
+              <div style="width: 80%;">{{item.name}}</div>
+              <div style="text-align: center; width: 20%;">
+                <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
+              </div>
+            </div>
+  
+          </ng-template>
+        </ng-select>
+        <ion-note slot="error" [ngClass]="pltfrm == 'ios' ? 'error-note-ios' : 'error-note-md'" color="danger" *ngIf="submitted && getControl.age_range.errors?.required">Age is required*</ion-note>
+      </div>
 
       <ion-item (click)="openPicker()">
         <ion-label position="stacked">Select Height</ion-label>
