@@ -41,7 +41,7 @@
     "cordova-plugin-file-transfer": "github:apache/cordova-plugin-file-transfer",
     "cordova-plugin-media-capture": "^4.0.0",
     "moment": "^2.29.4",
-    "ng2-charts": "^3.0.11",
+    "ng2-charts": "^3.1.2",
     "ngx-countdown": "^14.0.0",
     "ngx-plyr": "^4.0.0",
     "plyr": "^3.7.2",

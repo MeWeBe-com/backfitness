@@ -10,6 +10,8 @@ import { HistorydetailsPage } from './historydetails.page';
 import { SwiperModule } from "swiper/angular";
 import { ComponentsModule } from '../../components/components.module';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { NgChartsModule } from 'ng2-charts';
+
 
 @NgModule({
   imports: [
@@ -19,6 +21,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
     SwiperModule,
     ComponentsModule,
     NgSelectModule,
+    NgChartsModule,
     HistorydetailsPageRoutingModule
   ],
   declarations: [HistorydetailsPage]

@@ -6,6 +6,7 @@ import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import SwiperCore, { Pagination } from "swiper";
 declare var Chart: any;
+import { ChartConfiguration, ChartOptions, ChartType } from "chart.js";
 
 SwiperCore.use([Pagination]);
 
@@ -168,6 +169,42 @@ export class HistorydetailsPage implements OnInit {
 
   ];
 
+
+  public lineChartData: ChartConfiguration<'line'>['data'] = {
+    labels: [
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+    ],
+    datasets: [
+      {
+        data: [12, 19, 3, 5, 2, 15],
+        label: 'X',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'red',
+        borderWidth: 1
+      }
+      ,
+      {
+        data: [5, 19, 23, 35, 20, 15],
+        label: 'Y',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'blue',
+        borderWidth: 1
+      }
+    ],
+    
+  };
+  public lineChartOptions: ChartOptions<'line'> = {
+    responsive: true,
+  };
+  public lineChartLegend = true;
+
   constructor(
     private aRoute: ActivatedRoute,
     public general: GeneralService,
@@ -198,7 +235,7 @@ export class HistorydetailsPage implements OnInit {
         }
         setTimeout(() => {
           this.userDetail.videoData.map((val, i) => {
-            this.showChart(i)
+            //this.showChart(i)
           })
         }, 500)
       }
