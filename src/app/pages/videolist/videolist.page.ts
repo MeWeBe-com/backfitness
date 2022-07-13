@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { IonContent } from '@ionic/angular';
 import { CameraService } from 'src/app/providers/camera.service';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
@@ -11,7 +12,7 @@ declare var Chart: any
   styleUrls: ['./videolist.page.scss'],
 })
 export class VideolistPage implements OnInit {
-
+  @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
   userData: any;
   videosList = [];
 
@@ -31,9 +32,14 @@ export class VideolistPage implements OnInit {
   }
 
   ionViewWillEnter() {
-    this.userData = GlobaldataService.patientData;   
+    this.userData = GlobaldataService.patientData;
+    console.log(this.userData);
     this.getVideoList();
     this.getFormData();
+  }
+
+  ionViewDidEnter(){
+    this.myContent.scrollToPoint(0, 0);
   }
 
   getVideoList() {

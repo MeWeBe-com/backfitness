@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { IonContent } from '@ionic/angular';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
@@ -9,9 +10,12 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
   styleUrls: ['./history.page.scss'],
 })
 export class HistoryPage implements OnInit {
+  @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
+
   appData: any;
   list = []
   list2 = [];
+  searchItem:string = '';
 
   constructor(
     public general: GeneralService,
@@ -24,6 +28,14 @@ export class HistoryPage implements OnInit {
   ionViewWillEnter() {
     this.getAppData();
     this.getClientList();
+  }
+
+  ionViewDidEnter(){
+    this.myContent.scrollToPoint(0, 0);
+  }
+
+  ionViewWillLeave(){
+    this.searchItem = '';
   }
 
   getAppData() {

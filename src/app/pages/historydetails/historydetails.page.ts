@@ -1,9 +1,9 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { IonContent } from '@ionic/angular';
+import { AlertController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
-import { Filesystem, Directory } from '@capacitor/filesystem';
-import { SwiperComponent } from "swiper/angular";
 import SwiperCore, { Pagination } from "swiper";
 declare var Chart: any;
 
@@ -15,8 +15,8 @@ SwiperCore.use([Pagination]);
   styleUrls: ['./historydetails.page.scss'],
 })
 export class HistorydetailsPage implements OnInit {
-
-  sessionId:any;
+  @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
+  sessionId: any;
   userDetail: any;
 
   excerise = [
@@ -171,7 +171,8 @@ export class HistorydetailsPage implements OnInit {
   constructor(
     private aRoute: ActivatedRoute,
     public general: GeneralService,
-    public http: HttpService
+    public http: HttpService,
+    private alertController: AlertController
   ) { }
 
   ngOnInit() {
@@ -179,6 +180,10 @@ export class HistorydetailsPage implements OnInit {
       this.sessionId = JSON.parse(params.id);
       this.getData(JSON.parse(params.id))
     });
+  }
+
+  ionViewDidEnter(){
+    this.myContent.scrollToPoint(0, 0);
   }
 
   getData(id) {
@@ -255,27 +260,53 @@ export class HistorydetailsPage implements OnInit {
     });
   }
 
-  deletesSession(e){
-    this.http.get2('DeleteSessionData&id='+this.sessionId, true).subscribe((res:any)=>{
-      this.general.stopLoading();
-      if(res.status == true){
-        this.general.presentToast(res.data.message)
-        this.general.goBack();
-      }
-    },(e)=>{
-      console.log(e)
-    })
+  deletesSession(e) {
+    this.presentAlert();
   }
 
-  formSubmitEvent(e){
+  async presentAlert() {
+    const alert = await this.alertController.create({
+      header: 'Confirm!',
+      message:'Are you sure you want to delete?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          handler: () => {
+
+          }
+        },
+        {
+          text: 'OK',
+          role: 'confirm',
+          handler: () => {
+            this.http.get2('DeleteSessionData&id=' + this.sessionId, true).subscribe((res: any) => {
+              this.general.stopLoading();
+              if (res.status == true) {
+                this.general.presentToast(res.data.message)
+                this.general.goBack();
+              }
+            }, (e) => {
+              console.log(e)
+            })
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+
+  }
+
+  formSubmitEvent(e) {
     let data = {
       formData: e,
       id: this.sessionId
     }
-    this.http.post2('UpdateForm', data, true).subscribe((res:any)=>{
+    this.http.post2('UpdateForm', data, true).subscribe((res: any) => {
       this.general.stopLoading();
       this.general.presentToast('Record Updated!')
-    },(e)=>{
+    }, (e) => {
       console.log(e)
     })
   }

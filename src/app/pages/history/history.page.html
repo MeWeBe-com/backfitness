@@ -31,7 +31,7 @@
 
   <div class="d-flex search">
     <div class="srch">
-      <ion-searchbar animated (ionChange)="searchList($event)" debounce="500"></ion-searchbar>
+      <ion-searchbar animated (ionChange)="searchList($event)" [(ngModel)]="searchItem" debounce="500"></ion-searchbar>
     </div>
     <div class="btn">
       <ion-button icon-only fill="flear" size="large" id="hclick-trigger" >

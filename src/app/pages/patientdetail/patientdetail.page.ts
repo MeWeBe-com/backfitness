@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { IonContent } from '@ionic/angular';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
@@ -12,6 +13,7 @@ import { Capacitor } from '@capacitor/core';
   styleUrls: ['./patientdetail.page.scss'],
 })
 export class PatientdetailPage implements OnInit {
+  @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
 
   segmentValue: string = 'new';
   ageList = [
@@ -57,6 +59,7 @@ export class PatientdetailPage implements OnInit {
   list2 = [];
 
   pltfrm: string;
+  
   constructor(
     public general: GeneralService,
     private pickerCtrl: PickerController,
@@ -71,6 +74,10 @@ export class PatientdetailPage implements OnInit {
   ionViewWillEnter(){
     this.pltfrm = Capacitor.getPlatform();
     this.getClientList();
+  }
+
+  ionViewDidEnter(){
+    this.myContent.scrollToPoint(0, 0);
   }
 
   segmentChanged(e) {
