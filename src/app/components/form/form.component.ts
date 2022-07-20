@@ -90,7 +90,7 @@ export class FormComponent implements OnInit {
     {
       name: 'Dumbbell rows',
       val: 'Dumbbell rows'
-    },{
+    }, {
       name: 'Single-leg deadlifts',
       val: 'Single-leg deadlifts'
     },
@@ -160,7 +160,7 @@ export class FormComponent implements OnInit {
       name: 10,
       value: 10
     },
-    
+
   ];
 
   patientForm: FormGroup;
@@ -173,18 +173,18 @@ export class FormComponent implements OnInit {
   constructor(
     public general: GeneralService,
     public formBuilder: FormBuilder
-  ) { 
+  ) {
     this.pltfrm = Capacitor.getPlatform();
   }
 
   ngOnInit() {
     this.initForm()
-    if(this.showAutoFill == false){
+    if (this.showAutoFill == false) {
       this.autoFillFormHistory(this.data);
     }
   }
 
-  initForm(){
+  initForm() {
     this.patientForm = this.formBuilder.group({
       fallRisk: [''],
       bcf: ['', [Validators.required]],
@@ -192,27 +192,27 @@ export class FormComponent implements OnInit {
       excerise: [''],
       clientImproved: [''],
       responderSpeed: [''],
-      notes:['']
+      notes: ['']
     })
   }
 
   get getControl() {
     return this.patientForm.controls;
   }
-  
-  autoFillFormHistory(data){   
+
+  autoFillFormHistory(data) {
     this.patientForm.get('fallRisk').setValue(data.fallRisk);
     this.patientForm.get('bcf').setValue(data.bcf);
-    this.pvladss.forEach((e)=>{
-      data.pvladss.map((v)=>{
-        if(e.value == v.value){
+    this.pvladss.forEach((e) => {
+      data.pvladss.map((v) => {
+        if (e.value == v.value) {
           e.selected = v.selected;
         }
       })
     })
-    this.excerise.forEach((e)=>{
-      data.excerise.map((v)=>{       
-        if(e.val == v.val){
+    this.excerise.forEach((e) => {
+      data.excerise.map((v) => {
+        if (e.val == v) {
           this.selectedEx.push(e);
           this.selectedExVal.push(e.val)
         }
@@ -223,7 +223,7 @@ export class FormComponent implements OnInit {
     this.patientForm.get('notes').setValue(data.notes);
   }
 
-  autoFillForm(){
+  autoFillForm() {
     this.patientForm.get('fallRisk').setValue('yes');
     this.patientForm.get('bcf').setValue('c');
     this.pvladss[2].selected = true;
@@ -233,7 +233,7 @@ export class FormComponent implements OnInit {
     this.patientForm.get('responderSpeed').setValue('medium');
   }
 
-  onPvlaChange(e, i){
+  onPvlaChange(e, i) {
     this.pvladss[i].selected = e.detail.checked;
   }
 
@@ -247,28 +247,30 @@ export class FormComponent implements OnInit {
     });
   }
 
-  onExceriseSelect(e){
+  onExceriseSelect(e) {
     this.selectedEx = e;
   }
 
-  deleteEx(i){
+  deleteEx(i) {
     this.selectedEx.splice(i, 1)
   }
 
-  onSubmit(){
+  onSubmit() {
     this.patientForm.patchValue({
-      pvladss : this.pvladss
+      pvladss: this.pvladss
     })
 
-    if(this.patientForm.invalid){
+    if (this.patientForm.invalid) {
       this.general.presentToast('Please Select BFC Option');
       return false;
     }
     this.submitEvent.emit(this.patientForm.value);
-    this.patientForm.reset();
+    if (this.showAutoFill == true) {
+      this.patientForm.reset();
+    }
   }
 
-  sessionDelete(){
+  sessionDelete() {
     this.deleteSession.emit(true);
   }
 
