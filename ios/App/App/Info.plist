@@ -27,6 +27,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>to scan devices </string>
 	<key>NSCameraUsageDescription</key>
 	<string>To Record Videos about your Session</string>
 	<key>NSMicrophoneUsageDescription</key>
