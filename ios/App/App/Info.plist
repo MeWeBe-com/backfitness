@@ -28,7 +28,9 @@
 		<true/>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>to scan devices </string>
+	<string>To Scan sensor devices about your session</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>To Scan sensor devices  about your session</string>
 	<key>NSCameraUsageDescription</key>
 	<string>To Record Videos about your Session</string>
 	<key>NSMicrophoneUsageDescription</key>
