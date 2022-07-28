@@ -13,59 +13,67 @@
     {{userData?.name}}
   </p>
 
-  <ng-container *ngFor="let a of videosList; let i = index;">
-    <ion-card mode="ios">
+  <ng-container *ngIf="isScanning">
+    <div class="ion-text-center ion-padding ion-margin">
+      <ion-spinner color="primary"></ion-spinner>
+    </div>
+  </ng-container>
 
-      <ion-item lines="none">
-        <ion-label color="primary">
-          {{(i+1) +') '+ a?.name }}
-          <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
-        </ion-label>
-        <ng-container *ngIf="a?.url == ''">
-          <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
-        </ng-container>
+  <ng-container *ngIf="!isScanning">
+    <ng-container *ngFor="let a of videosList; let i = index;">
+      <ion-card mode="ios">
 
-        <ng-container *ngIf="a?.url != ''">
-          <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
-        </ng-container>
+        <ion-item lines="none">
+          <ion-label color="primary">
+            {{(i+1) +') '+ a?.name }}
+            <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
+          </ion-label>
+          <ng-container *ngIf="a?.url == ''">
+            <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
+          </ng-container>
 
-        <ng-container *ngIf="a?.url != ''">
-          <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
-        </ng-container>
+          <ng-container *ngIf="a?.url != ''">
+            <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
+          </ng-container>
 
-      </ion-item>
+          <ng-container *ngIf="a?.url != ''">
+            <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
+          </ng-container>
 
-      <div *ngIf="a?.url != ''" class="ion-padding-vertical">
-        <app-videoplayer [plrOption]="{src: a?.url, type: 'video/mp4'}"></app-videoplayer>
-      </div>
+        </ion-item>
 
-      <div style="display: block;" *ngIf="a?.url != ''">
-        <canvas id="vidChart{{i}}"></canvas>
-      </div>
+        <div *ngIf="a?.url != ''" class="ion-padding-vertical">
+          <app-videoplayer [plrOption]="{src: a?.url, type: 'video/mp4'}"></app-videoplayer>
+        </div>
 
-      <div *ngIf="a?.url != ''">
+        <div style="display: block;" *ngIf="a?.url != ''">
+          <canvas id="vidChart{{i}}"></canvas>
+        </div>
 
-        <ion-list mode="ios">
-          <ion-radio-group [value]="a?.pain" (ionChange)="selectPain($event, i)">
-            <ion-list-header>
-              <ion-label>Is there any Pain / Discomfort / Restriction?</ion-label>
-            </ion-list-header>
+        <div *ngIf="a?.url != ''">
 
-            <ion-item mode="md">
-              <ion-label>Yes</ion-label>
-              <ion-radio slot="end" value="true"></ion-radio>
-            </ion-item>
+          <ion-list mode="ios">
+            <ion-radio-group [value]="a?.pain" (ionChange)="selectPain($event, i)">
+              <ion-list-header>
+                <ion-label>Is there any Pain / Discomfort / Restriction?</ion-label>
+              </ion-list-header>
 
-            <ion-item mode="md">
-              <ion-label>No</ion-label>
-              <ion-radio slot="end" value="false"></ion-radio>
-            </ion-item>
-          </ion-radio-group>
-        </ion-list>
+              <ion-item mode="md">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="end" value="true"></ion-radio>
+              </ion-item>
 
-      </div>
+              <ion-item mode="md">
+                <ion-label>No</ion-label>
+                <ion-radio slot="end" value="false"></ion-radio>
+              </ion-item>
+            </ion-radio-group>
+          </ion-list>
 
-    </ion-card>
+        </div>
+
+      </ion-card>
+    </ng-container>
   </ng-container>
 
   <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" backdrop-dismiss="false">
@@ -81,7 +89,7 @@
     </ng-template>
   </ion-popover>
 
-  <ng-container *ngIf="showForm">
+  <ng-container *ngIf="!isScanning && showForm">
     <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="true"></app-form>
   </ng-container>
 

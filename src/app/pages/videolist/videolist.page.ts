@@ -24,8 +24,11 @@ export class VideolistPage implements OnInit {
   formData: any;
 
   devices = [];
+  connectedDevices = [];
   isMeasuring: boolean = false;
   isScanning: boolean = false;
+
+  deviceData = [];
 
   constructor(
     public camera: CameraService,
@@ -38,10 +41,11 @@ export class VideolistPage implements OnInit {
   ngOnInit() {
   }
 
-  ionViewWillEnter() {
+  async ionViewWillEnter() {
     this.userData = GlobaldataService.patientData;
     this.getVideoList();
     this.getFormData();
+    await this.connectionManager();
   }
 
   ionViewDidEnter() {
@@ -156,23 +160,37 @@ export class VideolistPage implements OnInit {
     this.videosList[i].pain = e.detail.value;
   }
 
+  async connectionManager() {
+    console.log("calling connectionManager function from js")
+    await IonicNativePluginExample.connectionManager()
+  }
+
   addListeners() {
     IonicNativePluginExample.addListener("EVENT_LISTENER_NAMEQ", ({ message }) => {
       console.log("Notifying->", message);
       this.zone.run(() => {
-        this.devices = message;
+        this.isScanning = false;
+        this.devices = message;       
+        this.connectedDevices = this.devices.filter((e)=> e[2] == 'true');
+
+        debugger;
+        if(this.connectedDevices.length <= 0){
+          this.general.presentToast('Please connect atleast 1 sensor!')!
+          this.general.goToPage('tabs/sensors');
+        }
       })
     });
 
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
       console.log('DEVICE_PLOT_DATA >>> ', message);
       this.zone.run(() => {
-
+        this.deviceData.push(message);
       })
     });
   }
 
   async scanDevice() {
+    this.isScanning = true;
     console.log("calling scanDevice function from js")
     await IonicNativePluginExample.scanDevices()
   }
@@ -190,6 +208,8 @@ export class VideolistPage implements OnInit {
   }
 
   formSubmitEvent($event) {
+    console.log(this.devices, this.deviceData);
+    //return
     let data = {
       videos: this.videosList,
       formData: $event,
