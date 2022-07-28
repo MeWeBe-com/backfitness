@@ -9,9 +9,10 @@ import XsensDotSdk
     var connectList = [XsensDotDevice]()
     var newDeviceList = [[String]]()
     let nc = NotificationCenter.default
+    var startFlag = false
+    var syncEnable = false
     
     
-  
     
     
     @objc func connectionManager(){
@@ -32,16 +33,16 @@ import XsensDotSdk
             return
         }
         
-        deviceList.removeAll()
-        newDeviceList.removeAll()
+//        deviceList.removeAll()
+//        newDeviceList.removeAll()
         
-           if connectList.count != 0 {
-               
-               deviceList += connectList
-            }
+        if connectList.count != 0 {
+            
+            deviceList += connectList
+        }
         
         XsensDotConnectionManager.scan()
-      
+        
         
     }
     
@@ -52,17 +53,17 @@ import XsensDotSdk
             if device.macAddress == udid && !device.stateIsConnected(){
                 
                 
-                    print("conncted")
-                    connectList.append(device)
-                    /// connect a sensor
-                    XsensDotConnectionManager.connect(device)
-                    /// add to DevicePool.
-                    /// Reconnection has Two conditions,please also unbind it after disconnected .
-                    /// 1. [XsensDotReconnectManager setEnable:YES];
-                    /// 2. [XsensDotDevicePool bindDevice:device]
-                    XsensDotDevicePool.bindDevice(device)
-                    print("bind")
-            
+                print("conncted")
+                connectList.append(device)
+                /// connect a sensor
+                XsensDotConnectionManager.connect(device)
+                /// add to DevicePool.
+                /// Reconnection has Two conditions,please also unbind it after disconnected .
+                /// 1. [XsensDotReconnectManager setEnable:YES];
+                /// 2. [XsensDotDevicePool bindDevice:device]
+                XsensDotDevicePool.bindDevice(device)
+                print("bind")
+                
                 
             }
             else {
@@ -77,7 +78,7 @@ import XsensDotSdk
             return true;
         }
         
-
+        
         
     }
     
@@ -85,12 +86,14 @@ import XsensDotSdk
         
         
         
-        print("Device ScanCompleted\(deviceList.first)")
+        print("Device ScanCompleted\(deviceList) +|+ \(newDeviceList)")
         
         
         
         nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
-
+        
+        
+        
     }
     
     func disconnectAll(){
@@ -127,7 +130,7 @@ import XsensDotSdk
     
     public func onDeviceConnectSucceeded(_ device: XsensDotDevice) {
         print("Device Connect Succeeded:\n Device macAddress:\(device.macAddress) -|- Device Name:\(device.displayName())")
-       
+        
         for (index,element) in newDeviceList.enumerated(){
             if let _ =  element.firstIndex(of: device.macAddress){
                 newDeviceList[index] = [device.displayName(),device.macAddress,"\(device.stateIsConnected())"]
@@ -136,22 +139,108 @@ import XsensDotSdk
             
         }
         nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
+        handleStartButton()
         
     }
     
     public func onDiscover(_ device: XsensDotDevice) {
         print("Device Discover:\n Device macAddress:\(device.macAddress) -|- Device Name:\(device.displayName())")
-            if !deviceList.contains(device) {
-                deviceList.append(device)
-                newDeviceList.append([device.displayName(),device.macAddress,"\(device.stateIsConnected())"])
-            }
+        if !deviceList.contains(device) {
+            deviceList.append(device)
+            newDeviceList.append([device.displayName(),device.macAddress,"\(device.stateIsConnected())"])
             
+            print("new device found \(newDeviceList.count) -> \(device.displayName())\(device.macAddress)\(device.stateIsConnected())")
+        }
+        
         
     }
     
+    //MARK: - Handle Measure
+    // drop down show measuring function
+    // on click open new page and show the start button
+    // after click on start button device will start the measuring part
+    // after measureing device will store the data
     
+    func stopMeasure(){
+        
+        self.startFlag = false;
+        for devices in connectList
+        {
+            devices.plotMeasureEnable = false
+        }
+        
+    }
     
+    func disappearMeasuringScreen(){
+        stopMeasure()
+    }
     
+    func handleStartButton()
+    {
+        if self.startFlag
+        {
+            stopMeasure()
+        }
+        else
+        {
+            if syncEnable
+            {
+                startSync()
+            }
+            else
+            {
+                startMeasure()
+            }
+        }
+    }
+    
+
+    func startSync(){
+
+        let block:XsensDotSyncResultBolck = { array in
+            for item in array {
+                print("XsensDotSyncResultBolck->\(item)")
+            }
+            
+        }
+        XsensDotSyncManager.startSync(deviceList, result: block)
+    }
+    
+    /// Start the real-time streaming
+    /// This will start after sychronization success
+    func startMeasure()
+    {
+        self.startFlag = true
+//        self.tableView.hidden = NO;
+        for device in self.connectList
+        {
+            device.plotMeasureMode = XSBleDevicePayloadMode.completeEuler//XSBleDevicePayloadCompleteEuler;
+            device.plotLogEnable = true
+            device.plotMeasureEnable = true
+            device.setDidParsePlotDataBlock { data in
+                
+                let dataWithID = ["macID":[device.macAddress: ["orientation":
+                                                                ["euler0":data.euler0,
+                                                                 "euler1":data.euler1,
+                                                                 "euler2":data.euler2]
+                                                             ,"freeAcc":
+                                                                ["freeAccX":data.freeAccX,
+                                                                 "data.freeAccY":data.freeAccY,
+                                                                 "data.freeAccZ":data.freeAccZ]
+                                                            ]
+                                          ]
+                                   
+                                ]
+                
+                self.nc.post(name: Notification.Name("plotData"), object: nil, userInfo: ["PlotData":dataWithID]);
+//                print("orientation | \(data.euler0), \(data.euler1), \(data.euler2)")
+//                print("freeAcc | \(data.freeAccX), \(data.freeAccY), \(data.freeAccZ)")
+                
+            }
+            }
+        
+    }
+
     
     
     

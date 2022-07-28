@@ -1,5 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, NgZone } from '@angular/core';
 import { IonContent } from '@ionic/angular';
+import { IonicNativePluginExample } from 'src/app/plugins/IonicNativePluginExample';
 import { CameraService } from 'src/app/providers/camera.service';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
@@ -22,10 +23,16 @@ export class VideolistPage implements OnInit {
   showForm: boolean = false;
   formData: any;
 
+  devices = [];
+  isMeasuring: boolean = false;
+  isScanning: boolean = false;
+
   constructor(
     public camera: CameraService,
     public general: GeneralService,
-    public http: HttpService
+    public http: HttpService,
+    public zone: NgZone,
+
   ) { }
 
   ngOnInit() {
@@ -37,8 +44,12 @@ export class VideolistPage implements OnInit {
     this.getFormData();
   }
 
-  ionViewDidEnter(){
+  ionViewDidEnter() {
     this.myContent.scrollToPoint(0, 0);
+    this.addListeners();
+    setTimeout(() => {
+      this.scanDevice();
+    }, 1000)
   }
 
   getVideoList() {
@@ -50,9 +61,9 @@ export class VideolistPage implements OnInit {
   }
 
   getFormData() {
-    this.http.get2('GetForm', false).subscribe((res:any)=>{
-      if(res.status == true){
-        this.formData = res.data.form;  
+    this.http.get2('GetForm', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.formData = res.data.form;
       }
     })
   }
@@ -66,7 +77,9 @@ export class VideolistPage implements OnInit {
     if (event.action == "done") {
       setTimeout(async () => {
         this.isOpen = false;
+        this.toggleMeasuring();
         let res = await this.camera.recordVid(1, 10);
+        this.toggleMeasuring();
         if (res) {
           await this.general.presentLoading();
           this.uploadVid(res[0].fullPath, this.isOpenIndex);
@@ -143,26 +156,59 @@ export class VideolistPage implements OnInit {
     this.videosList[i].pain = e.detail.value;
   }
 
-  formSubmitEvent($event){
+  addListeners() {
+    IonicNativePluginExample.addListener("EVENT_LISTENER_NAMEQ", ({ message }) => {
+      console.log("Notifying->", message);
+      this.zone.run(() => {
+        this.devices = message;
+      })
+    });
+
+    IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
+      console.log('DEVICE_PLOT_DATA >>> ', message);
+      this.zone.run(() => {
+
+      })
+    });
+  }
+
+  async scanDevice() {
+    console.log("calling scanDevice function from js")
+    await IonicNativePluginExample.scanDevices()
+  }
+
+  async toggleMeasuring() {
+    this.isMeasuring = !this.isMeasuring;
+
+    if (this.isMeasuring) {
+      console.log('Measuring has been started')
+      await IonicNativePluginExample.startMeasure()
+    } else {
+      console.log('Measuring has been stopped')
+      await IonicNativePluginExample.stopMeasure()
+    }
+  }
+
+  formSubmitEvent($event) {
     let data = {
       videos: this.videosList,
       formData: $event,
       user_id: this.userData.id
     };
 
-    let v = this.videosList.filter(e=>e.url == '')
-    if(v.length == this.videosList.length){
+    let v = this.videosList.filter(e => e.url == '')
+    if (v.length == this.videosList.length) {
       this.general.presentToast('Please Record atleast 1 Video.')
       //return
     }
-    this.http.post2('SaveForm', data, true).subscribe((res:any)=>{
+    this.http.post2('SaveForm', data, true).subscribe((res: any) => {
       this.general.stopLoading();
-      if(res.status){
+      if (res.status) {
         this.showForm = false;
         this.general.presentToast('Session Saved Successfully!')
         this.general.goToPage('tabs/history');
       }
-    }, (e)=>{
+    }, (e) => {
       console.log(e)
     })
 

@@ -10,28 +10,11 @@ import { GeneralService } from 'src/app/providers/general.service';
 })
 export class SensorsPage implements OnInit {
 
-  list = [
-    {
-      name: 'DOT 1',
-      mac: 'D4:22:HH:00:2E:51'
-    },
-    {
-      name: 'DOT 2',
-      mac: 'P7:88:FF:05:4R:63'
-    },
-    {
-      name: 'DOT 3',
-      mac: 'R5:64:GG:87:6T:77'
-    },
-    {
-      name: 'DOT 4',
-      mac: 'W2:45:EE:66:9L:56'
-    },
-    {
-      name: 'DOT 5',
-      mac: 'A6:68:KK:37:8V:69'
-    }
-  ]
+  isScanning: boolean = false;
+
+  devices = [];
+  isMeasuring: boolean = false;
+
   constructor(
     public zone: NgZone,
     public general: GeneralService
@@ -40,43 +23,43 @@ export class SensorsPage implements OnInit {
   ngOnInit() {
   }
 
-  scanning: boolean = false;
-  devices = [];
-
   async ionViewWillEnter(){
     await this.connectionManager();
     this.addListeners();
-    this.devices = GlobaldataService.connectedDevices;
-    
   }
 
   ionViewDidEnter(){
+    setTimeout(() => {
+      this.scanDevice();
+    }, 1000)
+  }
+
+  doRefresh(event) {
+    setTimeout(() => {
+      this.scanDevice();
+      event.target.complete();
+    }, 500);
   }
 
   addListeners() {
     IonicNativePluginExample.addListener("EVENT_LISTENER_NAMEQ", ({message}) => {
       console.log("Notifying->", message);
-      this.zone.run(async()=>{
-        
+      this.zone.run(()=>{        
+        this.isScanning = false;
+        this.devices = message;
+      })
+    });
 
-        let res = GlobaldataService.connectedDevices.filter(e=> e[2] == 'true');
-        console.log(res)
-
-        let a = message.filter(e=> e[2] == 'false');
-
-        let temp = [...res , ...a];
-        console.log(temp)
-
-        this.devices = [... new Set(temp)]
-        console.log('my devices' , this.devices);
+    IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({message}) => {
+      console.log('DEVICE_PLOT_DATA >>> ', message);
+      this.zone.run(()=>{
 
       })
-      //this.devices = message
-      this.scanning = false
     });
   }
 
   async scanDevice() {
+    this.isScanning = true;
     console.log("calling scanDevice function from js")
     await IonicNativePluginExample.scanDevices()
   }
@@ -97,17 +80,19 @@ export class SensorsPage implements OnInit {
   }
 
   async connectToDevice(e, device: string) {
+    await this.connectSpecifiDevice(device[1]);    
+  }
 
-    if(e.detail.checked){
-      let arr = [device[0], device[1], 'true'];
-      GlobaldataService.connectedDevices.push(arr);
-    }else{
-      
-      let arr = GlobaldataService.connectedDevices.filter(e=> e[1] != device[1]);
-      GlobaldataService.connectedDevices = arr;
+  async toggleMeasuring() {
+    this.isMeasuring = !this.isMeasuring;
+
+    if (this.isMeasuring) {
+      console.log('Measuring has been started')
+      await IonicNativePluginExample.startMeasure()
+    } else {
+      console.log('Measuring has been stopped')
+      await IonicNativePluginExample.stopMeasure()
     }
-    await this.connectSpecifiDevice(device[1]);
-    
   }
 
 }

@@ -7,7 +7,9 @@ interface NativePluginInterface extends Plugin {
     scanDevices: () => Promise<void>;
     connectionManager: () => Promise<void>;
     CoonectionviewWillDisappear: () => Promise<void>;
-    connectSpecifiDevice: (options: { udid: string }) => Promise<Record<"message", string>>
+    connectSpecifiDevice: (options: { udid: string }) => Promise<Record<"message", string>>;
+    startMeasure: () => Promise<void>;
+    stopMeasure: () => Promise<void>;
 }
 
 // it's important that both Android and iOS plugins have the same name

@@ -21,6 +21,8 @@ public class IonicNativePluginExample: CAPPlugin {
         call.resolve()
     }
     
+    
+    
     @objc func CoonectionviewWillDisappear(_ call: CAPPluginCall){
         implementation.CoonectionviewWillDisappear()
         call.resolve()
@@ -44,5 +46,36 @@ public class IonicNativePluginExample: CAPPlugin {
         implementation.disconnectAll()
         call.resolve()
     }
+    
+    @objc func handleStartButton(_ call: CAPPluginCall){
+        implementation.handleStartButton()
+        call.resolve()
+    }
+    
+    @objc func disappearMeasuringScreen(_ call: CAPPluginCall){
+        implementation.disappearMeasuringScreen()
+        call.resolve()
+    }
+    @objc func startMeasure(_ call: CAPPluginCall){
+        implementation.startFlag = true
+        implementation.startMeasure()
+        nc.addObserver(self, selector: #selector(DevicePlotData), name: Notification.Name("plotData"), object: nil)
+        call.resolve()
+    }
+    @objc func stopMeasure(_ call: CAPPluginCall){
+        implementation.startFlag = false
+        implementation.stopMeasure()
+        nc.removeObserver(self, name: NSNotification.Name("plotData"), object: nil)
+        call.resolve()
+    }
+    
+    @objc func DevicePlotData(notification: Notification){
+        print("DEVICE_PLOT_DATA")
+        self.notifyListeners("DEVICE_PLOT_DATA", data: [
+            "message":notification.userInfo!["PlotData"]! as Any])
+    }
+
+    
+    
 
 }
