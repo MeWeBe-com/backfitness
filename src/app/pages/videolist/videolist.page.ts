@@ -102,58 +102,11 @@ export class VideolistPage implements OnInit {
         await this.general.stopLoading();
         this.videosList[i].url = res.data;
         this.showForm = true;
-        setTimeout(() => {
-          this.showChart(i);
-        }, 100)
       }
     }, async (e) => {
       console.log(e)
       await this.general.stopLoading();
     })
-  }
-
-  showChart(i) {
-    let ctx = document.getElementById('vidChart' + i);
-    let myChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: [
-          '1',
-          '2',
-          '3',
-          '4',
-          '5',
-          '6'
-        ],
-        datasets: [{
-          label: 'X',
-          lineTension: 0.4,
-          data: [12, 19, 3, 5, 2, 15],
-          borderColor: [
-            'red',
-          ],
-          borderWidth: 1
-        },
-        {
-          label: 'Y',
-          lineTension: 0.4,
-          data: [10, 19, 13, 15, 12, 15],
-          borderColor: [
-            'green',
-          ],
-          borderWidth: 1
-        },
-        {
-          label: 'Z',
-          lineTension: 0.4,
-          data: [5, 19, 23, 35, 20, 15],
-          borderColor: [
-            'blue',
-          ],
-          borderWidth: 1
-        }]
-      }
-    });
   }
 
   selectPain(e, i) {

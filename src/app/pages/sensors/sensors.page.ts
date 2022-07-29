@@ -23,12 +23,12 @@ export class SensorsPage implements OnInit {
   ngOnInit() {
   }
 
-  async ionViewWillEnter(){
+  async ionViewWillEnter() {
     await this.connectionManager();
     this.addListeners();
   }
 
-  ionViewDidEnter(){
+  ionViewDidEnter() {
     setTimeout(() => {
       this.scanDevice();
     }, 1000)
@@ -42,17 +42,17 @@ export class SensorsPage implements OnInit {
   }
 
   addListeners() {
-    IonicNativePluginExample.addListener("EVENT_LISTENER_NAMEQ", ({message}) => {
+    IonicNativePluginExample.addListener("EVENT_LISTENER_NAMEQ", ({ message }) => {
       console.log("Notifying->", message);
-      this.zone.run(()=>{        
+      this.zone.run(() => {
         this.isScanning = false;
         this.devices = message;
       })
     });
 
-    IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({message}) => {
+    IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
       console.log('DEVICE_PLOT_DATA >>> ', message);
-      this.zone.run(()=>{
+      this.zone.run(() => {
 
       })
     });
@@ -76,11 +76,11 @@ export class SensorsPage implements OnInit {
 
   async connectSpecifiDevice(udid: string) {
     console.log("calling CoonectionScanStopWhenViewWillDisappear function from js")
-    await IonicNativePluginExample.connectSpecifiDevice({udid})
+    await IonicNativePluginExample.connectSpecifiDevice({ udid })
   }
 
-  async connectToDevice(e, device: string) {
-    await this.connectSpecifiDevice(device[1]);    
+  async connectToDevice(e, device: any) {
+    await this.connectSpecifiDevice(device.macId);
   }
 
   async toggleMeasuring() {

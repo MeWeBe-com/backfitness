@@ -9,6 +9,8 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
+  <ion-button (click)="toggleMeasuring()">Start </ion-button>
+
   <ng-container *ngIf="isScanning">
     <div class="ion-text-center ion-padding ion-margin">
       <ion-spinner color="primary"></ion-spinner>
@@ -17,14 +19,14 @@
 
   <ng-container *ngIf="!isScanning">
     <ion-list>
-      <ion-item *ngFor="let s of devices">
+      <ion-item *ngFor="let d of devices">
         <ion-label color="primary">
-          {{s[0]}}
+          {{d?.name}}
           <p>
-            {{s[1]}}
+            {{d?.macId}}
           </p>
         </ion-label>
-        <ion-toggle slot="end" [checked]="s[2]" (ionChange)="connectToDevice($event, s)"></ion-toggle>
+        <ion-toggle slot="end" [checked]="d?.status" (ionChange)="connectToDevice($event, d)"></ion-toggle>
       </ion-item>
     </ion-list>
   </ng-container>

@@ -7,9 +7,11 @@ import { IonicModule } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
 import { PlyrModule } from 'ngx-plyr';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { NgChartsModule } from "ng2-charts";
 
 import { VideoplayerComponent } from "./videoplayer/videoplayer.component";
 import { FormComponent } from "./form/form.component";
+import { ChartComponent } from "./chart/chart.component";
 
 import { DatesPipe } from 'src/app/pipes/dates.pipe';
 import { TimesPipe } from 'src/app/pipes/times.pipe';
@@ -18,6 +20,7 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
   declarations: [
     VideoplayerComponent,
     FormComponent,
+    ChartComponent,
     DatesPipe,
     TimesPipe
   ],
@@ -28,11 +31,13 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     RouterModule,
     PlyrModule,
     ReactiveFormsModule,
-    NgSelectModule
+    NgSelectModule,
+    NgChartsModule
   ],
   exports: [
     VideoplayerComponent,
     FormComponent,
+    ChartComponent,
     DatesPipe,
     TimesPipe
   ]

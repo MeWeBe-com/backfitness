@@ -7,7 +7,7 @@ import XsensDotSdk
     
     var deviceList = [XsensDotDevice]()
     var connectList = [XsensDotDevice]()
-    var newDeviceList = [[String]]()
+    var newDeviceList = [[String:Any]]()
     let nc = NotificationCenter.default
     var startFlag = false
     var syncEnable = false
@@ -117,10 +117,12 @@ import XsensDotSdk
         print("Device Disconnected:\n Device macAddress:\(device.macAddress) -|- Device Name:\(device.displayName())")
         
         for (index,element) in newDeviceList.enumerated(){
-            if let _ =  element.firstIndex(of: device.macAddress){
-                newDeviceList[index] = [device.displayName(),device.macAddress,"\(device.stateIsConnected())"]
+            if element["macId"] as! String == device.macAddress {
+                let finalList = ["name":device.displayName(),"macId":device.macAddress,"status":"\(device.stateIsConnected())"]
+                newDeviceList[index] = finalList
                 break
             }
+
             
         }
         nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
@@ -131,12 +133,16 @@ import XsensDotSdk
     public func onDeviceConnectSucceeded(_ device: XsensDotDevice) {
         print("Device Connect Succeeded:\n Device macAddress:\(device.macAddress) -|- Device Name:\(device.displayName())")
         
+        
+        
+        
         for (index,element) in newDeviceList.enumerated(){
-            if let _ =  element.firstIndex(of: device.macAddress){
-                newDeviceList[index] = [device.displayName(),device.macAddress,"\(device.stateIsConnected())"]
+            if element["macId"] as! String == device.macAddress {
+                let finalList = ["name":device.displayName(),"macId":device.macAddress,"status":"\(device.stateIsConnected())"]
+                newDeviceList[index] = finalList
                 break
             }
-            
+           
         }
         nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
         handleStartButton()
@@ -147,7 +153,8 @@ import XsensDotSdk
         print("Device Discover:\n Device macAddress:\(device.macAddress) -|- Device Name:\(device.displayName())")
         if !deviceList.contains(device) {
             deviceList.append(device)
-            newDeviceList.append([device.displayName(),device.macAddress,"\(device.stateIsConnected())"])
+            let finalList = ["name":device.displayName(),"macId":device.macAddress,"status":"\(device.stateIsConnected())"]
+            newDeviceList.append(finalList)
             
             print("new device found \(newDeviceList.count) -> \(device.displayName())\(device.macAddress)\(device.stateIsConnected())")
         }
@@ -211,6 +218,7 @@ import XsensDotSdk
     func startMeasure()
     {
         self.startFlag = true
+//        9990593284
 //        self.tableView.hidden = NO;
         for device in self.connectList
         {
@@ -219,18 +227,15 @@ import XsensDotSdk
             device.plotMeasureEnable = true
             device.setDidParsePlotDataBlock { data in
                 
-                let dataWithID = ["macID":[device.macAddress: ["orientation":
-                                                                ["euler0":data.euler0,
-                                                                 "euler1":data.euler1,
-                                                                 "euler2":data.euler2]
-                                                             ,"freeAcc":
-                                                                ["freeAccX":data.freeAccX,
-                                                                 "data.freeAccY":data.freeAccY,
-                                                                 "data.freeAccZ":data.freeAccZ]
-                                                            ]
-                                          ]
-                                   
-                                ]
+                let dataWithID = ["macID":["deviceName": device.macAddress,"data":["orientation":
+                                                                                    ["euler0":data.euler0,
+                                                                                     "euler1":data.euler1,
+                                                                                     "euler2":data.euler2]
+                                                                                 ,"freeAcc":
+                                                                                    ["freeAccX":data.freeAccX,
+                                                                                     "data.freeAccY":data.freeAccY,
+                                                                                     "data.freeAccZ":data.freeAccZ]
+                                                                                ]]]
                 
                 self.nc.post(name: Notification.Name("plotData"), object: nil, userInfo: ["PlotData":dataWithID]);
 //                print("orientation | \(data.euler0), \(data.euler1), \(data.euler2)")
