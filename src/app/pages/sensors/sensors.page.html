@@ -9,15 +9,13 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <ion-button (click)="toggleMeasuring()">Start </ion-button>
-
   <ng-container *ngIf="isScanning">
     <div class="ion-text-center ion-padding ion-margin">
       <ion-spinner color="primary"></ion-spinner>
     </div>
   </ng-container>
 
-  <ng-container *ngIf="!isScanning">
+  <ng-container *ngIf="!isScanning || devices.length > 0">
     <ion-list>
       <ion-item *ngFor="let d of devices">
         <ion-label color="primary">

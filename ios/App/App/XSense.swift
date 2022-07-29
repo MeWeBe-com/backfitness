@@ -233,8 +233,8 @@ import XsensDotSdk
                                                                                      "euler2":data.euler2]
                                                                                  ,"freeAcc":
                                                                                     ["freeAccX":data.freeAccX,
-                                                                                     "data.freeAccY":data.freeAccY,
-                                                                                     "data.freeAccZ":data.freeAccZ]
+                                                                                     "freeAccY":data.freeAccY,
+                                                                                     "freeAccZ":data.freeAccZ]
                                                                                 ]]]
                 
                 self.nc.post(name: Notification.Name("plotData"), object: nil, userInfo: ["PlotData":dataWithID]);
