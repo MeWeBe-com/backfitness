@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-declare var Chart: any;
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { ChartConfiguration, ChartOptions, ChartType } from "chart.js";
+import { BaseChartDirective } from 'ng2-charts';
 
 @Component({
   selector: 'app-chart',
@@ -8,23 +8,27 @@ import { ChartConfiguration, ChartOptions, ChartType } from "chart.js";
   styleUrls: ['./chart.component.scss'],
 })
 export class ChartComponent implements OnInit {
+  @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
 
-  constructor() { }
+  @Input() chartData: any;
 
-  ngOnInit() { }
+  public lineChartOptions: ChartOptions<'line'> = {
+    responsive: true,
+    plugins: {
+      tooltip: {
+        enabled: false
+      },
+    }
+  };
+  public lineChartLegend = false;
 
   public lineChartData: ChartConfiguration<'line'>['data'] = {
     labels: [
-      '1',
-      '2',
-      '3',
-      '4',
-      '5',
-      '6',
+      '',
     ],
     datasets: [
       {
-        data: [-12, 19, 3, 5, 2, -15],
+        data: [0, 0, 0, 0, 0],
         label: 'X',
         fill: false,
         tension: 0.5,
@@ -33,7 +37,7 @@ export class ChartComponent implements OnInit {
       }
       ,
       {
-        data: [5, 19, 23, -35, 20, 15],
+        data: [0, 0, 0, 0, 0],
         label: 'Y',
         fill: false,
         tension: 0.5,
@@ -41,7 +45,7 @@ export class ChartComponent implements OnInit {
         borderWidth: 1
       },
       {
-        data: [12, -19, 8, 25, -12, 21],
+        data: [0, 0, 0, 0, 0],
         label: 'Z',
         fill: false,
         tension: 0.5,
@@ -51,15 +55,50 @@ export class ChartComponent implements OnInit {
     ],
 
   };
-  public lineChartOptions: ChartOptions<'line'> = {
-    responsive: true,
-    plugins: {
-      tooltip: {
-        enabled: false
-      },
-      
-    }
-  };
-  public lineChartLegend = false;
+
+  constructor() { }
+
+  ngOnInit() {
+    setTimeout(() => {
+      let newArr = this.pickRandom(this.chartData, 100);      
+      let sort = newArr?.sort((a, b) => (a.index > b.index ? 1 : -1));
+      console.log(sort);
+
+      sort.map((val, i) => {
+        this.pushOne(val.x, val.y, val.z, '');
+      })
+
+    }, 100)
+  }
+
+  pickRandom(arr, count) {
+    let _arr = [...arr];
+    return [...Array(count)].map(() => _arr.splice(Math.floor(Math.random() * _arr.length), 1)[0]);
+  }
+
+  public pushOne(xd, yd, zd, l): void {
+    this.lineChartData.datasets.forEach((lines, i) => {
+
+      if (lines.label == "X") {
+        lines.data.push(xd);
+      }
+
+      if (lines.label == "Y") {
+        lines.data.push(yd);
+      }
+
+      if (lines.label == "Z") {
+        lines.data.push(zd);
+      }
+
+    });
+
+    this.lineChartData?.labels?.push(l);
+    this.chart?.update();
+  }
+
+
+
+
 
 }

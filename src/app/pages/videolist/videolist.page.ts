@@ -30,6 +30,8 @@ export class VideolistPage implements OnInit {
 
   deviceData = [];
 
+  chartData = [];
+
   constructor(
     public camera: CameraService,
     public general: GeneralService,
@@ -53,13 +55,16 @@ export class VideolistPage implements OnInit {
     this.addListeners();
     setTimeout(() => {
       this.scanDevice();
-    }, 1000)
+    }, 1000);
   }
 
   getVideoList() {
     this.http.get2('GetVideos', false).subscribe((res: any) => {
       if (res.status == true) {
         this.videosList = res.data.videos;
+        this.videosList.forEach((e) => {
+          e.deviceData = []
+        })
       }
     })
   }
@@ -100,6 +105,20 @@ export class VideolistPage implements OnInit {
     this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop()).subscribe(async (res: any) => {
       if (res.status == true) {
         await this.general.stopLoading();
+        
+        let data = [];
+        this.videosList[i].deviceData.map((val, i) => {
+          data.push(
+            {
+              index: i,
+              x: val.macID.data.freeAcc.freeAccX,
+              y: val.macID.data.freeAcc.freeAccY,
+              z: val.macID.data.freeAcc.freeAccz,
+              label: ''
+            }
+          );
+        })
+        this.chartData[i] = data;
         this.videosList[i].url = res.data;
         this.showForm = true;
       }
@@ -123,21 +142,21 @@ export class VideolistPage implements OnInit {
       console.log("Notifying->", message);
       this.zone.run(() => {
         this.isScanning = false;
-        this.devices = message;       
-        this.connectedDevices = this.devices.filter((e)=> e[2] == 'true');
+        this.devices = message;
+        this.connectedDevices = this.devices.filter((e) => e.status == 'true');
 
-        debugger;
-        if(this.connectedDevices.length <= 0){
-          this.general.presentToast('Please connect atleast 1 sensor!')!
+        if (this.connectedDevices.length <= 0) {
+          this.general.presentToast('Please connect atleast 1 sensor!');
           this.general.goToPage('tabs/sensors');
         }
       })
     });
 
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
-      console.log('DEVICE_PLOT_DATA >>> ', message);
+      //console.log('DEVICE_PLOT_DATA >>> ', message);
       this.zone.run(() => {
         this.deviceData.push(message);
+        this.videosList[this.isOpenIndex].deviceData.push(message);
       })
     });
   }

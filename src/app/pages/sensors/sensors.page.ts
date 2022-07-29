@@ -50,12 +50,12 @@ export class SensorsPage implements OnInit {
       })
     });
 
-    IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
-      console.log('DEVICE_PLOT_DATA >>> ', message);
-      this.zone.run(() => {
+    // IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
+    //   console.log('DEVICE_PLOT_DATA >>> ', message);
+    //   this.zone.run(() => {
 
-      })
-    });
+    //   })
+    // });
   }
 
   async scanDevice() {
