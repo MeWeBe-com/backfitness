@@ -24,20 +24,10 @@
 
         <div>
           <h4 class="ion-padding-horizontal">
-            {{i + 1}} - {{vid?.video_name}} 
+            {{i + 1}} - {{vid?.video_name}}
           </h4>
 
           <app-chart [chartData]="chartData[i]"></app-chart>
-          <!-- <div style="display: block;">
-            <canvas baseChart width="400" height="200"
-            [type]="'line'"
-            [data]="lineChartData"
-            [options]="lineChartOptions"
-            [legend]="lineChartLegend">
-          </canvas>
-          </div> -->
-
-          
         </div>
       </ng-template>
     </swiper>
@@ -45,6 +35,7 @@
 
 
   <div *ngIf="userDetail != undefined">
-    <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="false" (deleteSession)="deletesSession($event)"></app-form>
+    <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="false"
+      (deleteSession)="deletesSession($event)"></app-form>
   </div>
 </ion-content>
