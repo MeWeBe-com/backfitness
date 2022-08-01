@@ -5,10 +5,8 @@ import { ActivatedRoute } from '@angular/router';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import SwiperCore, { Pagination } from "swiper";
-declare var Chart: any;
-import { ChartConfiguration, ChartOptions, ChartType } from "chart.js";
-
 SwiperCore.use([Pagination]);
+
 
 @Component({
   selector: 'app-historydetails',
@@ -169,41 +167,7 @@ export class HistorydetailsPage implements OnInit {
 
   ];
 
-
-  public lineChartData: ChartConfiguration<'line'>['data'] = {
-    labels: [
-      '1',
-      '2',
-      '3',
-      '4',
-      '5',
-      '6',
-    ],
-    datasets: [
-      {
-        data: [12, 19, 3, 5, 2, 15],
-        label: 'X',
-        fill: false,
-        tension: 0.5,
-        borderColor: 'red',
-        borderWidth: 1
-      }
-      ,
-      {
-        data: [5, 19, 23, 35, 20, 15],
-        label: 'Y',
-        fill: false,
-        tension: 0.5,
-        borderColor: 'blue',
-        borderWidth: 1
-      }
-    ],
-    
-  };
-  public lineChartOptions: ChartOptions<'line'> = {
-    responsive: true,
-  };
-  public lineChartLegend = true;
+  chartData = [];
 
   constructor(
     private aRoute: ActivatedRoute,
@@ -219,7 +183,7 @@ export class HistorydetailsPage implements OnInit {
     });
   }
 
-  ionViewDidEnter(){
+  ionViewDidEnter() {
     this.myContent.scrollToPoint(0, 0);
   }
 
@@ -233,11 +197,24 @@ export class HistorydetailsPage implements OnInit {
           formData: res.data.formData,
           videoData: res.data.videos
         }
-        setTimeout(() => {
-          this.userDetail.videoData.map((val, i) => {
-            //this.showChart(i)
+
+        this.userDetail.videoData.map((val, i) => {
+          let data = [];
+
+          val.deviceData.map((val, i) => {
+            data.push(
+              {
+                index: i,
+                x: val.macID.data.freeAcc.freeAccX,
+                y: val.macID.data.freeAcc.freeAccY,
+                z: val.macID.data.freeAcc.freeAccZ,
+                label: ''
+              }
+            );
           })
-        }, 500)
+          this.chartData[i] = data;
+        })
+
       }
 
     }, (e) => {
@@ -253,50 +230,6 @@ export class HistorydetailsPage implements OnInit {
     this.selectedEx.splice(i, 1)
   }
 
-  showChart(i) {
-    let ctx = document.getElementById('hisChart' + i);
-    let myChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: [
-          '1',
-          '2',
-          '3',
-          '4',
-          '5',
-          '6'
-        ],
-        datasets: [{
-          label: 'X',
-          lineTension: 0.4,
-          data: [12, 19, 3, 5, 2, 15],
-          borderColor: [
-            'red',
-          ],
-          borderWidth: 1
-        },
-        {
-          label: 'Y',
-          lineTension: 0.4,
-          data: [10, 19, 13, 15, 12, 15],
-          borderColor: [
-            'green',
-          ],
-          borderWidth: 1
-        },
-        {
-          label: 'Z',
-          lineTension: 0.4,
-          data: [5, 19, 23, 35, 20, 15],
-          borderColor: [
-            'blue',
-          ],
-          borderWidth: 1
-        }]
-      }
-    });
-  }
-
   deletesSession(e) {
     this.presentAlert();
   }
@@ -304,7 +237,7 @@ export class HistorydetailsPage implements OnInit {
   async presentAlert() {
     const alert = await this.alertController.create({
       header: 'Confirm!',
-      message:'Are you sure you want to delete?',
+      message: 'Are you sure you want to delete?',
       buttons: [
         {
           text: 'Cancel',

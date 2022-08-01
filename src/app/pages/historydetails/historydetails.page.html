@@ -26,14 +26,16 @@
           <h4 class="ion-padding-horizontal">
             {{i + 1}} - {{vid?.video_name}} 
           </h4>
-          <div style="display: block;">
+
+          <app-chart [chartData]="chartData[i]"></app-chart>
+          <!-- <div style="display: block;">
             <canvas baseChart width="400" height="200"
             [type]="'line'"
             [data]="lineChartData"
             [options]="lineChartOptions"
             [legend]="lineChartLegend">
           </canvas>
-          </div>
+          </div> -->
 
           
         </div>
