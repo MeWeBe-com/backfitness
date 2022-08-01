@@ -60,20 +60,29 @@ export class ChartComponent implements OnInit {
 
   ngOnInit() {
     setTimeout(() => {
-      let newArr = this.pickRandom(this.chartData, 100);      
-      let sort = newArr?.sort((a, b) => (a.index > b.index ? 1 : -1));
-      console.log(sort);
+      let dataArr = this.chartData.filter((e) =>
+        (e.x >= 1 || e.x <= -1)
+        &&
+        (e.y >= 1 || e.y <= -1)
+        &&
+        (e.z >= 1 || e.z <= -1)
+      );
 
-      sort.map((val, i) => {
+      let newArr = this.getEveryNth(dataArr, Math.round(dataArr.length / 50));
+
+      newArr.map((val, i) => {
         this.pushOne(val.x, val.y, val.z, '');
-      })
+      });
 
     }, 100)
   }
 
-  pickRandom(arr, count) {
-    let _arr = [...arr];
-    return [...Array(count)].map(() => _arr.splice(Math.floor(Math.random() * _arr.length), 1)[0]);
+  getEveryNth(arr, nth) {
+    const result = [];
+    for (let i = 0; i < arr.length; i += nth) {
+      result.push(arr[i]);
+    }
+    return result;
   }
 
   public pushOne(xd, yd, zd, l): void {
@@ -96,9 +105,5 @@ export class ChartComponent implements OnInit {
     this.lineChartData?.labels?.push(l);
     this.chart?.update();
   }
-
-
-
-
 
 }

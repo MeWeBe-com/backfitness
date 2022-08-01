@@ -15,6 +15,8 @@ export class SensorsPage implements OnInit {
   devices = [];
   isMeasuring: boolean = false;
 
+  isConnecting: boolean = false;
+
   constructor(
     public zone: NgZone,
     public general: GeneralService
@@ -47,15 +49,13 @@ export class SensorsPage implements OnInit {
       this.zone.run(() => {
         this.isScanning = false;
         this.devices = message;
+        GlobaldataService.connectedDevices = message;
+        if(this.isConnecting == true){
+          this.general.stopLoading();
+          this.isConnecting = false;
+        }
       })
     });
-
-    // IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
-    //   console.log('DEVICE_PLOT_DATA >>> ', message);
-    //   this.zone.run(() => {
-
-    //   })
-    // });
   }
 
   async scanDevice() {
@@ -80,6 +80,10 @@ export class SensorsPage implements OnInit {
   }
 
   async connectToDevice(e, device: any) {
+    this.isConnecting = true;
+    if(this.isConnecting){
+      await this.general.presentLoading();
+    }
     await this.connectSpecifiDevice(device.macId);
   }
 

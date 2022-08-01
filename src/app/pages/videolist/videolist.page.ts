@@ -23,7 +23,6 @@ export class VideolistPage implements OnInit {
   showForm: boolean = false;
   formData: any;
 
-  devices = [];
   connectedDevices = [];
   isMeasuring: boolean = false;
   isScanning: boolean = false;
@@ -53,9 +52,11 @@ export class VideolistPage implements OnInit {
   ionViewDidEnter() {
     this.myContent.scrollToPoint(0, 0);
     this.addListeners();
-    setTimeout(() => {
-      this.scanDevice();
-    }, 1000);
+    this.connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
+    if (this.connectedDevices.length <= 0) {
+      this.general.presentToast('Please connect atleast 1 sensor!');
+      this.general.goToPage('tabs/sensors');
+    }
   }
 
   getVideoList() {
@@ -105,7 +106,7 @@ export class VideolistPage implements OnInit {
     this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop()).subscribe(async (res: any) => {
       if (res.status == true) {
         await this.general.stopLoading();
-        
+
         let data = [];
         this.videosList[i].deviceData.map((val, i) => {
           data.push(
@@ -113,7 +114,7 @@ export class VideolistPage implements OnInit {
               index: i,
               x: val.macID.data.freeAcc.freeAccX,
               y: val.macID.data.freeAcc.freeAccY,
-              z: val.macID.data.freeAcc.freeAccz,
+              z: val.macID.data.freeAcc.freeAccZ,
               label: ''
             }
           );
@@ -138,20 +139,6 @@ export class VideolistPage implements OnInit {
   }
 
   addListeners() {
-    IonicNativePluginExample.addListener("EVENT_LISTENER_NAMEQ", ({ message }) => {
-      console.log("Notifying->", message);
-      this.zone.run(() => {
-        this.isScanning = false;
-        this.devices = message;
-        this.connectedDevices = this.devices.filter((e) => e.status == 'true');
-
-        if (this.connectedDevices.length <= 0) {
-          this.general.presentToast('Please connect atleast 1 sensor!');
-          this.general.goToPage('tabs/sensors');
-        }
-      })
-    });
-
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
       //console.log('DEVICE_PLOT_DATA >>> ', message);
       this.zone.run(() => {
@@ -159,12 +146,6 @@ export class VideolistPage implements OnInit {
         this.videosList[this.isOpenIndex].deviceData.push(message);
       })
     });
-  }
-
-  async scanDevice() {
-    this.isScanning = true;
-    console.log("calling scanDevice function from js")
-    await IonicNativePluginExample.scanDevices()
   }
 
   async toggleMeasuring() {
@@ -179,9 +160,7 @@ export class VideolistPage implements OnInit {
     }
   }
 
-  formSubmitEvent($event) {
-    console.log(this.devices, this.deviceData);
-    //return
+  formSubmitEvent($event) {    
     let data = {
       videos: this.videosList,
       formData: $event,
@@ -191,7 +170,7 @@ export class VideolistPage implements OnInit {
     let v = this.videosList.filter(e => e.url == '')
     if (v.length == this.videosList.length) {
       this.general.presentToast('Please Record atleast 1 Video.')
-      //return
+      return
     }
     this.http.post2('SaveForm', data, true).subscribe((res: any) => {
       this.general.stopLoading();
