@@ -25,10 +25,8 @@ export class VideolistPage implements OnInit {
 
   connectedDevices = [];
   isMeasuring: boolean = false;
-  isScanning: boolean = false;
 
   deviceData = [];
-
   chartData = [];
 
   constructor(
@@ -43,6 +41,11 @@ export class VideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.videosList = [];    
+    this.isOpen = false;
+    this.isOpenIndex = null;
+    this.showForm = false;
+    this.isMeasuring = false;
     this.userData = GlobaldataService.patientData;
     this.getVideoList();
     this.getFormData();

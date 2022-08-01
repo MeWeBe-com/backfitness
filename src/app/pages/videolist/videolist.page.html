@@ -13,13 +13,7 @@
     {{userData?.name}}
   </p>
 
-  <ng-container *ngIf="isScanning">
-    <div class="ion-text-center ion-padding ion-margin">
-      <ion-spinner color="primary"></ion-spinner>
-    </div>
-  </ng-container>
-
-  <ng-container *ngIf="!isScanning">
+  <ng-container>
     <ng-container *ngFor="let a of videosList; let i = index;">
       <ion-card mode="ios">
 
@@ -89,7 +83,7 @@
     </ng-template>
   </ion-popover>
 
-  <ng-container *ngIf="!isScanning && showForm">
+  <ng-container *ngIf="showForm">
     <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="true"></app-form>
   </ng-container>
 
