@@ -56,16 +56,49 @@ export class ChartComponent implements OnInit, OnChanges {
 
   };
 
+  public myData2: ChartConfiguration<'line'>['data'] = {
+    labels: [
+      '',
+    ],
+    datasets: [
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'X',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'red',
+        borderWidth: 1
+      }
+      ,
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'Y',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'blue',
+        borderWidth: 1
+      },
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'Z',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'green',
+        borderWidth: 1
+      }
+    ],
+
+  };
+
   constructor() { }
 
   ngOnInit() {
-    
+
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(changes);
-
-    setTimeout(() => {     
+    //console.log(changes);
+    setTimeout(() => {
       let dataArr = changes.chartData.currentValue.filter((e) =>
         (e.x >= 1 || e.x <= -1)
         &&
@@ -73,12 +106,15 @@ export class ChartComponent implements OnInit, OnChanges {
         &&
         (e.z >= 1 || e.z <= -1)
       );
-
       let newArr = this.getEveryNth(dataArr, Math.round(dataArr.length / 50));
 
-      newArr.map((val, i) => {
-        this.pushOne(val.x, val.y, val.z, '');
-      });
+      this.clearChart();
+
+      setTimeout(() => {
+        newArr.map((val, i) => {
+          this.pushOne(val.x, val.y, val.z, '');
+        });
+      }, 100)
 
     }, 100)
   }
@@ -109,6 +145,11 @@ export class ChartComponent implements OnInit, OnChanges {
     });
 
     this.lineChartData?.labels?.push(l);
+    this.chart?.update();
+  }
+
+  clearChart() {
+    this.lineChartData = JSON.parse(JSON.stringify(this.myData2));
     this.chart?.update();
   }
 
