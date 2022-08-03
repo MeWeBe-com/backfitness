@@ -179,7 +179,7 @@ export class HistorydetailsPage implements OnInit {
   ngOnInit() {
     this.aRoute.params.subscribe((params: any) => {
       this.sessionId = JSON.parse(params.id);
-      this.getData(JSON.parse(params.id))
+      this.getData(JSON.parse(params.id), JSON.parse(params.userId))
     });
   }
 
@@ -187,9 +187,10 @@ export class HistorydetailsPage implements OnInit {
     this.myContent.scrollToPoint(0, 0);
   }
 
-  getData(id) {
-    this.http.get2('GetSessionData&id=' + id, true).subscribe((res: any) => {
-      this.general.stopLoading()
+  getData(id, uid) {
+    this.http.get2(`GetSessionData&id=${id}&user_id=${uid}`, true).subscribe((res: any) => {
+      this.general.stopLoading();
+      console.log(res)
       if (res.status == true) {
         this.userDetail = {
           user: res.data.clients,

@@ -20,7 +20,7 @@ const routes: Routes = [
         loadChildren: () => import('../pages/history/history.module').then(m => m.HistoryPageModule)
       },
       {
-        path: 'historydetails/:id',
+        path: 'historydetails/:id/:userId',
         loadChildren: () => import('../pages/historydetails/historydetails.module').then(m => m.HistorydetailsPageModule)
       },
       {
