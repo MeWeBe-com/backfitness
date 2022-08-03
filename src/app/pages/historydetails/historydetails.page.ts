@@ -16,6 +16,7 @@ SwiperCore.use([Pagination]);
 export class HistorydetailsPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
   sessionId: any;
+  userId: any;
   userDetail: any;
 
   excerise = [
@@ -179,6 +180,7 @@ export class HistorydetailsPage implements OnInit {
   ngOnInit() {
     this.aRoute.params.subscribe((params: any) => {
       this.sessionId = JSON.parse(params.id);
+      this.userId = JSON.parse(params.userId);
       this.getData(JSON.parse(params.id), JSON.parse(params.userId))
     });
   }
@@ -272,7 +274,8 @@ export class HistorydetailsPage implements OnInit {
   formSubmitEvent(e) {
     let data = {
       formData: e,
-      id: this.sessionId
+      id: this.sessionId,
+      user_id: this.userId
     }
     this.http.post2('UpdateForm', data, true).subscribe((res: any) => {
       this.general.stopLoading();
