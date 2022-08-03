@@ -5,7 +5,6 @@ import { CameraService } from 'src/app/providers/camera.service';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
-declare var Chart: any
 
 @Component({
   selector: 'app-videolist',

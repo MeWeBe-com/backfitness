@@ -253,7 +253,7 @@ export class HistorydetailsPage implements OnInit {
           text: 'OK',
           role: 'confirm',
           handler: () => {
-            this.http.get2('DeleteSessionData&id=' + this.sessionId, true).subscribe((res: any) => {
+            this.http.get2(`DeleteSessionData&id=${this.sessionId}&user_id=${this.userId}`, true).subscribe((res: any) => {
               this.general.stopLoading();
               if (res.status == true) {
                 this.general.presentToast(res.data.message)
