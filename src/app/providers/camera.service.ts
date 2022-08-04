@@ -38,8 +38,6 @@ export class CameraService {
       params: data
     };
 
-    console.log(options);
-    
     return new Observable(result => {
       // Start the official upload
       fileTransfer.upload(path, this.general.globalUrl + url, options).then((data) => {
