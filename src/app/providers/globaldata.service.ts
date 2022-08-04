@@ -13,6 +13,8 @@ export class GlobaldataService {
   public static videoData = [];
   public static patientData: any;
   public static connectedDevices = [];
+
+  public static sessionId: any = null;
  
 
   static clearGobal() {

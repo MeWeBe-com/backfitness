@@ -29,14 +29,17 @@ export class CameraService {
     })
   }
 
-  uploadVideo(path: string, url: string, fileType: string): Observable<any> {
+  uploadVideo(path: string, url: string, fileType: string, data): Observable<any> {
     const fileTransfer: FileTransferObject = this.transfer.create();
     let options: FileUploadOptions = {
       fileKey: "videos",
       fileName: fileType,
       chunkedMode: false,
-
+      params: data
     };
+
+    console.log(options);
+    
     return new Observable(result => {
       // Start the official upload
       fileTransfer.upload(path, this.general.globalUrl + url, options).then((data) => {

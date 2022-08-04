@@ -203,7 +203,7 @@ export class PatientdetailPage implements OnInit {
     this.http.post2('AddNewClient', this.clientForm.value, true).subscribe((res:any)=>{
       this.general.stopLoading();
       if(res.status == true){
-        GlobaldataService.patientData = res.data;
+        GlobaldataService.patientData = res.data.users;
         this.submitted = false;
         this.clientForm.reset();
         this.general.goToPage('tabs/videolist');

@@ -3,6 +3,7 @@ import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { App } from '@capacitor/app';
 import { CameraPreview, CameraPreviewOptions } from '@awesome-cordova-plugins/camera-preview/ngx';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
 
 @Component({
   selector: 'app-home',
@@ -63,8 +64,11 @@ export class HomePage implements OnInit {
 
   getAppData() {
     this.http.get2('GetCompanyDetails/1', false).subscribe((res: any) => {
+      console.log(res)  
       if (res.status == true) {
         this.appData = res.data;
+        GlobaldataService.sessionId = res.data.session_id;
+        console.log(GlobaldataService.sessionId)
       }
     }, (e) => {
       console.log(e)

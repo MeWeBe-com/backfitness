@@ -28,6 +28,9 @@ export class VideolistPage implements OnInit {
   deviceData = [];
   chartData = [];
 
+  sessionId:any = '';
+  relationId:any = '';
+
   constructor(
     public camera: CameraService,
     public general: GeneralService,
@@ -40,14 +43,16 @@ export class VideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    console.log(GlobaldataService.patientData)
     this.videosList = [];    
     this.isOpen = false;
     this.isOpenIndex = null;
     this.showForm = false;
     this.isMeasuring = false;
+    this.sessionId = GlobaldataService.sessionId;
     this.userData = GlobaldataService.patientData;
-    this.getVideoList();
-    this.getFormData();
+    this.getVideoList(GlobaldataService.sessionId);
+    //this.getFormData();
     await this.connectionManager();
   }
 
@@ -61,13 +66,10 @@ export class VideolistPage implements OnInit {
     }
   }
 
-  getVideoList() {
-    this.http.get2('GetVideos', false).subscribe((res: any) => {
+  getVideoList(id) {
+    this.http.get2(`GetSessionVideos/${id}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.videosList = res.data.videos;
-        this.videosList.forEach((e) => {
-          e.deviceData = []
-        })
       }
     })
   }
@@ -105,24 +107,30 @@ export class VideolistPage implements OnInit {
   }
 
   uploadVid(path, i) {
-    this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop()).subscribe(async (res: any) => {
+
+    let data = {
+      user_id: this.userData.id,
+      screen_id: this.videosList[i].id,
+      deviceData: JSON.stringify(this.videosList[i].deviceData),
+      session_id: this.sessionId,
+      relation_id: this.relationId
+    }
+    this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
       if (res.status == true) {
         await this.general.stopLoading();
-
         let data = [];
         this.videosList[i].deviceData.map((val, i) => {
-          data.push(
-            {
-              index: i,
-              x: val.macID.data.freeAcc.freeAccX,
-              y: val.macID.data.freeAcc.freeAccY,
-              z: val.macID.data.freeAcc.freeAccZ,
-              label: ''
-            }
-          );
+          data.push({
+            index: i,
+            x: val.macID.data.freeAcc.freeAccX,
+            y: val.macID.data.freeAcc.freeAccY,
+            z: val.macID.data.freeAcc.freeAccZ,
+            label: ''
+          });
         })
         this.chartData[i] = data;
-        this.videosList[i].url = res.data;
+        this.relationId = res.data.relation_id;
+        this.videosList[i].url = res.data.video_link;
         this.showForm = true;
       }
     }, async (e) => {
@@ -132,7 +140,7 @@ export class VideolistPage implements OnInit {
   }
 
   selectPain(e, i) {
-    this.videosList[i].pain = e.detail.value;
+    this.videosList[i].pain = e.detail.value == true ? 1 : 0;
   }
 
   async connectionManager() {
@@ -166,7 +174,9 @@ export class VideolistPage implements OnInit {
     let data = {
       videos: this.videosList,
       formData: $event,
-      user_id: this.userData.id
+      user_id: this.userData.id,
+      session_id: this.sessionId,
+      relation_id: this.relationId
     };
 
     let v = this.videosList.filter(e => e.url == '')
