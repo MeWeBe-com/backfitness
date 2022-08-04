@@ -62,7 +62,7 @@ export class HomePage implements OnInit {
   }
 
   getAppData() {
-    this.http.get2('GetCompanyDetails&id=1', false).subscribe((res: any) => {
+    this.http.get2('GetCompanyDetails/1', false).subscribe((res: any) => {
       if (res.status == true) {
         this.appData = res.data;
       }

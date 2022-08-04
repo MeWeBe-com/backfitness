@@ -11,7 +11,8 @@ export class GeneralService {
   loading: any;
 
   //globalUrl: string = 'https://api.flatmeta.io/api/';
-  globalUrl: string = 'http://mm.mewebe.net/API/index.php?action=';
+  //globalUrl: string = 'http://mm.mewebe.net/API/index.php?action=';
+  globalUrl: string = 'https://assessments.mewebe.net/api/';
   
 
   constructor(
