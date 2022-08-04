@@ -28,8 +28,8 @@ export class VideolistPage implements OnInit {
   deviceData = [];
   chartData = [];
 
-  sessionId:any = '';
-  relationId:any = '';
+  sessionId: any = '';
+  relationId: any = '';
 
   constructor(
     public camera: CameraService,
@@ -43,12 +43,7 @@ export class VideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    console.log(GlobaldataService.patientData)
-    this.videosList = [];    
-    this.isOpen = false;
-    this.isOpenIndex = null;
-    this.showForm = false;
-    this.isMeasuring = false;
+    this.clearVars();
     this.sessionId = GlobaldataService.sessionId;
     this.userData = GlobaldataService.patientData;
     this.getVideoList(GlobaldataService.sessionId);
@@ -64,6 +59,14 @@ export class VideolistPage implements OnInit {
       this.general.presentToast('Please connect atleast 1 sensor!');
       this.general.goToPage('tabs/sensors');
     }
+  }
+
+  clearVars() {
+    this.videosList = [];
+    this.isOpen = false;
+    this.isOpenIndex = null;
+    this.showForm = false;
+    this.isMeasuring = false;
   }
 
   getVideoList(id) {
@@ -170,7 +173,7 @@ export class VideolistPage implements OnInit {
     }
   }
 
-  formSubmitEvent($event) {    
+  formSubmitEvent($event) {
     let data = {
       videos: this.videosList,
       formData: $event,
@@ -187,7 +190,8 @@ export class VideolistPage implements OnInit {
     this.http.post2('SaveForm', data, true).subscribe((res: any) => {
       this.general.stopLoading();
       if (res.status) {
-        this.showForm = false;
+        this.clearVars();
+        GlobaldataService.sessionId = '';
         this.general.presentToast('Session Saved Successfully!')
         this.general.goToPage('tabs/history');
       }
