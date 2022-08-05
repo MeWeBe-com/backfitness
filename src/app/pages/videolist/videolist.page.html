@@ -41,7 +41,7 @@
         </div>
 
         <div style="display: block;" *ngIf="a?.url != ''">
-          <app-chart [chartData]="chartData[i]"></app-chart>
+          <app-chart [chartData]="a?.filter_data"></app-chart>
         </div>
 
         <div *ngIf="a?.url != ''">

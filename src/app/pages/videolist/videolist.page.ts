@@ -26,7 +26,6 @@ export class VideolistPage implements OnInit {
   isMeasuring: boolean = false;
 
   deviceData = [];
-  chartData = [];
 
   sessionId: any = '';
   relationId: any = '';
@@ -116,24 +115,17 @@ export class VideolistPage implements OnInit {
       screen_id: this.videosList[i].id,
       deviceData: JSON.stringify(this.videosList[i].deviceData),
       session_id: this.sessionId,
-      relation_id: this.relationId
-    }
+      relation_id: this.relationId,
+      video_detail_id: this.videosList[i].video_detail_id
+    };
+
     this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
       if (res.status == true) {
         await this.general.stopLoading();
-        let data = [];
-        this.videosList[i].deviceData.map((val, i) => {
-          data.push({
-            index: i,
-            x: val.macID.data.freeAcc.freeAccX,
-            y: val.macID.data.freeAcc.freeAccY,
-            z: val.macID.data.freeAcc.freeAccZ,
-            label: ''
-          });
-        })
-        this.chartData[i] = data;
+        this.videosList[i].filter_data = res.data.filter_data;
         this.relationId = res.data.relation_id;
         this.videosList[i].url = res.data.video_link;
+        this.videosList[i].video_detail_id = res.data.video_detail_id;
         this.showForm = true;
       }
     }, async (e) => {
@@ -187,8 +179,13 @@ export class VideolistPage implements OnInit {
       this.general.presentToast('Please Record atleast 1 Video.')
       return
     }
+
+    console.log(data);
+
+
     this.http.post2('SaveForm', data, true).subscribe((res: any) => {
       this.general.stopLoading();
+      console.log(res)
       if (res.status) {
         this.clearVars();
         GlobaldataService.sessionId = '';

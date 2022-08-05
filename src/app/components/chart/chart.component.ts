@@ -97,25 +97,12 @@ export class ChartComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    //console.log(changes);
     setTimeout(() => {
-      let dataArr = changes.chartData.currentValue.filter((e) =>
-        (e.x >= 1 || e.x <= -1)
-        &&
-        (e.y >= 1 || e.y <= -1)
-        &&
-        (e.z >= 1 || e.z <= -1)
-      );
-      let newArr = this.getEveryNth(dataArr, Math.round(dataArr.length / 50));
-
+      let newArr = changes.chartData.currentValue;
       this.clearChart();
-
-      setTimeout(() => {
-        newArr.map((val, i) => {
-          this.pushOne(val.x, val.y, val.z, '');
-        });
-      }, 100)
-
+      newArr.map((val, i) => {
+        this.pushOne(val.x, val.y, val.z, '');
+      });
     }, 100)
   }
 
