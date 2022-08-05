@@ -179,13 +179,8 @@ export class VideolistPage implements OnInit {
       this.general.presentToast('Please Record atleast 1 Video.')
       return
     }
-
-    console.log(data);
-
-
     this.http.post2('SaveForm', data, true).subscribe((res: any) => {
       this.general.stopLoading();
-      console.log(res)
       if (res.status) {
         this.clearVars();
         GlobaldataService.sessionId = '';
@@ -193,7 +188,8 @@ export class VideolistPage implements OnInit {
         this.general.goToPage('tabs/history');
       }
     }, (e) => {
-      console.log(e)
+      console.log(e);
+      this.general.stopLoading();
     })
 
 
