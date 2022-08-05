@@ -10,10 +10,10 @@
 <ion-content>
   <ion-item lines="none" *ngIf="userDetail">
     <ion-label>
-      {{userDetail?.user?.user_name}}
+      {{userDetail?.username}}
     </ion-label>
-    <ion-label slot="end">{{userDetail?.date | dates }}
-      <p>{{userDetail?.date | times }}</p>
+    <ion-label slot="end">{{userDetail?.created_at | dates }}
+      <p>{{userDetail?.created_at | times }}</p>
     </ion-label>
   </ion-item>
 
@@ -27,7 +27,7 @@
             {{i + 1}} - {{vid?.video_name}}
           </h4>
 
-          <app-chart [chartData]="chartData[i]"></app-chart>
+          <app-chart [chartData]="vid?.deviceData"></app-chart>
         </div>
       </ng-template>
     </swiper>

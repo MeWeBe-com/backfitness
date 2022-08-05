@@ -7,7 +7,7 @@ import * as moment from 'moment';
 export class DatesPipe implements PipeTransform {
 
   transform(value: any, ...args: unknown[]): unknown {
-    return value.split(' ')[0];
+    return moment(value).format('DD/MM/YYYY');
   }
 
 }

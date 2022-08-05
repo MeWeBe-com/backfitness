@@ -218,7 +218,7 @@ export class FormComponent implements OnInit {
         }
       })
     })
-    this.patientForm.get('clientImproved').setValue(data.clientImproved);
+    this.patientForm.get('clientImproved').setValue(parseInt(data.clientImproved));
     this.patientForm.get('responderSpeed').setValue(data.responderSpeed);
     this.patientForm.get('notes').setValue(data.notes);
   }

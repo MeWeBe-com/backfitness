@@ -15,8 +15,7 @@ SwiperCore.use([Pagination]);
 })
 export class HistorydetailsPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
-  sessionId: any;
-  userId: any;
+  relationId: any = null;
   userDetail: any;
 
   excerise = [
@@ -179,9 +178,8 @@ export class HistorydetailsPage implements OnInit {
 
   ngOnInit() {
     this.aRoute.params.subscribe((params: any) => {
-      this.sessionId = JSON.parse(params.id);
-      this.userId = JSON.parse(params.userId);
-      this.getData(JSON.parse(params.id), JSON.parse(params.userId))
+      this.relationId = JSON.parse(params.id);     
+      this.getData(JSON.parse(params.id))
     });
   }
 
@@ -189,39 +187,22 @@ export class HistorydetailsPage implements OnInit {
     this.myContent.scrollToPoint(0, 0);
   }
 
-  getData(id, uid) {
-    this.http.get2(`GetSessionData&id=${id}&user_id=${uid}`, true).subscribe((res: any) => {
-      this.general.stopLoading();
-      console.log(res)
+  getData(rid) {
+    this.http.get2(`GetSessionData/${rid}`, true).subscribe(async(res: any) => {
+      await this.general.stopLoading();
       if (res.status == true) {
         this.userDetail = {
           user: res.data.clients,
           date: res.data.created_at,
           formData: res.data.formData,
-          videoData: res.data.videos
+          videoData: res.data.videos,
+          created_at: res.data.created_at,
+          username: res.data.fullname
         }
-
-        this.userDetail.videoData.map((val, i) => {
-          let data = [];
-
-          val.deviceData.map((val, i) => {
-            data.push(
-              {
-                index: i,
-                x: val.macID.data.freeAcc.freeAccX,
-                y: val.macID.data.freeAcc.freeAccY,
-                z: val.macID.data.freeAcc.freeAccZ,
-                label: ''
-              }
-            );
-          })
-          this.chartData[i] = data;
-        })
-
       }
 
-    }, (e) => {
-      this.general.stopLoading()
+    }, async(e) => {
+      await this.general.stopLoading()
     })
   }
 
@@ -253,7 +234,7 @@ export class HistorydetailsPage implements OnInit {
           text: 'OK',
           role: 'confirm',
           handler: () => {
-            this.http.get2(`DeleteSessionData&id=${this.sessionId}&user_id=${this.userId}`, true).subscribe((res: any) => {
+            this.http.get2(`DeleteSessionData/${this.relationId}`, true).subscribe((res: any) => {
               this.general.stopLoading();
               if (res.status == true) {
                 this.general.presentToast(res.data.message)
@@ -274,10 +255,9 @@ export class HistorydetailsPage implements OnInit {
   formSubmitEvent(e) {
     let data = {
       formData: e,
-      id: this.sessionId,
-      user_id: this.userId
+      relation_id: this.relationId,
     }
-    this.http.post2('UpdateForm', data, true).subscribe((res: any) => {
+    this.http.post2(`UpdateFormdata/${this.relationId}`, data, true).subscribe((res: any) => {
       this.general.stopLoading();
       this.general.presentToast('Record Updated!')
     }, (e) => {

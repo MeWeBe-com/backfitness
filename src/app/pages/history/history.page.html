@@ -62,8 +62,8 @@
   </ion-popover>
 
   <ion-list *ngIf="list.length > 0">
-    <ion-item button detail *ngFor="let u of list.reverse()" [routerLink]="['/tabs/historydetails/'+ u?.id+'/'+u?.user_id]">
-      <ion-label>{{u?.show_user_id}} - {{u?.user_name}}</ion-label>
+    <ion-item button detail *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
+      <ion-label>{{u?.show_user_id}} - {{u?.fullname}}</ion-label>
       <ion-label slot="end">{{u?.date | dates  }}</ion-label>
     </ion-item>
   </ion-list>

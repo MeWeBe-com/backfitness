@@ -39,7 +39,7 @@ export class HistoryPage implements OnInit {
   }
 
   getAppData() {
-    this.http.get2('GetCompanyDetails&id=1', false).subscribe((res: any) => {
+    this.http.get2('GetCompanyDetails/1', false).subscribe((res: any) => {
       if (res.status == true) {
         this.appData = res.data;
       }
@@ -50,9 +50,10 @@ export class HistoryPage implements OnInit {
 
   getClientList() {
     this.http.get2('GetClientsHistory', false).subscribe((res: any) => {
+      console.log(res)
       if (res.status == true) {
-        this.list = res.data.clients;
-        this.list2 = res.data.clients;
+        this.list = res.data.users;
+        this.list2 = res.data.users;
       }
     })
   }
@@ -68,8 +69,8 @@ export class HistoryPage implements OnInit {
       return;
     }
     this.list = this.list2.filter(currentSer => {
-      if (currentSer.user_name && searchTerm) {
-        if (currentSer.user_name.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1 || currentSer.user_id.toString().indexOf(searchTerm.toLowerCase()) > -1) {
+      if (currentSer.fullname && searchTerm) {
+        if (currentSer.fullname.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1 || currentSer.user_id.toString().indexOf(searchTerm.toLowerCase()) > -1) {
           return true;
         }
         return false;
@@ -79,12 +80,12 @@ export class HistoryPage implements OnInit {
 
   sortList(type) {
     if (type == 'name') {
-      this.list.sort((a, b) => (a.user_name > b.user_name) ? 1 : ((b.user_name > a.user_name) ? -1 : 0))
+      this.list = this.list.sort((a, b) => (a.fullname > b.fullname) ? 1 : ((b.fullname > a.fullname) ? -1 : 0))
     }
     else if (type == 'date') {
-      this.list.sort((a, b) => (a.date > b.date) ? 1 : ((b.date > a.date) ? -1 : 0))
+      this.list = this.list.sort((a, b) => (new Date(a.date) > new Date(b.date)) ? 1 : ((new Date(b.date) > new Date(a.date)) ? -1 : 0))     
     } else if (type == 'ids') {
-      this.list.sort((a, b) => parseInt(a.user_id) - parseInt(b.user_id));
+      this.list = this.list.sort((a, b) => parseInt(a.user_id) - parseInt(b.user_id));
     }
   }
 

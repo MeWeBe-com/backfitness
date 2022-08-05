@@ -7,7 +7,7 @@ import * as moment from 'moment';
 export class TimesPipe implements PipeTransform {
 
   transform(value: any, ...args: unknown[]): unknown {
-    return value.split(' ')[1].split(':')[0]+ ':'+ value.split(' ')[1].split(':')[1];
+    return moment(value).format('hh:mm a')
   }
 
 }
