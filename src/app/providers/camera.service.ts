@@ -25,6 +25,7 @@ export class CameraService {
       },
         (err: CaptureError) => {
           console.error(err)
+          resolve(err);
         })
     })
   }

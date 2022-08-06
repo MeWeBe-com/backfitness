@@ -34,8 +34,7 @@ export class VideolistPage implements OnInit {
     public camera: CameraService,
     public general: GeneralService,
     public http: HttpService,
-    public zone: NgZone,
-
+    public zone: NgZone
   ) { }
 
   ngOnInit() {
@@ -66,6 +65,7 @@ export class VideolistPage implements OnInit {
     this.isOpenIndex = null;
     this.showForm = false;
     this.isMeasuring = false;
+    this.relationId = '';
   }
 
   getVideoList(id) {
@@ -96,7 +96,10 @@ export class VideolistPage implements OnInit {
         this.toggleMeasuring();
         let res = await this.camera.recordVid(1, 10);
         this.toggleMeasuring();
-        if (res) {
+
+        if (res.code == 3) {
+          this.general.presentToast('User Cancelled Video!');
+        } else {
           await this.general.presentLoading();
           this.uploadVid(res[0].fullPath, this.isOpenIndex);
         }
