@@ -47,10 +47,13 @@ export class SensorsPage implements OnInit {
     IonicNativePluginExample.addListener("EVENT_LISTENER_NAMEQ", ({ message }) => {
       console.log("Notifying->", message);
       this.zone.run(() => {
+        if (typeof message == 'string') {
+          message = JSON.parse(message);
+        }
         this.isScanning = false;
         this.devices = message;
         GlobaldataService.connectedDevices = message;
-        if(this.isConnecting == true){
+        if (this.isConnecting == true) {
           this.general.stopLoading();
           this.isConnecting = false;
         }
@@ -81,7 +84,7 @@ export class SensorsPage implements OnInit {
 
   async connectToDevice(e, device: any) {
     this.isConnecting = true;
-    if(this.isConnecting){
+    if (this.isConnecting) {
       await this.general.presentLoading();
     }
     await this.connectSpecifiDevice(device.macId);

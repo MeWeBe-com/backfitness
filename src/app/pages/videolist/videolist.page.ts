@@ -148,7 +148,7 @@ export class VideolistPage implements OnInit {
 
   addListeners() {
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
-      //console.log('DEVICE_PLOT_DATA >>> ', message);
+      console.log('DEVICE_PLOT_DATA >>> ', message);
       this.zone.run(() => {
         this.deviceData.push(message);
         this.videosList[this.isOpenIndex].deviceData.push(message);
