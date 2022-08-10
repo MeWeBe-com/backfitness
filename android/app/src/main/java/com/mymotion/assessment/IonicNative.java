@@ -235,9 +235,9 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
             orientation.put("euler1", xsensDotData.getEuler()[1]);
             orientation.put("euler2", xsensDotData.getEuler()[2]);
 
-            freeAcc.put("freeAcc0", xsensDotData.getFreeAcc()[0]);
-            freeAcc.put("freeAcc1", xsensDotData.getFreeAcc()[1]);
-            freeAcc.put("freeAcc2", xsensDotData.getFreeAcc()[2]);
+            freeAcc.put("freeAccX", xsensDotData.getFreeAcc()[0]);
+            freeAcc.put("freeAccY", xsensDotData.getFreeAcc()[1]);
+            freeAcc.put("freeAccZ", xsensDotData.getFreeAcc()[2]);
 
             plots.put("orientation", orientation);
             plots.put("freeAcc", freeAcc);

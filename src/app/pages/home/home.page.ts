@@ -64,11 +64,9 @@ export class HomePage implements OnInit {
 
   getAppData() {
     this.http.get2('GetCompanyDetails/1', false).subscribe((res: any) => {
-      console.log(res)  
       if (res.status == true) {
         this.appData = res.data;
-        GlobaldataService.sessionId = res.data.session_id;
-        console.log(GlobaldataService.sessionId)
+        GlobaldataService.sessionId = res.data.session_id;        
       }
     }, (e) => {
       console.log(e)
