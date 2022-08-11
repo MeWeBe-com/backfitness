@@ -50,7 +50,6 @@ export class HistoryPage implements OnInit {
 
   getClientList() {
     this.http.get2('GetClientsHistory', false).subscribe((res: any) => {
-      console.log(res)
       if (res.status == true) {
         this.list = res.data.users;
         this.list2 = res.data.users;
