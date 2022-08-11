@@ -45,7 +45,7 @@ export class SensorsPage implements OnInit {
 
   addListeners() {
     IonicNativePluginExample.addListener("EVENT_LISTENER_NAMEQ", ({ message }) => {
-      console.log("Notifying->", message);
+      //console.log("Notifying->", message);
       this.zone.run(() => {
         if (typeof message == 'string') {
           message = JSON.parse(message);
