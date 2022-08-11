@@ -52,89 +52,6 @@
 
   </ng-container>
 
-
-  <!-- <h3>
-    <ion-text color="primary">
-      AI/ML Training Form
-    </ion-text>
-  </h3>
-  
-  <ng-container *ngFor="let item of data; let i = index;">
-
-    <ng-container *ngIf="item?.type == 'radio'">
-      <ion-list mode="ios">
-        <ion-radio-group [value]="">
-          <ion-list-header>
-            <ion-label color="primary">
-              {{item?.question}}
-              <p *ngIf="item?.sub_heading != ''">{{item?.sub_heading}}</p>
-            </ion-label>
-          </ion-list-header>
-
-          <ion-item mode="md" *ngFor="let o of item?.option">
-            <ion-label>{{o?.option_value}}</ion-label>
-            <ion-radio slot="end" value="yes"></ion-radio>
-          </ion-item>
-
-        </ion-radio-group>
-      </ion-list>
-    </ng-container>
-
-    <ng-container *ngIf="item?.type == 'checkbox'">
-      <ion-list mode="ios">
-        <ion-list-header>
-          <ion-label color="primary">{{item?.question}}</ion-label>
-        </ion-list-header>
-
-        <ion-item *ngFor="let o of item?.option">
-          <ion-label>{{o?.option_value}}</ion-label>
-          <ion-checkbox slot="end"></ion-checkbox>
-        </ion-item>
-      </ion-list>
-    </ng-container>
-
-    <ng-container *ngIf="item?.type == 'selectbox'">
-      <ion-list mode="ios">
-        <ion-list-header>
-          <ion-label color="primary">{{item?.question}}</ion-label>
-        </ion-list-header>
-      </ion-list>
-      <div class="ion-padding-horizontal">
-        <ng-select class="custom-ng-select" [items]="item?.option" bindLabel="name" bindValue="option_value"
-          [multiple]="true" [closeOnSelect]="false" dropdownPosition="top" (change)="onExceriseSelect($event)"
-          placeholder="Choose Excerise" [searchable]="false">
-
-          <ng-template ng-multi-label-tmp>
-            <span style="display:block;">Excerises</span>
-          </ng-template>
-          <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
-
-            <div class="d-flex"
-              [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
-              <div style="width: 80%;">{{item.name}}</div>
-              <div style="text-align: center; width: 20%;">
-                <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
-              </div>
-            </div>
-
-          </ng-template>
-        </ng-select>
-
-        <ion-chip *ngFor="let e of selectedEx; let i = index;">
-          <ion-label>{{e?.name}}</ion-label>
-        </ion-chip>
-      </div>
-    </ng-container>
-
-    <ng-container *ngIf="item?.type == 'textarea'">
-      <ion-item mode="ios">
-        <ion-label position="floating">Notes</ion-label>
-        <ion-textarea rows="4"></ion-textarea>
-      </ion-item>
-    </ng-container>
-
-  </ng-container> -->
-
   <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
     <h3>
       <ion-text color="primary">
@@ -192,7 +109,7 @@
       </ion-list-header>
     </ion-list>
     <div class="ion-padding-horizontal">
-      <ng-select class="custom-ng-select" [items]="excerise" bindLabel="name" bindValue="val" [multiple]="true"
+      <!-- <ng-select class="custom-ng-select" [items]="excerise" bindLabel="name" bindValue="val" [multiple]="true"
         [closeOnSelect]="false" dropdownPosition="top" (change)="onExceriseSelect($event)" placeholder="Choose Excerise"
         [searchable]="false" formControlName="excerise" [(ngModel)]="selectedExVal">
 
@@ -210,28 +127,41 @@
           </div>
 
         </ng-template>
-      </ng-select>
+      </ng-select> -->
+
+      <div style="overflow-x:auto;">
+        <table class="ex-table">
+          <thead>
+            <tr>
+              <th colspan="2"></th>
+              <th colspan="5">i</th>
+              <th colspan="5">ii</th>
+              <th colspan="5">iii</th>
+              <th colspan="5">iv</th>
+              <th colspan="5">v</th>
+              <th colspan="5">vi</th>
+              <th colspan="5">vii</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let e of excerise">
+              <td colspan="2">
+               <b>{{e?.type}}</b> 
+              </td>
+              <td *ngFor="let ex of e?.data" colspan="5" (click)="selectExercise(ex)">
+                {{ex?.name}}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <ion-chip *ngFor="let e of selectedEx; let i = index;">
         <ion-label>{{e?.name}}</ion-label>
-        <!-- <ion-icon name="close" (click)="deleteEx(i)"></ion-icon> -->
+        <ion-icon name="close" (click)="deleteEx(i)"></ion-icon>
       </ion-chip>
     </div>
-
-    <!-- <ion-list mode="ios">
-      <ion-radio-group formControlName="clientImproved">
-        <ion-list-header>
-          <ion-label color="primary">Has Client improved?
-            <p>1 Least - Most 10</p>
-          </ion-label>
-        </ion-list-header>
-
-        <ion-item *ngFor="let i of improved" mode="md">
-          <ion-label>{{i?.name}}</ion-label>
-          <ion-radio slot="end" [value]="i?.value"></ion-radio>
-        </ion-item>
-      </ion-radio-group>
-    </ion-list> -->
 
     <ion-list mode="ios">
       <ion-list-header>

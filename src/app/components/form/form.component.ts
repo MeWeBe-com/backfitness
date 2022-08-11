@@ -1,8 +1,9 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { GeneralService } from 'src/app/providers/general.service';
+import { HttpService } from 'src/app/providers/http.service';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
-import { Capacitor } from '@capacitor/core';
+
 declare var Chart: any;
 
 @Component({
@@ -58,67 +59,10 @@ export class FormComponent implements OnInit {
     }
   ]
 
-  excerise = [
-    {
-      name: 'Pushups',
-      val: 'Pushups'
-    },
-    {
-      name: 'Squats',
-      val: 'Squats'
-    },
-    {
-      name: 'Lunges',
-      val: 'Lunges'
-    },
-    {
-      name: 'Interval training',
-      val: 'Interval training'
-    },
-    {
-      name: 'Abdominal Crunches.',
-      val: 'Abdominal Crunches.'
-    },
-    {
-      name: 'Bent-over Row',
-      val: 'Bent-over Row'
-    },
-    {
-      name: 'Overhead dumbbell presses',
-      val: 'overhead dumbbell presses'
-    },
-    {
-      name: 'Dumbbell rows',
-      val: 'Dumbbell rows'
-    }, {
-      name: 'Single-leg deadlifts',
-      val: 'Single-leg deadlifts'
-    },
-    {
-      name: 'Burpees',
-      val: 'Burpees'
-    },
-    {
-      name: 'Side planks',
-      val: 'Side planks'
-    },
-    {
-      name: 'Planks',
-      val: 'Planks'
-    },
-    {
-      name: 'Glute bridge',
-      val: 'Glute bridge'
-    },
-    {
-      name: 'Side squats',
-      val: 'Side squats'
-    },
+  excerise = [];
 
-
-  ];
   selectedEx = [];
-  selectedExVal = [];
+    
   improved = [
     {
       name: 1,
@@ -168,17 +112,16 @@ export class FormComponent implements OnInit {
   @Output() submitEvent = new EventEmitter<any>();
   @Output() deleteSession = new EventEmitter<any>();
 
-  pltfrm: string;
 
   constructor(
     public general: GeneralService,
+    public http: HttpService,
     public formBuilder: FormBuilder
-  ) {
-    this.pltfrm = Capacitor.getPlatform();
-  }
+  ) { }
 
   ngOnInit() {
-    this.initForm()
+    this.getExercises();
+    this.initForm();
     if (this.showAutoFill == false) {
       this.autoFillFormHistory(this.data);
     }
@@ -200,6 +143,14 @@ export class FormComponent implements OnInit {
     return this.patientForm.controls;
   }
 
+  getExercises(){
+    this.http.get2('GetExercises', false).subscribe((res:any)=>{
+      this.excerise = res.data;
+    }, (e)=>{
+      console.log(e)
+    })
+  }
+
   autoFillFormHistory(data) {
     this.patientForm.get('fallRisk').setValue(data.fallRisk);
     this.patientForm.get('bcf').setValue(data.bcf);
@@ -210,14 +161,7 @@ export class FormComponent implements OnInit {
         }
       })
     })
-    this.excerise.forEach((e) => {
-      data.excerise.map((v) => {
-        if (e.val == v) {
-          this.selectedEx.push(e);
-          this.selectedExVal.push(e.val)
-        }
-      })
-    })
+    this.selectedEx = data.excerise;
     this.patientForm.get('clientImproved').setValue(parseInt(data.clientImproved));
     this.patientForm.get('responderSpeed').setValue(data.responderSpeed);
     this.patientForm.get('notes').setValue(data.notes);
@@ -227,8 +171,7 @@ export class FormComponent implements OnInit {
     this.patientForm.get('fallRisk').setValue('yes');
     this.patientForm.get('bcf').setValue('c');
     this.pvladss[2].selected = true;
-    this.selectedEx = [this.excerise[2], this.excerise[3]];
-    this.patientForm.get('excerise').setValue([this.excerise[2], this.excerise[3]]);
+    this.selectedEx = [this.excerise[2].data[2], this.excerise[4].data[5]];
     this.patientForm.get('clientImproved').setValue(7);
     this.patientForm.get('responderSpeed').setValue('medium');
   }
@@ -237,18 +180,8 @@ export class FormComponent implements OnInit {
     this.pvladss[i].selected = e.detail.checked;
   }
 
-  createItem(e): FormGroup {
-    return this.formBuilder.group({
-      id: e.id,
-      question: [e.question, Validators.required],
-      sub_heading: [e.sub_heading, Validators.required],
-      type: [e.type, Validators.required],
-      option: [e.option, Validators.required]
-    });
-  }
-
-  onExceriseSelect(e) {
-    this.selectedEx = e;
+  selectExercise(ex){
+    this.selectedEx.push(ex);
   }
 
   deleteEx(i) {
@@ -257,9 +190,9 @@ export class FormComponent implements OnInit {
 
   onSubmit() {
     this.patientForm.patchValue({
-      pvladss: this.pvladss
+      pvladss: this.pvladss,
+      excerise: this.selectedEx
     })
-
     if (this.patientForm.invalid) {
       this.general.presentToast('Please Select BFC Option');
       return false;
