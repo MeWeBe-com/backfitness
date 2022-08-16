@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div id="container">
+    <p class="capitalize">Log into <br> your account</p>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmitLogin()" (keyup.enter)="onSubmitLogin()" novalidate>
+
+      <div>
+        <ion-item mode="md">
+          <ion-label position="floating">
+            Email
+            <ng-container *ngIf="getLoginControl.email.touched">
+              <span class="text-danger" *ngIf="getLoginControl.email.errors?.required">is required*</span>
+              <span class="text-danger"
+                *ngIf="(getLoginControl.email.invalid && !getLoginControl.email.errors?.required)"> invalid*</span>
+            </ng-container>
+          </ion-label>
+          <ion-input type="email" placeholder="Email address" formControlName="email" enterkeyhint="next"
+            (keydown)="onKeydown($event)">
+          </ion-input>
+        </ion-item>
+
+        <ion-item mode="md">
+          <ion-label position="floating">
+            Password
+            <ng-container *ngIf="getLoginControl.password.touched">
+              <span class="text-danger" *ngIf="getLoginControl.password.errors?.required">is required*</span>
+            </ng-container>
+          </ion-label>
+
+          <ion-input type="password" placeholder="Password" formControlName="password" enterkeyhint="next"></ion-input>          
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" shape="round" color="primary" [disabled]="loginForm.invalid" type="submit"
+        *ngIf="!loading">
+        Login &nbsp;
+        <ion-icon name="log-in-outline"></ion-icon>
+      </ion-button>
+
+      <ion-button expand="block" shape="round" color="dark" mode="ios" *ngIf="loading">
+        <ion-spinner name="crescent" color="primary"></ion-spinner>
+      </ion-button>
+
+    </form>
+
+  </div>
+</ion-content>
