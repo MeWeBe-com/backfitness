@@ -39,7 +39,7 @@ export class HistoryPage implements OnInit {
   }
 
   getAppData() {
-    this.http.get2(`GetCompanyDetails/${GlobaldataService.userObject.company_id}`, false).subscribe((res: any) => {
+    this.http.get(`GetCompanyDetails/${GlobaldataService.userObject.company_id}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.appData = res.data;
       }
@@ -49,7 +49,7 @@ export class HistoryPage implements OnInit {
   }
 
   getClientList() {
-    this.http.get2('GetClientsHistory', false).subscribe((res: any) => {
+    this.http.get('GetClientsHistory', false).subscribe((res: any) => {
       if (res.status == true) {
         this.list = res.data.users;
         this.list2 = res.data.users;
@@ -69,7 +69,7 @@ export class HistoryPage implements OnInit {
     }
     this.list = this.list2.filter(currentSer => {
       if (currentSer.fullname && searchTerm) {
-        if (currentSer.fullname.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1 || currentSer.user_id.toString().indexOf(searchTerm.toLowerCase()) > -1) {
+        if (currentSer.fullname.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1 || currentSer.client_id.toString().indexOf(searchTerm.toLowerCase()) > -1) {
           return true;
         }
         return false;

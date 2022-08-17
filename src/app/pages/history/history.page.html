@@ -33,7 +33,7 @@
     <div class="srch">
       <ion-searchbar animated (ionChange)="searchList($event)" [(ngModel)]="searchItem" debounce="500"></ion-searchbar>
     </div>
-    <div class="btn">
+    <div class="btn ion-text-center">
       <ion-button icon-only fill="flear" size="large" id="hclick-trigger" >
         <ion-icon name="filter-outline"></ion-icon>
       </ion-button>
@@ -61,11 +61,45 @@
     </ng-template>
   </ion-popover>
 
-  <ion-list *ngIf="list.length > 0">
+  <!-- <ion-list *ngIf="list.length > 0">
     <ion-item button detail *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
       <ion-label>{{u?.show_client_id}} - {{u?.fullname}}</ion-label>
       <ion-label slot="end">{{u?.date | dates  }}</ion-label>
     </ion-item>
-  </ion-list>
+  </ion-list> -->
+
+  <div style="overflow-x:auto;">
+    <table class="ex-table">
+      <thead>
+        <tr>
+          <th nowrap="nowrap">ID</th>
+          <th nowrap="nowrap">Name</th>
+          <th nowrap="nowrap">Company</th>
+          <th nowrap="nowrap">User</th>
+          <th nowrap="nowrap">Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
+          <td  nowrap="nowrap">
+           {{u?.show_client_id}}
+          </td>
+          <td  nowrap="nowrap">
+            {{u?.fullname}}
+          </td>
+          <td  nowrap="nowrap">
+            {{u?.company_name}}
+          </td>
+          <td  nowrap="nowrap">
+            {{u?.username}}
+          </td>
+          <td  nowrap="nowrap">
+            {{u?.date | dates }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
 </ion-content>

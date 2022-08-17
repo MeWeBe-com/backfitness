@@ -29,3 +29,25 @@
     text-align: center;
     padding: 10px 0;
 }
+
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+    border: 1px solid var(--ion-color-medium);
+
+    th,
+    td {
+        text-align: center;
+        padding: 8px;
+    }
+
+    tr{
+        height: 50px;
+    }
+
+    tr:nth-child(even) {
+        background-color: lightgrey;
+    }
+}

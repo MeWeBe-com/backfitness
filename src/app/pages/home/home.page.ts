@@ -4,6 +4,7 @@ import { HttpService } from 'src/app/providers/http.service';
 import { App } from '@capacitor/app';
 import { CameraPreview, CameraPreviewOptions } from '@awesome-cordova-plugins/camera-preview/ngx';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { StorageService } from 'src/app/providers/storage.service';
 
 @Component({
   selector: 'app-home',
@@ -11,13 +12,15 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
   styleUrls: ['./home.page.scss'],
 })
 export class HomePage implements OnInit {
+  isPopoverOpen: boolean = false;
   appInfo: any;
   appData: any;
 
   constructor(
     public general: GeneralService,
     public http: HttpService,
-    private cameraPreview: CameraPreview
+    public storage: StorageService,
+    private cameraPreview: CameraPreview,
   ) { }
 
   ngOnInit() {
@@ -71,6 +74,12 @@ export class HomePage implements OnInit {
     }, (e) => {
       console.log(e)
     })
+  }
+
+  logOut() {
+    this.isPopoverOpen = !this.isPopoverOpen;
+    this.storage.clear();
+    this.general.goToPage('login');
   }
 
 }
