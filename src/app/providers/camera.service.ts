@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { GeneralService } from './general.service';
+import { GlobaldataService } from './globaldata.service';
 import { MediaCapture, MediaFile, CaptureError, CaptureVideoOptions } from '@awesome-cordova-plugins/media-capture/ngx';
 import { FileTransfer, FileUploadOptions, FileTransferObject } from '@awesome-cordova-plugins/file-transfer/ngx';
 import { File } from '@awesome-cordova-plugins/file/ngx';
@@ -36,7 +37,8 @@ export class CameraService {
       fileKey: "videos",
       fileName: fileType,
       chunkedMode: false,
-      params: data
+      params: data,
+      headers: { Authorization: 'Bearer ' + GlobaldataService.loginToken },
     };
 
     return new Observable(result => {

@@ -63,7 +63,7 @@
 
   <ion-list *ngIf="list.length > 0">
     <ion-item button detail *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
-      <ion-label>{{u?.show_user_id}} - {{u?.fullname}}</ion-label>
+      <ion-label>{{u?.show_client_id}} - {{u?.fullname}}</ion-label>
       <ion-label slot="end">{{u?.date | dates  }}</ion-label>
     </ion-item>
   </ion-list>

@@ -39,7 +39,7 @@ export class HistoryPage implements OnInit {
   }
 
   getAppData() {
-    this.http.get2('GetCompanyDetails/1', false).subscribe((res: any) => {
+    this.http.get2(`GetCompanyDetails/${GlobaldataService.userObject.company_id}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.appData = res.data;
       }
@@ -84,7 +84,7 @@ export class HistoryPage implements OnInit {
     else if (type == 'date') {
       this.list = this.list.sort((a, b) => (new Date(a.date) > new Date(b.date)) ? 1 : ((new Date(b.date) > new Date(a.date)) ? -1 : 0))     
     } else if (type == 'ids') {
-      this.list = this.list.sort((a, b) => parseInt(a.user_id) - parseInt(b.user_id));
+      this.list = this.list.sort((a, b) => parseInt(a.client_id) - parseInt(b.client_id));
     }
   }
 

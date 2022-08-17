@@ -69,7 +69,7 @@ export class VideolistPage implements OnInit {
   }
 
   getVideoList(id) {
-    this.http.get2(`GetSessionVideos/${id}`, false).subscribe((res: any) => {
+    this.http.get(`GetSessionVideos/${id}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.videosList = res.data.videos;
       }
@@ -114,7 +114,7 @@ export class VideolistPage implements OnInit {
   uploadVid(path, i) {
 
     let data = {
-      user_id: this.userData.id,
+      client_id: this.userData.id,
       screen_id: this.videosList[i].id,
       deviceData: JSON.stringify(this.videosList[i].deviceData),
       session_id: this.sessionId,
@@ -172,7 +172,7 @@ export class VideolistPage implements OnInit {
     let data = {
       videos: this.videosList,
       formData: $event,
-      user_id: this.userData.id,
+      client_id: this.userData.id,
       session_id: this.sessionId,
       relation_id: this.relationId
     };
@@ -182,7 +182,7 @@ export class VideolistPage implements OnInit {
       this.general.presentToast('Please Record atleast 1 Video.')
       return
     }
-    this.http.post2('SaveForm', data, true).subscribe((res: any) => {
+    this.http.post('SaveForm', data, true).subscribe((res: any) => {
       this.general.stopLoading();
       if (res.status) {
         this.clearVars();

@@ -144,7 +144,7 @@ export class FormComponent implements OnInit {
   }
 
   getExercises(){
-    this.http.get2('GetExercises', false).subscribe((res:any)=>{
+    this.http.get('GetExercises', false).subscribe((res:any)=>{
       this.excerise = res.data;
     }, (e)=>{
       console.log(e)

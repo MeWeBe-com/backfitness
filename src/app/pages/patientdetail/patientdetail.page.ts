@@ -200,7 +200,7 @@ export class PatientdetailPage implements OnInit {
       return
     }
     
-    this.http.post2('AddNewClient', this.clientForm.value, true).subscribe((res:any)=>{
+    this.http.post('AddNewClient', this.clientForm.value, true).subscribe((res:any)=>{
       this.general.stopLoading();
       if(res.status == true){
         GlobaldataService.patientData = res.data.users;
@@ -215,7 +215,7 @@ export class PatientdetailPage implements OnInit {
   }
 
   getClientList(){
-    this.http.get2('GetUsers', false).subscribe((res:any)=>{     
+    this.http.get('GetClients', false).subscribe((res:any)=>{     
       if(res.status == true){
           this.list = res.data.users;
           this.list2 = res.data.users;
