@@ -3,6 +3,7 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { HttpService } from 'src/app/providers/http.service';
 import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
 
 @Component({
   selector: 'app-login',
@@ -47,21 +48,21 @@ export class LoginPage implements OnInit {
       return
     };
     this.loading = true;
-
-    console.log(this.loginForm.value);
-
-    setTimeout(()=>{
+    this.http.post2('Login', this.loginForm.value, false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.loading = false;
+        GlobaldataService.loginToken = res.access_token;
+        this.storage.setObject('login_token', { token: res.access_token })
+        this.general.goToPage('tabs');
+      } else {
+        this.loading = false;
+        this.general.presentToast(res.message);
+      }
+    }, (e) => {
       this.loading = false;
-    }, 1000)
-
-    return
-
-    this.http.post2('', this.loginForm.value, false).subscribe((res:any)=>{
-      console.log(res)
-    }, (e)=>{
-
+      console.log(e)
     })
-    
+
   }
 
 }

@@ -15,7 +15,7 @@ export class HttpService {
     public storage: StorageService
   ) { }
 
-  post(link, data, loader){
+  post(link, data, loader) {
     if (loader == true) {
       this.general.presentLoading();
     }
@@ -28,7 +28,7 @@ export class HttpService {
     return this.http.post(this.general.globalUrl + link, JSON.stringify(data), { headers: headers })
   }
 
-  post2(link, data, loader){
+  post2(link, data, loader) {
     if (loader == true) {
       this.general.presentLoading();
     }
@@ -37,7 +37,7 @@ export class HttpService {
     return this.http.post(this.general.globalUrl + link, JSON.stringify(data), { headers: headers })
   }
 
-  get(link, loader){
+  get(link, loader) {
     if (loader == true) {
       this.general.presentLoading();
     }
@@ -46,11 +46,11 @@ export class HttpService {
       'Authorization': 'Bearer ' + GlobaldataService.loginToken,
       'Accept': 'application/json'
     };
-    
+
     return this.http.get(this.general.globalUrl + link, { headers: headers })
   }
 
-  get2(link, loader){
+  get2(link, loader) {
     if (loader == true) {
       this.general.presentLoading();
     }
