@@ -37,10 +37,13 @@ export class AuthguardService {
               this.storage.setObject('userObject', res.data);
               resolve(true);
             } else {
+              this.general.goToPage('login');
               reject(false);
             }
           }, (e) => {
-            console.log(e)
+            console.log(e);
+            this.general.goToPage('login');
+            reject(false);
           })
         }
       });

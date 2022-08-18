@@ -15,6 +15,8 @@ export class GlobaldataService {
   public static connectedDevices = [];
 
   public static sessionId: any = null;
+
+  public static detectionType: string = '';
  
 
   static clearGobal() {

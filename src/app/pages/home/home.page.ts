@@ -5,6 +5,7 @@ import { App } from '@capacitor/app';
 import { CameraPreview, CameraPreviewOptions } from '@awesome-cordova-plugins/camera-preview/ngx';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { StorageService } from 'src/app/providers/storage.service';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-home',
@@ -21,6 +22,7 @@ export class HomePage implements OnInit {
     public http: HttpService,
     public storage: StorageService,
     private cameraPreview: CameraPreview,
+    private alertController: AlertController
   ) { }
 
   ngOnInit() {
@@ -50,7 +52,7 @@ export class HomePage implements OnInit {
       width: window.screen.width,
       height: 300,
       camera: 'back',
-      toBack: false,
+      toBack: true,
       tapFocus: false,
       previewDrag: false,
       storeToFile: false,
@@ -74,6 +76,44 @@ export class HomePage implements OnInit {
     }, (e) => {
       console.log(e)
     })
+  }
+
+  async presentAlert() {
+    const alert = await this.alertController.create({
+      header: 'Select your favorite color',
+      inputs: [
+        {
+          label: 'Sensor',
+          type: 'radio',
+          value: 'sensor',
+        },
+        {
+          label: 'Pose Detection',
+          type: 'radio',
+          value: 'posedetection',
+        },
+        {
+          label: 'Both',
+          type: 'radio',
+          value: 'both',
+        },
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel'
+        }, {
+          text: 'Confirm',
+          handler: (data) => {
+            GlobaldataService.detectionType = data;
+            this.general.goToPage('tabs/patientdetail')
+          }
+        }
+      ],
+
+    });
+
+    await alert.present();
   }
 
   logOut() {

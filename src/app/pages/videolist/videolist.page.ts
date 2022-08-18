@@ -53,9 +53,11 @@ export class VideolistPage implements OnInit {
     this.myContent.scrollToPoint(0, 0);
     this.addListeners();
     this.connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
-    if (this.connectedDevices.length <= 0) {
-      this.general.presentToast('Please connect atleast 1 sensor!');
-      this.general.goToPage('tabs/sensors');
+    if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+      if (this.connectedDevices.length <= 0) {
+        this.general.presentToast('Please connect atleast 1 sensor!');
+        this.general.goToPage('tabs/sensors');
+      }
     }
   }
 
@@ -93,9 +95,15 @@ export class VideolistPage implements OnInit {
     if (event.action == "done") {
       setTimeout(async () => {
         this.isOpen = false;
-        this.toggleMeasuring();
+        if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+          this.toggleMeasuring(); // Start Sensor
+        }
+
         let res = await this.camera.recordVid(1, 10);
-        this.toggleMeasuring();
+
+        if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+          this.toggleMeasuring(); // Stop Sensor
+        }
 
         if (res.code == 3) {
           this.general.presentToast('User Cancelled Video!');
@@ -119,7 +127,8 @@ export class VideolistPage implements OnInit {
       deviceData: JSON.stringify(this.videosList[i].deviceData),
       session_id: this.sessionId,
       relation_id: this.relationId,
-      video_detail_id: this.videosList[i].video_detail_id
+      video_detail_id: this.videosList[i].video_detail_id,
+      recording_type: GlobaldataService.detectionType
     };
 
     this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
@@ -132,7 +141,8 @@ export class VideolistPage implements OnInit {
         this.showForm = true;
       }
     }, async (e) => {
-      console.log(e)
+      debugger
+      console.log(e.body)
       await this.general.stopLoading();
     })
   }

@@ -3,11 +3,11 @@
     <ion-title>
       Home
     </ion-title>
-    <!-- <ion-buttons slot="end">
+    <ion-buttons slot="end">
       <ion-button id="size-button">
         <ion-icon name="ellipsis-vertical-outline"></ion-icon>
       </ion-button>
-    </ion-buttons> -->
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -34,7 +34,7 @@
     </ion-card>
 
     <div class="ion-padding">
-      <ion-button expand="block" [routerLink]="['/tabs/patientdetail']">Start Session</ion-button>
+      <ion-button expand="block" (click)="presentAlert()">Start Session</ion-button>
     </div>
   </div>
 
