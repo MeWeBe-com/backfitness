@@ -17,6 +17,8 @@ export class HomePage implements OnInit {
   appInfo: any;
   appData: any;
 
+  user: any;
+
   constructor(
     public general: GeneralService,
     public http: HttpService,
@@ -29,7 +31,10 @@ export class HomePage implements OnInit {
   }
 
   ionViewWillEnter() {
-    this.getAppData();
+    this.user = GlobaldataService.userObject;
+    if(this.user.role!= 'Master User'){
+      this.getAppData();
+    }
   }
 
   ionViewDidEnter() {

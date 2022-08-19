@@ -95,15 +95,17 @@ export class VideolistPage implements OnInit {
     if (event.action == "done") {
       setTimeout(async () => {
         this.isOpen = false;
-        if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
-          this.toggleMeasuring(); // Start Sensor
-        }
-
+        // if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+        //   this.toggleMeasuring(); // Start Sensor
+        // }
+        this.toggleMeasuring();// remove this line an un comment if statements above.  
+        
         let res = await this.camera.recordVid(1, 10);
+        this.toggleMeasuring(); // remove this line an un comment if statements below. 
 
-        if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
-          this.toggleMeasuring(); // Stop Sensor
-        }
+        // if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+        //   this.toggleMeasuring(); // Stop Sensor
+        // }
 
         if (res.code == 3) {
           this.general.presentToast('User Cancelled Video!');
