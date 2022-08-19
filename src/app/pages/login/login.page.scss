@@ -6,6 +6,18 @@
   justify-content: center;
   height: 75%;
 
+  .logo {
+    background-color: var(--ion-color-primary);
+    padding: 25px;
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
   .capitalize {
     font-size: 1.8em;
     font-weight: bold;
@@ -13,27 +25,22 @@
   }
 
   form {
+    ion-item {
+      --padding-start: 0;
+      --highlight-color-invalid: var(--ion-color-yellow);
+      --highlight-color-valid: var(--ion-color-blue-light);
+
+      .my-label {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+    }
+
     ion-button {
       margin-top: 20px;
     }
-
-    .text-danger {
-      margin-bottom: 10px;
-    }
   }
 
-  .haveAccount {
-    margin-top: 20%;
-    font-size: 14px;
-    text-align: center;
-  }
-
-  .fb {
-    font-size: 28px;
-  }
-
-  .facebookLogin {
-    font-size: 14px;
-  }
 
 }

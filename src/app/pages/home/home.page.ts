@@ -85,7 +85,7 @@ export class HomePage implements OnInit {
 
   async presentAlert() {
     const alert = await this.alertController.create({
-      header: 'Select your favorite color',
+      header: 'Select your data source',
       inputs: [
         {
           label: 'Sensor',
@@ -93,9 +93,9 @@ export class HomePage implements OnInit {
           value: 'sensor',
         },
         {
-          label: 'Pose Detection',
+          label: 'Pose augmentation',
           type: 'radio',
-          value: 'posedetection',
+          value: 'poseaugmentation',
         },
         {
           label: 'Both',

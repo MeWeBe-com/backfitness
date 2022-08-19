@@ -1,17 +1,23 @@
 <ion-content [fullscreen]="true" class="ion-padding">
   <div id="container">
+    <div class="logo">
+      <img src="assets/imgs/logo.png" />
+    </div>
     <p class="capitalize">Log into <br> your account</p>
     <form [formGroup]="loginForm" (ngSubmit)="onSubmitLogin()" (keyup.enter)="onSubmitLogin()" novalidate>
 
-      <div>
+      <div class="ion-padding-horizontal">
         <ion-item mode="md">
           <ion-label position="floating">
-            Email
-            <ng-container *ngIf="getLoginControl.email.touched">
-              <span class="text-danger" *ngIf="getLoginControl.email.errors?.required">is required*</span>
-              <span class="text-danger"
-                *ngIf="(getLoginControl.email.invalid && !getLoginControl.email.errors?.required)"> invalid*</span>
-            </ng-container>
+            <div class="my-label">
+              <ion-icon slot="start" name="mail-outline" class="ion-align-self-center"></ion-icon>
+              &nbsp;Email&nbsp;
+              <ng-container *ngIf="getLoginControl.email.touched">
+                <span class="text-danger" *ngIf="getLoginControl.email.errors?.required">is required*</span>
+                <span class="text-danger"
+                  *ngIf="(getLoginControl.email.invalid && !getLoginControl.email.errors?.required)"> invalid*</span>
+              </ng-container>
+            </div>
           </ion-label>
           <ion-input type="email" placeholder="Email address" formControlName="email" enterkeyhint="next"
             (keydown)="onKeydown($event)">
@@ -20,13 +26,16 @@
 
         <ion-item mode="md">
           <ion-label position="floating">
-            Password
-            <ng-container *ngIf="getLoginControl.password.touched">
-              <span class="text-danger" *ngIf="getLoginControl.password.errors?.required">is required*</span>
-            </ng-container>
+            <div class="my-label">
+              <ion-icon slot="start" name="lock-open-outline" class="ion-align-self-center"></ion-icon>
+              &nbsp;Password&nbsp;
+              <ng-container *ngIf="getLoginControl.password.touched">
+                <span class="text-danger" *ngIf="getLoginControl.password.errors?.required">is required*</span>
+              </ng-container>
+            </div>
           </ion-label>
 
-          <ion-input type="password" placeholder="Password" formControlName="password" enterkeyhint="next"></ion-input>          
+          <ion-input type="password" placeholder="Password" formControlName="password" enterkeyhint="next"></ion-input>
         </ion-item>
       </div>
 
