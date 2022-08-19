@@ -123,6 +123,7 @@ export class HomePage implements OnInit {
 
   logOut() {
     this.isPopoverOpen = !this.isPopoverOpen;
+    GlobaldataService.clearGobal();
     this.storage.clear();
     this.general.goToPage('login');
   }

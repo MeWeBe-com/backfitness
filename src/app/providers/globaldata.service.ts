@@ -23,6 +23,7 @@ export class GlobaldataService {
     this.userObject = undefined;
     this.loginToken = '';
     this.deviceToken = '';
+    this.sessionId = null;
   }
 
 }

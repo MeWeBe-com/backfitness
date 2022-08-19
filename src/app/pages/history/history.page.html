@@ -13,16 +13,28 @@
       </h3>
       <div class="d-flex justify-content-between details">
         <div>
-          <h5><ion-text color="primary">Project</ion-text></h5>
-          <p><ion-text color="primary">{{appData?.project_name}}</ion-text></p>
+          <h5>
+            <ion-text color="primary">Project</ion-text>
+          </h5>
+          <p>
+            <ion-text color="primary">{{appData?.project_name}}</ion-text>
+          </p>
         </div>
         <div>
-          <h5><ion-text color="primary">Section</ion-text></h5>
-          <p><ion-text color="primary">{{appData?.session_name}}</ion-text></p>
+          <h5>
+            <ion-text color="primary">Section</ion-text>
+          </h5>
+          <p>
+            <ion-text color="primary">{{appData?.session_name}}</ion-text>
+          </p>
         </div>
         <div>
-          <h5><ion-text color="primary">Sessions</ion-text></h5>
-          <p><ion-text color="primary">{{appData?.video_count}}</ion-text></p>
+          <h5>
+            <ion-text color="primary">Sessions</ion-text>
+          </h5>
+          <p>
+            <ion-text color="primary">{{appData?.video_count}}</ion-text>
+          </p>
         </div>
       </div>
     </ion-card>
@@ -34,7 +46,7 @@
       <ion-searchbar animated (ionChange)="searchList($event)" [(ngModel)]="searchItem" debounce="500"></ion-searchbar>
     </div>
     <div class="btn ion-text-center">
-      <ion-button icon-only fill="flear" size="large" id="hclick-trigger" >
+      <ion-button icon-only fill="flear" size="large" id="hclick-trigger">
         <ion-icon name="filter-outline"></ion-icon>
       </ion-button>
     </div>
@@ -72,7 +84,7 @@
     <table class="ex-table">
       <thead>
         <tr>
-          <th nowrap="nowrap">ID</th>
+          <!-- <th nowrap="nowrap">ID</th> -->
           <th nowrap="nowrap">Name</th>
           <th nowrap="nowrap">Company</th>
           <th nowrap="nowrap">User</th>
@@ -82,19 +94,19 @@
 
       <tbody>
         <tr *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
-          <td  nowrap="nowrap">
+          <!-- <td  nowrap="nowrap">
            {{u?.show_client_id}}
-          </td>
-          <td  nowrap="nowrap">
+          </td> -->
+          <td nowrap="nowrap">
             {{u?.fullname}}
           </td>
-          <td  nowrap="nowrap">
+          <td nowrap="nowrap">
             {{u?.company_name}}
           </td>
-          <td  nowrap="nowrap">
+          <td nowrap="nowrap">
             {{u?.username}}
           </td>
-          <td  nowrap="nowrap">
+          <td nowrap="nowrap">
             {{u?.date | dates }}
           </td>
         </tr>

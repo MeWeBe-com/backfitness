@@ -18,6 +18,10 @@
         <ion-text color="primary">MyMotion Alpha v{{appInfo?.version}}</ion-text>
       </h3>
       <ng-container *ngIf="user?.role != 'Master User'">
+        <div>
+          <p>Name: {{user?.fullname}}</p>
+          <p>Email: {{user?.email}}</p>
+        </div>
         <div class="d-flex justify-content-between details">
           <div>
             <h5>

@@ -11,25 +11,25 @@
         <table>
           <thead>
             <tr>
-              <th>Fall Risk</th>
-              <th>BFC</th>
-              <th>PVLA DSS</th>
-              <th>Excerise</th>
-              <th>Responder Speed</th>
+              <th nowrap="nowrap">Fall Risk</th>
+              <th nowrap="nowrap">BFC</th>
+              <th nowrap="nowrap">PVLA DSS</th>
+              <th nowrap="nowrap">Excerise</th>
+              <th nowrap="nowrap">Responder Speed</th>
             </tr>
           </thead>
 
           <tbody>
             <tr>
-              <td>No</td>
-              <td>F</td>
-              <td>L</td>
-              <td>
+              <td nowrap="nowrap">No</td>
+              <td nowrap="nowrap">F</td>
+              <td nowrap="nowrap">L</td>
+              <td nowrap="nowrap">
                 <div>Pushups</div>
                 <div>Squats</div>
                 <div>Lunges</div>
               </td>
-              <td>Fast</td>
+              <td nowrap="nowrap">Fast</td>
             </tr>
 
           </tbody>
@@ -65,11 +65,11 @@
           <ion-label color="primary">Fall Risk</ion-label>
         </ion-list-header>
 
-        <ion-item mode="md">
+        <ion-item mode="md" style="--padding-end: 4px;">
           <ion-label>Yes</ion-label>
           <ion-radio slot="end" value="yes"></ion-radio>
         </ion-item>
-        <ion-item mode="md">
+        <ion-item mode="md" style="--padding-end: 4px;">
           <ion-label>No</ion-label>
           <ion-radio slot="end" value="no"></ion-radio>
         </ion-item>
@@ -82,7 +82,7 @@
           <ion-label color="primary">BCF</ion-label>
         </ion-list-header>
 
-        <ion-item mode="md" *ngFor="let bf of bcfOptions">
+        <ion-item mode="md" *ngFor="let bf of bcfOptions" style="--padding-end: 4px;">
           <ion-label>{{bf?.name}}</ion-label>
           <ion-radio slot="end" [value]="bf?.value"></ion-radio>
         </ion-item>
@@ -98,7 +98,7 @@
 
       <ion-item *ngFor="let pv of pvladss; let i = index;">
         <ion-label>{{pv?.name}}</ion-label>
-        <ion-checkbox slot="end"  [value]="pv?.value" [checked]="pv?.selected" (ionChange)="onPvlaChange($event,i)"></ion-checkbox>
+        <ion-checkbox style="width:20px; height:20px" slot="end"  [value]="pv?.value" [checked]="pv?.selected" (ionChange)="onPvlaChange($event,i)"></ion-checkbox>
       </ion-item>
 
     </ion-list>
@@ -198,17 +198,17 @@
           <ion-label color="primary">Responder Speed</ion-label>
         </ion-list-header>
 
-        <ion-item mode="md">
+        <ion-item mode="md" style="--padding-end: 4px;">
           <ion-label>Fast</ion-label>
           <ion-radio slot="end" value="fast"></ion-radio>
         </ion-item>
 
-        <ion-item mode="md">
+        <ion-item mode="md" style="--padding-end: 4px;">
           <ion-label>Medium</ion-label>
           <ion-radio slot="end" value="medium"></ion-radio>
         </ion-item>
 
-        <ion-item mode="md">
+        <ion-item mode="md" style="--padding-end: 4px;">
           <ion-label>Slow</ion-label>
           <ion-radio slot="end" value="slow"></ion-radio>
         </ion-item>
