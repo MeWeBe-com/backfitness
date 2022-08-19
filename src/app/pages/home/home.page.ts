@@ -5,7 +5,8 @@ import { App } from '@capacitor/app';
 import { CameraPreview, CameraPreviewOptions } from '@awesome-cordova-plugins/camera-preview/ngx';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { StorageService } from 'src/app/providers/storage.service';
-import { AlertController } from '@ionic/angular';
+import { PickerController } from '@ionic/angular';
+
 
 @Component({
   selector: 'app-home',
@@ -24,7 +25,7 @@ export class HomePage implements OnInit {
     public http: HttpService,
     public storage: StorageService,
     private cameraPreview: CameraPreview,
-    private alertController: AlertController
+    private pickerCtrl: PickerController
   ) { }
 
   ngOnInit() {
@@ -83,49 +84,92 @@ export class HomePage implements OnInit {
     })
   }
 
-  async presentAlert() {
-    const alert = await this.alertController.create({
-      header: 'Select your data source',
-      inputs: [
-        {
-          label: 'Sensor',
-          type: 'radio',
-          value: 'sensor',
-        },
-        {
-          label: 'Pose augmentation',
-          type: 'radio',
-          value: 'poseaugmentation',
-        },
-        {
-          label: 'Both',
-          type: 'radio',
-          value: 'both',
-        },
-      ],
-      buttons: [
-        {
-          text: 'Cancel',
-          role: 'cancel'
-        }, {
-          text: 'Confirm',
-          handler: (data) => {
-            GlobaldataService.detectionType = data;
-            this.general.goToPage('tabs/patientdetail')
-          }
-        }
-      ],
+  // async presentAlert() {
+  //   const alert = await this.alertController.create({
+  //     header: 'Select your data source',
+  //     inputs: [
+  //       {
+  //         label: 'Sensor',
+  //         type: 'radio',
+  //         value: 'sensor',
+  //       },
+  //       {
+  //         label: 'Pose augmentation',
+  //         type: 'radio',
+  //         value: 'poseaugmentation',
+  //       },
+  //       {
+  //         label: 'Both',
+  //         type: 'radio',
+  //         value: 'both',
+  //       },
+  //     ],
+  //     buttons: [
+  //       {
+  //         text: 'Cancel',
+  //         role: 'cancel'
+  //       }, {
+  //         text: 'Confirm',
+  //         handler: (data) => {
+  //           GlobaldataService.detectionType = data;
+  //           this.general.goToPage('tabs/patientdetail')
+  //         }
+  //       }
+  //     ],
 
-    });
+  //   });
 
-    await alert.present();
-  }
+  //   await alert.present();
+  // }
 
   logOut() {
     this.isPopoverOpen = !this.isPopoverOpen;
     GlobaldataService.clearGobal();
     this.storage.clear();
     this.general.goToPage('login');
+  }
+
+  async openPicker() {
+    const picker = await this.pickerCtrl.create({
+      mode: 'md',
+      columns: [
+        {
+          name: 'source',
+          options: [
+            {
+              text: 'Sensor',
+              value: 'sensor',
+            },
+            {
+              text: 'Pose augmentation',
+              value: 'poseaugmentation',
+            },
+            {
+              text: 'Both',
+              value: 'both',
+            },
+          ],
+        }
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+        },
+        {
+          text: 'Confirm',
+          handler: (value) => {
+            console.log(value);
+            GlobaldataService.detectionType = value.source.value;
+            setTimeout(()=>{
+              this.general.goToPage('tabs/patientdetail')
+            }, 250);
+          },
+        },
+      ],
+    });
+
+    await picker.present();
   }
 
 }

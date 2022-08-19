@@ -55,11 +55,15 @@
           <p>Name: {{user?.fullname}}</p>
           <p>Email: {{user?.email}}</p>
         </div>
+        <div>
+          Logout
+          <ion-icon name="power-outline"></ion-icon>
+        </div>
       </ng-container>
     </ion-card>
 
     <div class="ion-padding">
-      <ion-button expand="block" (click)="presentAlert()">Start Session</ion-button>
+      <ion-button expand="block" (click)="openPicker()">Start Session</ion-button>
     </div>
   </div>
 

@@ -22,14 +22,16 @@
     <form [formGroup]="clientForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
       <ion-item>
         <ion-label position="stacked">Full Name</ion-label>
-        <ion-input type="text" formControlName="full_name" ></ion-input>
-        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.full_name.errors?.required">Full Name is required*</ion-note>
+        <ion-input type="text" formControlName="full_name"></ion-input>
+        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.full_name.errors?.required">Full Name is
+          required*</ion-note>
       </ion-item>
 
       <ion-item>
         <ion-label position="stacked">Email</ion-label>
         <ion-input type="email" formControlName="email_address"></ion-input>
-        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.email_address.errors?.required">Email is required*</ion-note>
+        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.email_address.errors?.required">Email is
+          required*</ion-note>
       </ion-item>
 
       <ion-item>
@@ -38,7 +40,8 @@
           <ion-select-option value="female">Female</ion-select-option>
           <ion-select-option value="male">Male</ion-select-option>
         </ion-select>
-        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.gender.errors?.required">Gender is required*</ion-note>
+        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.gender.errors?.required">Gender is
+          required*</ion-note>
       </ion-item>
 
       <!-- <ion-list mode="ios" >
@@ -58,15 +61,15 @@
       </ion-list> -->
 
       <div [ngClass]="pltfrm == 'ios' ? 'ng-padding-ios' : 'ng-padding-md'">
-        <ng-select [ngClass]="pltfrm == 'ios' ? 'custom-ng-select-ios' : 'custom-ng-select-md'" [items]="ageList" bindLabel="name" bindValue="value" [multiple]="false"
-          [closeOnSelect]="true" placeholder="Age Range"
+        <ng-select [ngClass]="pltfrm == 'ios' ? 'custom-ng-select-ios' : 'custom-ng-select-md'" [items]="ageList"
+          bindLabel="name" bindValue="value" [multiple]="false" [closeOnSelect]="true" placeholder="Age Range"
           [searchable]="false" formControlName="age_range">
-  
+
           <ng-template ng-multi-label-tmp>
             <span style="display:block;">Age Range</span>
           </ng-template>
           <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
-  
+
             <div class="d-flex"
               [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
               <div style="width: 80%;">{{item.name}}</div>
@@ -74,17 +77,46 @@
                 <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
               </div>
             </div>
-  
+
           </ng-template>
         </ng-select>
-        <ion-note slot="error" [ngClass]="pltfrm == 'ios' ? 'error-note-ios' : 'error-note-md'" color="danger" *ngIf="submitted && getControl.age_range.errors?.required">Age is required*</ion-note>
+        <ion-note slot="error" [ngClass]="pltfrm == 'ios' ? 'error-note-ios' : 'error-note-md'" color="danger"
+          *ngIf="submitted && getControl.age_range.errors?.required">Age is required*</ion-note>
       </div>
 
       <ion-item (click)="openPicker()">
         <ion-label position="stacked">Select Height</ion-label>
         <ion-input [value]="age" readonly formControlName="height"></ion-input>
-        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.height.errors?.required">Height is required*</ion-note>
+        <ion-note slot="error" color="danger" *ngIf="submitted && getControl.height.errors?.required">Height is
+          required*</ion-note>
       </ion-item>
+
+      <ng-container *ngIf="user?.role == 'Master User'">
+        <div [ngClass]="pltfrm == 'ios' ? 'ng-padding-ios' : 'ng-padding-md'">
+          <ng-select [ngClass]="pltfrm == 'ios' ? 'custom-ng-select-ios' : 'custom-ng-select-md'" [items]="companies"
+            bindLabel="company_name" bindValue="id" [multiple]="false" [closeOnSelect]="true"
+            placeholder="Select Company" [searchable]="false" formControlName="company_id">
+
+            <ng-template ng-multi-label-tmp>
+              <span style="display:block;">Select Company</span>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
+
+              <div class="d-flex"
+                [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
+                <div style="width: 80%;">{{item.company_name}}</div>
+                <div style="text-align: center; width: 20%;">
+                  <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
+                </div>
+              </div>
+
+            </ng-template>
+          </ng-select>
+          <ion-note slot="error" [ngClass]="pltfrm == 'ios' ? 'error-note-ios' : 'error-note-md'" color="danger"
+            *ngIf="submitted && (user?.role == 'Master User' && clientForm.value.company_id == '')">Company is required*
+          </ion-note>
+        </div>
+      </ng-container>
 
       <div class="ion-padding-vertical">
         <ion-button expand="block" type="submit">

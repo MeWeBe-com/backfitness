@@ -55,11 +55,14 @@ export class PatientdetailPage implements OnInit {
   clientForm: FormGroup;
   submitted: boolean = false;
 
+  companies = [];
+
   list = [];
   list2 = [];
 
   pltfrm: string;
-  
+
+  user: any;
   constructor(
     public general: GeneralService,
     private pickerCtrl: PickerController,
@@ -71,12 +74,14 @@ export class PatientdetailPage implements OnInit {
     this.initClientForm();
   }
 
-  ionViewWillEnter(){
+  ionViewWillEnter() {
+    this.user = GlobaldataService.userObject;
     this.pltfrm = Capacitor.getPlatform();
+    this.getCompanies();
     this.getClientList();
   }
 
-  ionViewDidEnter(){
+  ionViewDidEnter() {
     this.myContent.scrollToPoint(0, 0);
   }
 
@@ -90,14 +95,15 @@ export class PatientdetailPage implements OnInit {
       email_address: ['', Validators.required],
       gender: ['', Validators.required],
       age_range: ['', Validators.required],
-      height: ['', Validators.required]
+      height: ['', Validators.required],
+      company_id: ['']
     })
   }
-  
+
   get getControl() {
     return this.clientForm.controls;
   }
- 
+
   async openPicker() {
     const picker = await this.pickerCtrl.create({
       columns: [
@@ -193,32 +199,42 @@ export class PatientdetailPage implements OnInit {
     await picker.present();
   }
 
+  getCompanies() {
+    this.http.get('GetAllCompanies', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.companies = res.data
+      }
+    }, (e) => {
+      console.log(e)
+    })
+  }
+
   onSubmit() {
     this.submitted = true;
-    if(this.clientForm.invalid){
+    if (this.clientForm.invalid || (this.user.role == 'Master User' && this.clientForm.value.company_id == '')) {
       this.general.presentToast('Please fill form correctly');
       return
     }
-    
-    this.http.post('AddNewClient', this.clientForm.value, true).subscribe((res:any)=>{
+
+    this.http.post('AddNewClient', this.clientForm.value, true).subscribe((res: any) => {
       this.general.stopLoading();
-      if(res.status == true){
+      if (res.status == true) {
         GlobaldataService.patientData = res.data.users;
         this.submitted = false;
         this.clientForm.reset();
         this.general.goToPage('tabs/videolist');
       }
-    }, (e)=>{
+    }, (e) => {
       this.general.stopLoading();
       console.log(e)
     })
   }
 
-  getClientList(){
-    this.http.get('GetClients', false).subscribe((res:any)=>{     
-      if(res.status == true){
-          this.list = res.data.users;
-          this.list2 = res.data.users;
+  getClientList() {
+    this.http.get('GetClients', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.list = res.data.users;
+        this.list2 = res.data.users;
       }
     })
   }
@@ -233,7 +249,7 @@ export class PatientdetailPage implements OnInit {
     if (!searchTerm) {
       return;
     }
-    this.list = this.list2.filter(currentSer => {     
+    this.list = this.list2.filter(currentSer => {
       if (currentSer.name && searchTerm) {
         if (currentSer.name.toLowerCase().indexOf(searchTerm.toLowerCase()) > -1 || currentSer.id.toString().indexOf(searchTerm.toLowerCase()) > -1) {
           return true;
@@ -254,7 +270,7 @@ export class PatientdetailPage implements OnInit {
     }
   }
 
-  selectClient(c){
+  selectClient(c) {
     GlobaldataService.patientData = c;
     this.general.goToPage('tabs/videolist');
   }

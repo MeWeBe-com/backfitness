@@ -44,7 +44,7 @@ export class VideolistPage implements OnInit {
     this.clearVars();
     this.sessionId = GlobaldataService.sessionId;
     this.userData = GlobaldataService.patientData;
-    this.getVideoList(GlobaldataService.sessionId);
+    this.getVideoList(GlobaldataService.patientData.company_id);
     //this.getFormData();
     await this.connectionManager();
   }
@@ -53,12 +53,12 @@ export class VideolistPage implements OnInit {
     this.myContent.scrollToPoint(0, 0);
     this.addListeners();
     this.connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
-    if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
-      if (this.connectedDevices.length <= 0) {
-        this.general.presentToast('Please connect atleast 1 sensor!');
-        this.general.goToPage('tabs/sensors');
-      }
-    }
+    // if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
+    //   if (this.connectedDevices.length <= 0) {
+    //     this.general.presentToast('Please connect atleast 1 sensor!');
+    //     this.general.goToPage('tabs/sensors');
+    //   }
+    // }
   }
 
   clearVars() {
@@ -99,7 +99,7 @@ export class VideolistPage implements OnInit {
         //   this.toggleMeasuring(); // Start Sensor
         // }
         this.toggleMeasuring();// remove this line an un comment if statements above.  
-        
+
         let res = await this.camera.recordVid(1, 10);
         this.toggleMeasuring(); // remove this line an un comment if statements below. 
 
