@@ -5,8 +5,8 @@ import { App } from '@capacitor/app';
 import { CameraPreview, CameraPreviewOptions } from '@awesome-cordova-plugins/camera-preview/ngx';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { StorageService } from 'src/app/providers/storage.service';
-import { PickerController } from '@ionic/angular';
-
+import { PickerController, AlertController } from '@ionic/angular';
+import { EventsService } from 'src/app/providers/events.service';
 
 @Component({
   selector: 'app-home',
@@ -14,26 +14,34 @@ import { PickerController } from '@ionic/angular';
   styleUrls: ['./home.page.scss'],
 })
 export class HomePage implements OnInit {
-  isPopoverOpen: boolean = false;
+
   appInfo: any;
   appData: any;
-
-  user: any;
+  user: any = undefined;
 
   constructor(
     public general: GeneralService,
     public http: HttpService,
     public storage: StorageService,
+    public events: EventsService,
     private cameraPreview: CameraPreview,
-    private pickerCtrl: PickerController
+    private pickerCtrl: PickerController,
+    private alertController: AlertController
   ) { }
 
   ngOnInit() {
+    this.events.receiveLogin().subscribe((res: any) => {
+      GlobaldataService.userObject = res;
+      this.user = res;
+      if (this.user.role != 'Master User') {
+        this.getAppData();
+      }
+    })
   }
 
   ionViewWillEnter() {
     this.user = GlobaldataService.userObject;
-    if(this.user.role!= 'Master User'){
+    if (this.user.role != 'Master User') {
       this.getAppData();
     }
   }
@@ -84,49 +92,32 @@ export class HomePage implements OnInit {
     })
   }
 
-  // async presentAlert() {
-  //   const alert = await this.alertController.create({
-  //     header: 'Select your data source',
-  //     inputs: [
-  //       {
-  //         label: 'Sensor',
-  //         type: 'radio',
-  //         value: 'sensor',
-  //       },
-  //       {
-  //         label: 'Pose augmentation',
-  //         type: 'radio',
-  //         value: 'poseaugmentation',
-  //       },
-  //       {
-  //         label: 'Both',
-  //         type: 'radio',
-  //         value: 'both',
-  //       },
-  //     ],
-  //     buttons: [
-  //       {
-  //         text: 'Cancel',
-  //         role: 'cancel'
-  //       }, {
-  //         text: 'Confirm',
-  //         handler: (data) => {
-  //           GlobaldataService.detectionType = data;
-  //           this.general.goToPage('tabs/patientdetail')
-  //         }
-  //       }
-  //     ],
+  async logOut() {
+    const alert = await this.alertController.create({
+      header: 'Confirm!',
+      message: 'Are you sure you want to Logout?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          handler: () => {
+          },
+        },
+        {
+          text: 'Okay',
+          role: 'confirm',
+          handler: async() => {
+            GlobaldataService.clearGobal();
+            this.user = undefined;
+            this.storage.clear();
+            await this.cameraPreview.stopCamera();
+            this.general.goToPage('login');
+          },
+        },
+      ],
+    });
 
-  //   });
-
-  //   await alert.present();
-  // }
-
-  logOut() {
-    this.isPopoverOpen = !this.isPopoverOpen;
-    GlobaldataService.clearGobal();
-    this.storage.clear();
-    this.general.goToPage('login');
+    await alert.present();
   }
 
   async openPicker() {
@@ -159,9 +150,8 @@ export class HomePage implements OnInit {
         {
           text: 'Confirm',
           handler: (value) => {
-            console.log(value);
             GlobaldataService.detectionType = value.source.value;
-            setTimeout(()=>{
+            setTimeout(() => {
               this.general.goToPage('tabs/patientdetail')
             }, 250);
           },

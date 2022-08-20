@@ -34,7 +34,7 @@
   </div>
 
 
-  <div *ngIf="userDetail != undefined">
+  <div *ngIf="userDetail != undefined && userData?.role == 'Master User'">
     <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="false"
       (deleteSession)="deletesSession($event)"></app-form>
   </div>

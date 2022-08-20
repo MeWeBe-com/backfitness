@@ -2,7 +2,6 @@ ion-content {
     --background: transparent;
     .data{
         margin-top: 300px;
-        height: calc(100% - 300px);
         background-color: var(--ion-color-light);
         ion-card{
             h3{
@@ -15,6 +14,16 @@ ion-content {
                     text-align: center;
                     border-radius: 10px;
                     box-shadow: 0 0 8px -3px var(--ion-color-dark);
+                }
+            }
+            .det2{
+                margin-top: 10px;
+                p{
+                    margin: 2px;
+                }
+                ion-icon{
+                    font-size: 30px;
+                    color: var(--ion-color-blue-dark);
                 }
             }
         }

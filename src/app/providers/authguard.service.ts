@@ -31,10 +31,11 @@ export class AuthguardService {
           reject(false);
         } else {
           GlobaldataService.loginToken = res.token;
-          this.http.get('GetUserDetails', false).subscribe((res: any) => {
-            if (res.status == true) {
-              GlobaldataService.userObject = res.data;
-              this.storage.setObject('userObject', res.data);
+          this.http.get('GetUserDetails', false).subscribe((res2: any) => {
+            if (res2.status == true) {
+              this.events.publishLogin(res2.data);
+              GlobaldataService.userObject = res2.data;
+              this.storage.setObject('userObject', res2.data);
               resolve(true);
             } else {
               this.general.goToPage('login');

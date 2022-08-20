@@ -4,6 +4,7 @@ import { AlertController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import SwiperCore, { Pagination } from "swiper";
 SwiperCore.use([Pagination]);
 
@@ -15,6 +16,8 @@ SwiperCore.use([Pagination]);
 })
 export class HistorydetailsPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
+
+  userData:any;
   relationId: any = null;
   userDetail: any;
 
@@ -32,6 +35,10 @@ export class HistorydetailsPage implements OnInit {
       this.relationId = JSON.parse(params.id);     
       this.getData(JSON.parse(params.id))
     });
+  }
+
+  ionViewWillEnter(){
+    this.userData = GlobaldataService.userObject;
   }
 
   ionViewDidEnter() {

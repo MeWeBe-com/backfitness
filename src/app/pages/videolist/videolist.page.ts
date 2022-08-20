@@ -13,6 +13,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 })
 export class VideolistPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
+  patientData: any;
   userData: any;
   videosList = [];
 
@@ -42,8 +43,9 @@ export class VideolistPage implements OnInit {
 
   async ionViewWillEnter() {
     this.clearVars();
-    this.sessionId = GlobaldataService.sessionId;
-    this.userData = GlobaldataService.patientData;
+    this.userData = GlobaldataService.userObject;
+    //this.sessionId = GlobaldataService.sessionId;
+    this.patientData = GlobaldataService.patientData;
     this.getVideoList(GlobaldataService.patientData.company_id);
     //this.getFormData();
     await this.connectionManager();
@@ -53,12 +55,12 @@ export class VideolistPage implements OnInit {
     this.myContent.scrollToPoint(0, 0);
     this.addListeners();
     this.connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
-    // if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
-    //   if (this.connectedDevices.length <= 0) {
-    //     this.general.presentToast('Please connect atleast 1 sensor!');
-    //     this.general.goToPage('tabs/sensors');
-    //   }
-    // }
+    if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
+      if (this.connectedDevices.length <= 0) {
+        this.general.presentToast('Please connect atleast 1 sensor!');
+        this.general.goToPage('tabs/sensors');
+      }
+    }
   }
 
   clearVars() {
@@ -74,6 +76,7 @@ export class VideolistPage implements OnInit {
     this.http.get(`GetSessionVideos/${id}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.videosList = res.data.videos;
+        this.sessionId = res.data.session_id;
       }
     })
   }
@@ -95,17 +98,17 @@ export class VideolistPage implements OnInit {
     if (event.action == "done") {
       setTimeout(async () => {
         this.isOpen = false;
-        // if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
-        //   this.toggleMeasuring(); // Start Sensor
-        // }
-        this.toggleMeasuring();// remove this line an un comment if statements above.  
+        if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+          this.toggleMeasuring(); // Start Sensor
+        }
+        //this.toggleMeasuring();// remove this line an un comment if statements above.  
 
         let res = await this.camera.recordVid(1, 10);
-        this.toggleMeasuring(); // remove this line an un comment if statements below. 
+        //this.toggleMeasuring(); // remove this line an un comment if statements below. 
 
-        // if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
-        //   this.toggleMeasuring(); // Stop Sensor
-        // }
+        if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+          this.toggleMeasuring(); // Stop Sensor
+        }
 
         if (res.code == 3) {
           this.general.presentToast('User Cancelled Video!');
@@ -124,7 +127,7 @@ export class VideolistPage implements OnInit {
   uploadVid(path, i) {
 
     let data = {
-      client_id: this.userData.id,
+      client_id: this.patientData.id,
       screen_id: this.videosList[i].id,
       deviceData: JSON.stringify(this.videosList[i].deviceData),
       session_id: this.sessionId,
@@ -184,7 +187,7 @@ export class VideolistPage implements OnInit {
     let data = {
       videos: this.videosList,
       formData: $event,
-      client_id: this.userData.id,
+      client_id: this.patientData.id,
       session_id: this.sessionId,
       relation_id: this.relationId
     };
@@ -206,8 +209,44 @@ export class VideolistPage implements OnInit {
       console.log(e);
       this.general.stopLoading();
     })
+  }
 
-
+  SaveCompanyVideoData() {
+    this.formSubmitEvent({
+      fallRisk: '',
+      bcf: '',
+      pvladss: [
+        {
+          name: 'P',
+          value: 'p',
+          selected: false
+        },
+        {
+          name: 'V',
+          value: 'v',
+          selected: false
+        },
+        {
+          name: 'L',
+          value: 'l',
+          selected: false
+        },
+        {
+          name: 'A',
+          value: 'a',
+          selected: false
+        },
+        {
+          name: 'DSS',
+          value: 'dss',
+          selected: false
+        }
+      ],
+      excerise: [],
+      clientImproved: '',
+      responderSpeed: '',
+      notes: ''
+    })
   }
 
 }

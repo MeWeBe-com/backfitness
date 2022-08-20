@@ -12,6 +12,8 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 export class HistoryPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
 
+  user: any = undefined;
+
   appData: any;
   list = []
   list2 = [];
@@ -26,7 +28,10 @@ export class HistoryPage implements OnInit {
   }
   
   ionViewWillEnter() {
-    this.getAppData();
+    this.user = GlobaldataService.userObject;
+    if (this.user.role != 'Master User') {
+      this.getAppData();
+    }
     this.getClientList();
   }
 

@@ -3,11 +3,6 @@
     <ion-title>
       Home
     </ion-title>
-    <ion-buttons slot="end">
-      <ion-button id="size-button">
-        <ion-icon name="ellipsis-vertical-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -48,6 +43,16 @@
             </p>
           </div>
         </div>
+        <div class="d-flex justify-content-center details det2">
+          <div (click)="logOut()">
+            <h5>
+              <ion-text color="primary">Logout</ion-text>
+            </h5>
+            <p>
+              <ion-icon name="power-outline"></ion-icon>
+            </p>
+          </div>
+        </div>
       </ng-container>
 
       <ng-container *ngIf="user?.role == 'Master User'">
@@ -55,9 +60,15 @@
           <p>Name: {{user?.fullname}}</p>
           <p>Email: {{user?.email}}</p>
         </div>
-        <div>
-          Logout
-          <ion-icon name="power-outline"></ion-icon>
+        <div class="d-flex justify-content-center details det2">
+          <div (click)="logOut()">
+            <h5>
+              <ion-text color="primary">Logout</ion-text>
+            </h5>
+            <p>
+              <ion-icon name="power-outline"></ion-icon>
+            </p>
+          </div>
         </div>
       </ng-container>
     </ion-card>
@@ -66,14 +77,4 @@
       <ion-button expand="block" (click)="openPicker()">Start Session</ion-button>
     </div>
   </div>
-
-  <ion-popover trigger="size-button" reference="event" [dismissOnSelect]="true">
-    <ng-template>
-      <ion-item button (click)="logOut()" [button]="true">
-        <ion-label>
-          Logout
-        </ion-label>
-      </ion-item>
-    </ng-template>
-  </ion-popover>
 </ion-content>

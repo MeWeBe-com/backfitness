@@ -10,7 +10,7 @@
 <ion-content>
 
   <p color="primary" class="ion-text-center name">
-    {{userData?.name}}
+    {{patientData?.name}}
   </p>
 
   <ng-container>
@@ -83,7 +83,11 @@
     </ng-template>
   </ion-popover>
 
-  <ng-container *ngIf="showForm">
+  <ng-container *ngIf="showForm && (userData?.role != 'Master User')">
+    <ion-button expand="block" type="submit" (click)="SaveCompanyVideoData()">Submit</ion-button>
+  </ng-container>
+
+  <ng-container *ngIf="showForm && (userData?.role == 'Master User')">
     <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="true"></app-form>
   </ng-container>
 
