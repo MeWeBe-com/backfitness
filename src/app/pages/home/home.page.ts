@@ -93,31 +93,36 @@ export class HomePage implements OnInit {
   }
 
   async logOut() {
-    const alert = await this.alertController.create({
-      header: 'Confirm!',
-      message: 'Are you sure you want to Logout?',
-      buttons: [
-        {
-          text: 'Cancel',
-          role: 'cancel',
-          handler: () => {
-          },
-        },
-        {
-          text: 'Okay',
-          role: 'confirm',
-          handler: async() => {
-            GlobaldataService.clearGobal();
-            this.user = undefined;
-            this.storage.clear();
-            await this.cameraPreview.stopCamera();
-            this.general.goToPage('login');
-          },
-        },
-      ],
-    });
+    GlobaldataService.clearGobal();
+    this.user = undefined;
+    this.storage.clear();
+    await this.cameraPreview.stopCamera();
+    this.general.goToPage('login');
+    // const alert = await this.alertController.create({
+    //   header: 'Confirm!',
+    //   message: 'Are you sure you want to Logout?',
+    //   buttons: [
+    //     {
+    //       text: 'Cancel',
+    //       role: 'cancel',
+    //       handler: () => {
+    //       },
+    //     },
+    //     {
+    //       text: 'Okay',
+    //       role: 'confirm',
+    //       handler: async() => {
+    //         GlobaldataService.clearGobal();
+    //         this.user = undefined;
+    //         this.storage.clear();
+    //         await this.cameraPreview.stopCamera();
+    //         this.general.goToPage('login');
+    //       },
+    //     },
+    //   ],
+    // });
 
-    await alert.present();
+    // await alert.present();
   }
 
   async openPicker() {
