@@ -7,6 +7,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { StorageService } from 'src/app/providers/storage.service';
 import { PickerController, AlertController } from '@ionic/angular';
 import { EventsService } from 'src/app/providers/events.service';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-home',
@@ -96,7 +97,9 @@ export class HomePage implements OnInit {
     GlobaldataService.clearGobal();
     this.user = undefined;
     this.storage.clear();
-    await this.cameraPreview.stopCamera();
+    if(Capacitor.isNativePlatform()){
+      await this.cameraPreview.stopCamera();
+    }
     this.general.goToPage('login');
     // const alert = await this.alertController.create({
     //   header: 'Confirm!',
