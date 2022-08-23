@@ -41,12 +41,12 @@
         </div>
 
         <div style="display: block;" *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
-          <div>Pose Chart</div>
+          <div><b>Pose Augmentation Chart</b></div>
           <app-chart [chartData]="a?.pose_data"></app-chart>
         </div>
 
         <div style="display: block;" *ngIf="a?.url != '' && (a?.recording_type == 'sensor' || a?.recording_type == 'both')">
-          <div>Sensor Chart</div>
+          <div><b>Sensor Chart</b></div>
           <app-chart [chartData]="a?.filter_data"></app-chart>
         </div>
         
