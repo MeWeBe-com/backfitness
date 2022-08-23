@@ -27,7 +27,15 @@
             {{i + 1}} - {{vid?.video_name}}
           </h4>
 
-          <app-chart [chartData]="vid?.deviceData"></app-chart>
+          <ng-container *ngIf="vid?.pose_data != null && (vid?.recording_type == 'poseaugmentation' || vid?.recording_type == 'both')">
+            <div>Pose Augmentation Chart</div>
+            <app-chart [chartData]="vid?.pose_data"></app-chart>
+          </ng-container>
+
+          <ng-container *ngIf="vid?.pose_data != null && (vid?.recording_type == 'sensor' || vid?.recording_type == 'both')">
+            <div>Sensor Chart</div>
+            <app-chart [chartData]="vid?.deviceData"></app-chart>
+          </ng-container>
         </div>
       </ng-template>
     </swiper>
