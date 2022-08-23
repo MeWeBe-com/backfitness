@@ -20,6 +20,8 @@ export class HomePage implements OnInit {
   appData: any;
   user: any = undefined;
 
+  type = "sensor";
+
   constructor(
     public general: GeneralService,
     public http: HttpService,
@@ -42,9 +44,7 @@ export class HomePage implements OnInit {
 
   ionViewWillEnter() {
     this.user = GlobaldataService.userObject;
-    if (this.user.role != 'Master User') {
-      this.getAppData();
-    }
+    this.getAppData();
   }
 
   ionViewDidEnter() {
@@ -97,7 +97,7 @@ export class HomePage implements OnInit {
     GlobaldataService.clearGobal();
     this.user = undefined;
     this.storage.clear();
-    if(Capacitor.isNativePlatform()){
+    if (Capacitor.isNativePlatform()) {
       await this.cameraPreview.stopCamera();
     }
     this.general.goToPage('login');
@@ -128,46 +128,22 @@ export class HomePage implements OnInit {
     // await alert.present();
   }
 
-  async openPicker() {
-    const picker = await this.pickerCtrl.create({
-      mode: 'md',
-      columns: [
-        {
-          name: 'source',
-          options: [
-            {
-              text: 'Sensor',
-              value: 'sensor',
-            },
-            {
-              text: 'Pose augmentation',
-              value: 'poseaugmentation',
-            },
-            {
-              text: 'Both',
-              value: 'both',
-            },
-          ],
-        }
-      ],
-      buttons: [
-        {
-          text: 'Cancel',
-          role: 'cancel',
-        },
-        {
-          text: 'Confirm',
-          handler: (value) => {
-            GlobaldataService.detectionType = value.source.value;
-            setTimeout(() => {
-              this.general.goToPage('tabs/patientdetail')
-            }, 250);
-          },
-        },
-      ],
-    });
+  radioChange(e) {
+    this.type = e.target.value;
+  }
 
-    await picker.present();
+  startSession() {
+    GlobaldataService.detectionType = this.type;
+    let connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
+    if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
+      if (connectedDevices.length <= 0) {
+        this.general.presentToast('Please connect atleast 1 sensor!');
+      }else {
+        this.general.goToPage('tabs/patientdetail');
+      }
+    } else {
+      this.general.goToPage('tabs/patientdetail');
+    }
   }
 
 }

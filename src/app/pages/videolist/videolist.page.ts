@@ -101,10 +101,8 @@ export class VideolistPage implements OnInit {
         if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
           this.toggleMeasuring(); // Start Sensor
         }
-        //this.toggleMeasuring();// remove this line an un comment if statements above.  
-
-        let res = await this.camera.recordVid(1, 10);
-        //this.toggleMeasuring(); // remove this line an un comment if statements below. 
+        
+        let res = await this.camera.recordVid(1, this.videosList[this.isOpenIndex].duration);
 
         if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
           this.toggleMeasuring(); // Stop Sensor
@@ -146,8 +144,7 @@ export class VideolistPage implements OnInit {
         this.showForm = true;
       }
     }, async (e) => {
-      debugger
-      console.log(e.body)
+      console.log(e)
       await this.general.stopLoading();
     })
   }

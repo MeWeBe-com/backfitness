@@ -12,28 +12,13 @@
       <h3>
         <ion-text color="primary">MyMotion Alpha v{{appInfo?.version}}</ion-text>
       </h3>
-      <ng-container *ngIf="user?.role != 'Master User'">
+      <ng-container>
         <div>
           <p>Name: {{user?.fullname}}</p>
           <p>Email: {{user?.email}}</p>
+          <p>Company: {{user?.company_name}}</p>
         </div>
-        <div class="d-flex justify-content-between details">
-          <div>
-            <h5>
-              <ion-text color="primary">Project</ion-text>
-            </h5>
-            <p>
-              <ion-text color="primary">{{appData?.project_name}}</ion-text>
-            </p>
-          </div>
-          <div>
-            <h5>
-              <ion-text color="primary">Section</ion-text>
-            </h5>
-            <p>
-              <ion-text color="primary">{{appData?.session_name}}</ion-text>
-            </p>
-          </div>
+        <div class="d-flex justify-content-around details">
           <div>
             <h5>
               <ion-text color="primary">Sessions</ion-text>
@@ -42,25 +27,7 @@
               <ion-text color="primary">{{appData?.video_count}}</ion-text>
             </p>
           </div>
-        </div>
-        <div class="d-flex justify-content-center details det2">
-          <div (click)="logOut()">
-            <h5>
-              <ion-text color="primary">Logout</ion-text>
-            </h5>
-            <p>
-              <ion-icon name="power-outline"></ion-icon>
-            </p>
-          </div>
-        </div>
-      </ng-container>
 
-      <ng-container *ngIf="user?.role == 'Master User'">
-        <div>
-          <p>Name: {{user?.fullname}}</p>
-          <p>Email: {{user?.email}}</p>
-        </div>
-        <div class="d-flex justify-content-center details det2">
           <div (click)="logOut()">
             <h5>
               <ion-text color="primary">Logout</ion-text>
@@ -70,11 +37,35 @@
             </p>
           </div>
         </div>
-      </ng-container>
+      </ng-container>     
     </ion-card>
 
-    <div class="ion-padding">
-      <ion-button expand="block" (click)="openPicker()">Start Session</ion-button>
+    <div class="d-flex radio-box justify-content-around ion-margin-top ion-padding">
+      <div>
+        <label class="container">Sensor
+          <input type="radio" checked="checked" name="radio" value="sensor" (change)="radioChange($event)">
+          <span class="checkmark"></span>
+        </label>
+      </div>
+      
+      <div>
+        <label class="container">Pose
+          <input type="radio" name="radio" value="poseaugmentation" (change)="radioChange($event)">
+          <span class="checkmark"></span>
+        </label>
+      </div>
+      
+      <div>
+        <label class="container">Both
+          <input type="radio" name="radio" value="both" (change)="radioChange($event)">
+          <span class="checkmark"></span>
+        </label>
+      </div>
+    </div>
+
+
+    <div class="ion-padding-horizontal">
+      <ion-button expand="block" (click)="startSession()">Start Session</ion-button>
     </div>
   </div>
 </ion-content>
