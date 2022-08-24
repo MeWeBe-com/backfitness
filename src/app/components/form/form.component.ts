@@ -171,7 +171,10 @@ export class FormComponent implements OnInit {
     this.patientForm.get('fallRisk').setValue('yes');
     this.patientForm.get('bcf').setValue('c');
     this.pvladss[2].selected = true;
-    this.selectedEx = [this.excerise[2].data[2], this.excerise[4].data[5]];
+    this.selectedEx = [
+      {...this.excerise[2].data[2], type: this.excerise[2].type, in: this.general.romanize(3)},
+      {...this.excerise[4].data[5], type: this.excerise[4].type, in: this.general.romanize(6)}
+    ];
     this.patientForm.get('clientImproved').setValue(7);
     this.patientForm.get('responderSpeed').setValue('medium');
   }
@@ -185,11 +188,7 @@ export class FormComponent implements OnInit {
       ...ex,
       type: type,
       in: this.general.romanize(index+1)
-    };
-
-    console.log(ex)
-
-    
+    };    
     this.selectedEx.push(e);
   }
 
