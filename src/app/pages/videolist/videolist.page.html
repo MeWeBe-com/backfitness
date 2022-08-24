@@ -81,10 +81,12 @@
     <ng-template>
       <ion-content class="ion-padding">
         <div>
-          <p>10sec Sensor Starting</p>
-          <p>10sec Video Record Starting</p>
+          <p>{{videosList[isOpenIndex].duration}} seconds</p>
+          <p>Sensor Tracking Starting</p>
+          <p>Video Recording Starting</p>
+          <p>(Press Record Immediately)</p>
         </div>
-        <countdown #countdown [config]="{leftTime: 3, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!
+        <countdown #countdown [config]="{leftTime: 4, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!
         </countdown>
       </ion-content>
     </ng-template>

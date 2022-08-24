@@ -26,6 +26,7 @@ export class SensorsPage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.devices = [];
     await this.connectionManager();
     this.addListeners();
   }
