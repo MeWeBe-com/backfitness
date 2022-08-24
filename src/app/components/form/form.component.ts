@@ -180,8 +180,17 @@ export class FormComponent implements OnInit {
     this.pvladss[i].selected = e.detail.checked;
   }
 
-  selectExercise(ex){
-    this.selectedEx.push(ex);
+  selectExercise(ex, type, index){
+    let e = {
+      ...ex,
+      type: type,
+      in: this.general.romanize(index+1)
+    };
+
+    console.log(ex)
+
+    
+    this.selectedEx.push(e);
   }
 
   deleteEx(i) {

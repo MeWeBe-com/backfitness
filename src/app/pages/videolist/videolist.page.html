@@ -84,7 +84,9 @@
           <p>{{videosList[isOpenIndex].duration}} seconds</p>
           <p>Sensor Tracking Starting</p>
           <p>Video Recording Starting</p>
-          <p>(Press Record Immediately)</p>
+          <p>
+            <ion-text color="danger">(Press Record Immediately)</ion-text>
+          </p>
         </div>
         <countdown #countdown [config]="{leftTime: 4, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!
         </countdown>

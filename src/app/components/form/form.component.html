@@ -12,7 +12,7 @@
           <thead>
             <tr>
               <th nowrap="nowrap">Fall Risk</th>
-              <th nowrap="nowrap">BFC</th>
+              <th nowrap="nowrap">BCF</th>
               <th nowrap="nowrap">PVLA DSS</th>
               <th nowrap="nowrap">Excerise</th>
               <th nowrap="nowrap">Responder Speed</th>
@@ -149,7 +149,7 @@
               <td colspan="2">
                <b>{{e?.type}}</b> 
               </td>
-              <td *ngFor="let ex of e?.data" colspan="5" (click)="selectExercise(ex)">
+              <td *ngFor="let ex of e?.data; let i = index;" colspan="5" (click)="selectExercise(ex, e?.type, i)">
                 {{ex?.name}}
               </td>
             </tr>
@@ -158,7 +158,7 @@
       </div>
 
       <ion-chip *ngFor="let e of selectedEx; let i = index;">
-        <ion-label>{{e?.name}}</ion-label>
+        <ion-label>({{e?.type + e?.in}}) {{e?.name}}</ion-label>
         <ion-icon name="close" (click)="deleteEx(i)"></ion-icon>
       </ion-chip>
     </div>

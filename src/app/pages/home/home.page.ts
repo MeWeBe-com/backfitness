@@ -137,7 +137,7 @@ export class HomePage implements OnInit {
     let connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
     if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
       if (connectedDevices.length <= 0) {
-        this.general.presentToast('Please connect atleast 1 sensor!');
+        this.general.presentToast('Please connect a Sensor!');
       }else {
         this.general.goToPage('tabs/patientdetail');
       }
