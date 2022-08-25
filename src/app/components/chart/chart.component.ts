@@ -106,14 +106,6 @@ export class ChartComponent implements OnInit, OnChanges {
     }, 100)
   }
 
-  getEveryNth(arr, nth) {
-    const result = [];
-    for (let i = 0; i < arr.length; i += nth) {
-      result.push(arr[i]);
-    }
-    return result;
-  }
-
   public pushOne(xd, yd, zd, l): void {
     this.lineChartData.datasets.forEach((lines, i) => {
 

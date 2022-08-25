@@ -12,6 +12,7 @@ import { NgChartsModule } from "ng2-charts";
 import { VideoplayerComponent } from "./videoplayer/videoplayer.component";
 import { FormComponent } from "./form/form.component";
 import { ChartComponent } from "./chart/chart.component";
+import { HistoryChartComponent } from "./history-chart/history-chart.component";
 
 import { DatesPipe } from 'src/app/pipes/dates.pipe';
 import { TimesPipe } from 'src/app/pipes/times.pipe';
@@ -21,6 +22,7 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     VideoplayerComponent,
     FormComponent,
     ChartComponent,
+    HistoryChartComponent,
     DatesPipe,
     TimesPipe
   ],
@@ -38,6 +40,7 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     VideoplayerComponent,
     FormComponent,
     ChartComponent,
+    HistoryChartComponent,
     DatesPipe,
     TimesPipe
   ]

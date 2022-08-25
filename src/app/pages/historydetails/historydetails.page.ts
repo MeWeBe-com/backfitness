@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, NgZone } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
@@ -6,6 +6,7 @@ import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import SwiperCore, { Pagination } from "swiper";
+import { SwiperComponent } from "swiper/angular";
 SwiperCore.use([Pagination]);
 
 
@@ -16,6 +17,9 @@ SwiperCore.use([Pagination]);
 })
 export class HistorydetailsPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
+  @ViewChild('swiper', { static: false }) swiper?: SwiperComponent;
+  activeIndex: number = 0;
+
 
   userData:any;
   relationId: any = null;
@@ -27,7 +31,8 @@ export class HistorydetailsPage implements OnInit {
     private aRoute: ActivatedRoute,
     public general: GeneralService,
     public http: HttpService,
-    private alertController: AlertController
+    private alertController: AlertController,
+    public zone: NgZone
   ) { }
 
   ngOnInit() {
@@ -67,6 +72,17 @@ export class HistorydetailsPage implements OnInit {
   deletesSession(e) {
     this.presentAlert();
   }
+
+  onSwiper($event){
+    this.activeIndex = $event.activeIndex;
+  }
+
+  onSlideChange(){
+    this.zone.run(()=>{
+      this.activeIndex = this.swiper.swiperRef.activeIndex;
+    })    
+  }
+
 
   async presentAlert() {
     const alert = await this.alertController.create({
