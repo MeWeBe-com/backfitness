@@ -6,54 +6,6 @@
 
 <ion-content class="ion-padding">
 
-  <div class="data">
-    <ion-card mode="ios" class="ion-no-margin ion-padding">
-      <h3>
-        <ion-text color="primary">MyMotion Alpha</ion-text>
-      </h3>
-      <ng-container *ngIf="user?.role != 'Master User'">
-        <div>
-          <p>Name: {{user?.fullname}}</p>
-          <p>Email: {{user?.email}}</p>
-        </div>
-        <div class="d-flex justify-content-between details">
-          <div>
-            <h5>
-              <ion-text color="primary">Project</ion-text>
-            </h5>
-            <p>
-              <ion-text color="primary">{{appData?.project_name}}</ion-text>
-            </p>
-          </div>
-          <div>
-            <h5>
-              <ion-text color="primary">Section</ion-text>
-            </h5>
-            <p>
-              <ion-text color="primary">{{appData?.session_name}}</ion-text>
-            </p>
-          </div>
-          <div>
-            <h5>
-              <ion-text color="primary">Sessions</ion-text>
-            </h5>
-            <p>
-              <ion-text color="primary">{{appData?.video_count}}</ion-text>
-            </p>
-          </div>
-        </div>
-      </ng-container>
-
-      <ng-container *ngIf="user?.role == 'Master User'">
-        <div>
-          <p>Name: {{user?.fullname}}</p>
-          <p>Email: {{user?.email}}</p>
-        </div>       
-      </ng-container>
-    </ion-card>
-  </div>
-
-
   <div class="d-flex search">
     <div class="srch">
       <ion-searchbar animated (ionChange)="searchList($event)" [(ngModel)]="searchItem" debounce="500"></ion-searchbar>
@@ -85,13 +37,6 @@
       </ion-list>
     </ng-template>
   </ion-popover>
-
-  <!-- <ion-list *ngIf="list.length > 0">
-    <ion-item button detail *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
-      <ion-label>{{u?.show_client_id}} - {{u?.fullname}}</ion-label>
-      <ion-label slot="end">{{u?.date | dates  }}</ion-label>
-    </ion-item>
-  </ion-list> -->
 
   <div style="overflow-x:auto;">
     <table class="ex-table">

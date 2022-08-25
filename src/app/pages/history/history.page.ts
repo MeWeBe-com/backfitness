@@ -12,8 +12,6 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 export class HistoryPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
 
-  user: any = undefined;
-
   appData: any;
   list = []
   list2 = [];
@@ -28,10 +26,6 @@ export class HistoryPage implements OnInit {
   }
   
   ionViewWillEnter() {
-    this.user = GlobaldataService.userObject;
-    if (this.user.role != 'Master User') {
-      this.getAppData();
-    }
     this.getClientList();
   }
 
@@ -41,16 +35,6 @@ export class HistoryPage implements OnInit {
 
   ionViewWillLeave(){
     this.searchItem = '';
-  }
-
-  getAppData() {
-    this.http.get(`GetCompanyDetails/${GlobaldataService.userObject.company_id}`, false).subscribe((res: any) => {
-      if (res.status == true) {
-        this.appData = res.data;
-      }
-    }, (e) => {
-      console.log(e)
-    })
   }
 
   getClientList() {
