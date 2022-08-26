@@ -15,6 +15,7 @@ import { MediaCapture } from '@awesome-cordova-plugins/media-capture/ngx';
 import { PlyrModule } from 'ngx-plyr';
 import { File } from '@awesome-cordova-plugins/file/ngx';
 import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
+import { ScreenOrientation } from '@awesome-cordova-plugins/screen-orientation/ngx';
 
 import { NgChartsModule } from 'ng2-charts';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -41,6 +42,7 @@ import { CameraPreview } from '@awesome-cordova-plugins/camera-preview/ngx';
     MediaCapture,
     FileTransfer,
     File,
+    ScreenOrientation,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }
   ],
   bootstrap: [AppComponent],

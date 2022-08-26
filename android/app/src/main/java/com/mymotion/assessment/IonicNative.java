@@ -73,8 +73,8 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
     }
 
     public void scanDevices(Context mContext) {
-        mScannedSensorList.clear();
-        mScannedBlutoothList.clear();
+        disconnectAllDevices();
+        clearDeviceList();
 
         mXsScanner = new XsensDotScanner(mContext, this);
         mXsScanner.setScanMode(ScanSettings.SCAN_MODE_BALANCED);
@@ -83,6 +83,21 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
         StopScanAfterOneMinute();
     }
 
+    public void disconnectAllDevices() {
+        if (!mScannedSensorList.isEmpty()) {
+            for (int i = 0; i < mScannedSensorList.size(); i++) {
+                if (mScannedSensorList.get(i).get("status").equals("true")) {
+                    mSensorConnectList.get(i).disconnect();
+                }
+            }
+        }
+    }
+
+    public void clearDeviceList() {
+        mSensorConnectList.clear();
+        mScannedSensorList.clear();
+        mScannedBlutoothList.clear();
+    }
 
     public void connectSpecifiDevice(Context applicationContext, String value) {
         if (mIsScanning) {

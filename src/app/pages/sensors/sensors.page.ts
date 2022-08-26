@@ -14,6 +14,7 @@ export class SensorsPage implements OnInit {
 
   devices = [];
   isMeasuring: boolean = false;
+  deviceHZ:any = null;
 
   isConnecting: boolean = false;
 
@@ -101,6 +102,20 @@ export class SensorsPage implements OnInit {
       console.log('Measuring has been stopped')
       await IonicNativePluginExample.stopMeasure()
     }
+  }
+
+  async resetHeading() {
+    await IonicNativePluginExample.callXsensfunc({
+      name: 'startHeading',
+      paramOne: ''
+    });
+  }
+  
+  async onHZChange() {
+    await IonicNativePluginExample.callXsensfunc({
+      name: 'setOutPutRate',
+      paramOne: this.deviceHZ || ''
+    });
   }
 
 }
