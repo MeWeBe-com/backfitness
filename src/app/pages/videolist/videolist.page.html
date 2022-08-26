@@ -40,16 +40,22 @@
           <app-videoplayer [plrOption]="{src: a?.url, type: 'video/mp4'}"></app-videoplayer>
         </div>
 
-        <div style="display: block;" *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
+        <div style="display: block;"
+          *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
           <div><b>Pose Augmentation Chart</b></div>
           <app-chart [chartData]="a?.pose_data"></app-chart>
         </div>
 
-        <div style="display: block;" *ngIf="a?.url != '' && (a?.recording_type == 'sensor' || a?.recording_type == 'both')">
-          <div><b>Sensor Chart</b></div>
-          <app-chart [chartData]="a?.filter_data"></app-chart>
+        <div style="display: block;"
+          *ngIf="a?.url != '' && (a?.recording_type == 'sensor' || a?.recording_type == 'both')">
+          <ng-container *ngIf="a?.filter_data.length == 0">
+            <ion-text class="ion-padding-start">No Chart Data</ion-text>
+          </ng-container>
+          <ng-container *ngIf="a?.filter_data.length != 0">
+            <div><b>Sensor Chart</b></div>
+            <app-chart [chartData]="a?.filter_data"></app-chart>
+          </ng-container>
         </div>
-        
 
         <div *ngIf="a?.url != ''">
 
