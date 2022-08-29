@@ -98,13 +98,13 @@ export class VideolistPage implements OnInit {
     if (event.action == "done") {
       setTimeout(async () => {
         this.isOpen = false;
-        if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+        if((GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1){
           this.toggleMeasuring(); // Start Sensor
         }
         
         let res = await this.camera.recordVid(1, this.videosList[this.isOpenIndex].duration);
 
-        if(GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both'){
+        if((GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1){
           this.toggleMeasuring(); // Stop Sensor
         }
 

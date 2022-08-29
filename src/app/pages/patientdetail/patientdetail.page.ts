@@ -222,13 +222,43 @@ export class PatientdetailPage implements OnInit {
         GlobaldataService.patientData = res.data.users;
         this.submitted = false;
         this.clientForm.reset();
-        this.general.goToPage('tabs/videolist');
+        if (res.data.users.email_exist == true) {
+          this.allowExists();
+        } else {
+          this.general.goToPage('tabs/videolist');
+        }
       } else {
         this.general.presentAlert('Alert!', res.message)
       }
     }, (e) => {
       this.general.stopLoading();
     })
+  }
+
+  async allowExists() {
+    const alert = await this.alertController.create({
+      header: 'Warning!',
+      message: 'Email Exists, Allow duplicate?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          handler: () => {
+
+          }
+        },
+        {
+          text: 'OK',
+          role: 'confirm',
+          handler: () => {
+            this.general.goToPage('tabs/videolist');
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+
   }
 
   getClientList() {
