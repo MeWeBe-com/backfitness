@@ -8,22 +8,11 @@
 </ion-header>
 
 <ion-content>
-  <!-- <ion-item lines="none" *ngIf="userDetail">
-    <ion-label>
-      Session Date and Time
-    </ion-label>
-    <ion-label slot="end">
-      {{userDetail?.created_at | dates }}
-      <p>
-        {{userDetail?.created_at | times }}
-      </p>
-    </ion-label>
-  </ion-item> -->
 
   <ion-card mode="ios" class="ion-padding-vertical ion-margin-vertical" *ngIf="userDetail">
     <ion-grid>
       <ion-row>
-        
+
         <ion-col size="8">Name: {{userDetail?.user?.fullname}}</ion-col>
         <ion-col size="4">ID: {{userDetail?.user?.client_id}}</ion-col>
 
@@ -60,8 +49,13 @@
 
             <ng-container
               *ngIf="vid?.pose_data != null && (vid?.recording_type == 'sensor' || vid?.recording_type == 'both')">
-              <div>Sensor Chart</div>
-              <app-history-chart [chartData]="vid?.deviceData" [label]="vid?.label"></app-history-chart>
+              <ng-container *ngIf="vid?.deviceData[0]?.data.length != 0; else noData">
+                <div>Sensor Chart</div>
+                <app-history-chart [chartData]="vid?.deviceData" [label]="vid?.label"></app-history-chart>
+              </ng-container>
+              <ng-template #noData>
+                <div>No Chart Data</div>
+              </ng-template>
             </ng-container>
           </ng-container>
         </div>
