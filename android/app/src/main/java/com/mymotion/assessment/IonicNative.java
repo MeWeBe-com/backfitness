@@ -73,16 +73,12 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
     }
 
     public void scanDevices(Context mContext) {
-        mScannedSensorList.clear();
-        mScannedBlutoothList.clear();
-
         mXsScanner = new XsensDotScanner(mContext, this);
         mXsScanner.setScanMode(ScanSettings.SCAN_MODE_BALANCED);
         mXsScanner.startScan();
         mIsScanning = true;
         StopScanAfterOneMinute();
     }
-
 
     public void connectSpecifiDevice(Context applicationContext, String value) {
         if (mIsScanning) {
@@ -159,9 +155,10 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
                 if (mIsScanning) {
                     mXsScanner.stopScan();
                     mIsScanning = false;
+                    myIonicCallbackInterface.scannedDevicesList(convertToJson(mScannedSensorList));
                 }
             }
-        }, 60000);
+        }, 10000);
     }
 
     @Override
@@ -185,8 +182,6 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
             mScannedSensorList.add(map);
 
             mScannedBlutoothList.add(device);
-
-            myIonicCallbackInterface.scannedDevicesList(convertToJson(mScannedSensorList));
         }
     }
 
