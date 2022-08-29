@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { SplashScreen } from '@capacitor/splash-screen';
-import { ScreenOrientation } from '@awesome-cordova-plugins/screen-orientation/ngx';
 import { Platform } from '@ionic/angular';
 
 @Component({
@@ -9,18 +8,17 @@ import { Platform } from '@ionic/angular';
   styleUrls: ['app.component.scss'],
 })
 export class AppComponent {
-
+  
   constructor(
     private platform: Platform,
-    private screenOrientation: ScreenOrientation
+    
   ) {
     this.initializeApp();
   }
 
-  initializeApp() {
+  initializeApp(){
     this.platform.ready().then(() => {
       setTimeout(() => {
-        this.screenOrientation.lock(this.screenOrientation.ORIENTATIONS.PORTRAIT);
         SplashScreen.hide();
       }, 500)
     });

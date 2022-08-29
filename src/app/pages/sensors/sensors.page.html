@@ -17,15 +17,6 @@
 
   <ng-container *ngIf="!isScanning || devices.length > 0">
     <ion-list>
-      <ion-item>
-        <ion-select interface="action-sheet" placeholder="Select HZ" [(ngModel)]="deviceHZ" (ionChange)="onHZChange($event)">
-          <ion-select-option value="30">30hz</ion-select-option>
-          <ion-select-option value="60">60hz</ion-select-option>
-        </ion-select>
-      </ion-item>
-    </ion-list>
-
-    <ion-list>
       <ion-item *ngFor="let d of devices">
         <ion-label color="primary">
           {{d?.name}}

@@ -62,9 +62,6 @@ import XsensDotSdk
                 /// 1. [XsensDotReconnectManager setEnable:YES];
                 /// 2. [XsensDotDevicePool bindDevice:device]
                 XsensDotDevicePool.bindDevice(device)
-                guard let rate = UserDefaults.value(forKey: "OutRate") as? String else { return false}
-                device.setOutputRate(Int32(rate) ?? 30, filterIndex: device.filterIndex)
-            
                 print("bind")
                 
                 
@@ -252,39 +249,6 @@ import XsensDotSdk
     
     
     
-  
-    
-    
-    
-    func setOutPutRate(rate:String){
-        UserDefaults.setValue(rate, forKey: "OutRate")
-        
-    }
-    
-    
-    /// Start heading reset or revert
-    func startHeading()
-    {
-        for device in connectList {
-            if (device.isSupportHeadingReset)
-            {
-               
-                device.headingResetResult = { [self] result in
-                    print("Heading result \(result)")
-                    result != 0 ? true : false
-                }
-                
-                if (device.headingStatus == .xrmHeading)
-                {
-                    device.startHeadingRevert()
-                }
-                else if (device.headingStatus == .xrmDefaultAlignment ||
-                         device.headingStatus == .xrmNone){
-                    device.startHeadingReset()
-                }
-            }
-        }
-    }
     
     
 }
