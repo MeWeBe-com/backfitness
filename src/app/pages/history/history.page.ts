@@ -1,8 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { IonContent } from '@ionic/angular';
+import { IonContent, AlertController } from '@ionic/angular';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
-import { GlobaldataService } from 'src/app/providers/globaldata.service';
 
 @Component({
   selector: 'app-history',
@@ -19,7 +18,8 @@ export class HistoryPage implements OnInit {
 
   constructor(
     public general: GeneralService,
-    public http: HttpService
+    public http: HttpService,
+    private alertController: AlertController
   ) { }
 
   ngOnInit() {
@@ -75,6 +75,40 @@ export class HistoryPage implements OnInit {
     } else if (type == 'ids') {
       this.list = this.list.sort((a, b) => parseInt(a.client_id) - parseInt(b.client_id));
     }
+  }
+
+  async deleteClientHistory(id) {
+    const alert = await this.alertController.create({
+      header: 'Confirm!',
+      message: 'Are you sure you want to delete?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          handler: () => {
+
+          }
+        },
+        {
+          text: 'OK',
+          role: 'confirm',
+          handler: () => {
+            this.http.get2(`DeleteSessionData/${id}`, true).subscribe((res: any) => {
+              this.general.stopLoading();
+              if (res.status == true) {
+                this.getClientList();
+                this.general.presentToast(res.data.message);
+              }
+            }, (e) => {
+              console.log(e)
+            })
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+
   }
 
 }

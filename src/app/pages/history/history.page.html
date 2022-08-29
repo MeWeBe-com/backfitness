@@ -42,30 +42,34 @@
     <table class="ex-table">
       <thead>
         <tr>
-          <!-- <th nowrap="nowrap">ID</th> -->
           <th nowrap="nowrap">Name</th>
           <th nowrap="nowrap">Company</th>
           <th nowrap="nowrap">User</th>
           <th nowrap="nowrap">Date</th>
+          <th nowrap="nowrap">ID</th>
+          <th nowrap="nowrap">Delete</th>
         </tr>
       </thead>
 
       <tbody>
-        <tr *ngFor="let u of list" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
-          <!-- <td  nowrap="nowrap">
-           {{u?.show_client_id}}
-          </td> -->
-          <td nowrap="nowrap">
+        <tr *ngFor="let u of list">
+          <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.fullname}}
           </td>
-          <td nowrap="nowrap">
+          <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.company_name}}
           </td>
-          <td nowrap="nowrap">
+          <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.username}}
           </td>
-          <td nowrap="nowrap">
+          <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.date | dates }}
+          </td>
+          <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
+            {{u?.show_client_id}}
+          </td>
+          <td nowrap="nowrap" class="ion-text-center" (click)="deleteClientHistory(u?.relation_id)">
+            <ion-icon name="trash-outline" color="danger"></ion-icon>
           </td>
         </tr>
       </tbody>

@@ -8,14 +8,37 @@
 </ion-header>
 
 <ion-content>
-  <ion-item lines="none" *ngIf="userDetail">
+  <!-- <ion-item lines="none" *ngIf="userDetail">
     <ion-label>
-      {{userDetail?.username}}
+      Session Date and Time
     </ion-label>
-    <ion-label slot="end">{{userDetail?.created_at | dates }}
-      <p>{{userDetail?.created_at | times }}</p>
+    <ion-label slot="end">
+      {{userDetail?.created_at | dates }}
+      <p>
+        {{userDetail?.created_at | times }}
+      </p>
     </ion-label>
-  </ion-item>
+  </ion-item> -->
+
+  <ion-card mode="ios" class="ion-padding-vertical ion-margin-vertical" *ngIf="userDetail">
+    <ion-grid>
+      <ion-row>
+        
+        <ion-col size="8">Name: {{userDetail?.user?.fullname}}</ion-col>
+        <ion-col size="4">ID: {{userDetail?.user?.client_id}}</ion-col>
+
+        <ion-col size="8">Email: {{userDetail?.user?.email}}</ion-col>
+        <ion-col size="4">Age: {{userDetail?.user?.age_range}}</ion-col>
+
+        <ion-col size="8">Company: {{userDetail?.user?.company_name}}</ion-col>
+        <ion-col size="4">Height: {{userDetail?.user?.height}}</ion-col>
+
+        <ion-col size="8">Date: {{userDetail?.created_at | dates }}</ion-col>
+        <ion-col size="4">Time: {{userDetail?.created_at | times }}</ion-col>
+      </ion-row>
+
+    </ion-grid>
+  </ion-card>
 
   <div class="vid ion-padding">
     <swiper class="mySwiper" #swiper [slidesPerView]="1" [spaceBetween]="10" [pagination]="true"

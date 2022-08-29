@@ -26,5 +26,9 @@
 	{
 		"pkg": "@capacitor/storage",
 		"classpath": "com.capacitorjs.plugins.storage.StoragePlugin"
+	},
+	{
+		"pkg": "@robingenz/capacitor-screen-orientation",
+		"classpath": "dev.robingenz.capacitor.screenorientation.ScreenOrientationPlugin"
 	}
 ]

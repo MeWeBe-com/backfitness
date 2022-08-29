@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import CapawesomeCapacitorScreenOrientation
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -55,6 +56,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         if statusBarRect.contains(touchPoint) {
             NotificationCenter.default.post(name: .capacitorStatusBarTapped, object: nil)
         }
+    }
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        return ScreenOrientation.getSupportedInterfaceOrientations()
     }
 
 }

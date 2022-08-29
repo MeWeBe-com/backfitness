@@ -1,9 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { IonContent } from '@ionic/angular';
+import { IonContent, AlertController, PickerController } from '@ionic/angular';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
-import { PickerController } from '@ionic/angular';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { Capacitor } from '@capacitor/core';
 
@@ -66,6 +65,7 @@ export class PatientdetailPage implements OnInit {
   constructor(
     public general: GeneralService,
     private pickerCtrl: PickerController,
+    private alertController: AlertController,
     public formBuilder: FormBuilder,
     public http: HttpService
   ) { }
@@ -223,10 +223,11 @@ export class PatientdetailPage implements OnInit {
         this.submitted = false;
         this.clientForm.reset();
         this.general.goToPage('tabs/videolist');
+      } else {
+        this.general.presentAlert('Alert!', res.message)
       }
     }, (e) => {
       this.general.stopLoading();
-      console.log(e)
     })
   }
 
@@ -273,6 +274,41 @@ export class PatientdetailPage implements OnInit {
   selectClient(c) {
     GlobaldataService.patientData = c;
     this.general.goToPage('tabs/videolist');
+  }
+
+  async deleteClient(id) {
+    const alert = await this.alertController.create({
+      header: 'Confirm!',
+      message: 'Are you sure you want to delete?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          handler: () => {
+
+          }
+        },
+        {
+          text: 'OK',
+          role: 'confirm',
+          handler: () => {
+            this.http.get(`DeleteClient/${id}`, true).subscribe((res: any) => {
+              this.general.stopLoading();
+              if (res.status == true) {
+                this.getClientList();
+                this.general.presentToast(res.data.message)
+              }
+            }, (e) => {
+              this.general.stopLoading()
+              console.log(e)
+            })
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+
   }
 
 }

@@ -51,11 +51,11 @@ export class HistorydetailsPage implements OnInit {
   }
 
   getData(rid) {
-    this.http.get2(`GetSessionData/${rid}`, true).subscribe(async(res: any) => {
+    this.http.get(`GetSessionData/${rid}`, true).subscribe(async(res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
         this.userDetail = {
-          user: res.data.clients,
+          user: res.data.user,
           date: res.data.created_at,
           formData: res.data.formData,
           videoData: res.data.videos,
@@ -63,7 +63,6 @@ export class HistorydetailsPage implements OnInit {
           username: res.data.fullname
         }
       }
-
     }, async(e) => {
       await this.general.stopLoading()
     })
@@ -125,7 +124,8 @@ export class HistorydetailsPage implements OnInit {
     }
     this.http.post2(`UpdateFormdata/${this.relationId}`, data, true).subscribe((res: any) => {
       this.general.stopLoading();
-      this.general.presentToast('Record Updated!')
+      this.general.presentToast('Record Updated!');
+      this.general.goBack();
     }, (e) => {
       console.log(e)
     })
