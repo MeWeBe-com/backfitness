@@ -1,6 +1,6 @@
 import UIKit
 import Capacitor
-import CapawesomeCapacitorScreenOrientation
+import RobingenzCapacitorScreenOrientation
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
