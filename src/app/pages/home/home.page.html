@@ -7,6 +7,21 @@
 </ion-header>
 
 <ion-content>
+
+  <div id="container">
+
+    <div class="switch-btn">
+      <ion-button fill="clear" size="small" icononly (click)="switch()">
+        <ion-icon name="camera-reverse-outline" style="color: #fff;"></ion-icon>
+      </ion-button>
+    </div>
+
+    <video id="video" width="300" height="300" preload autoplay loop muted></video>
+    <canvas id="canvas" class="raster" #fullsize></canvas>
+  </div>
+
+  <div id="result" style="color: red;display:none;"></div>
+
   <div class="data ion-padding">
     <ion-card mode="ios" class="ion-no-margin ion-padding">
       <h3>
@@ -37,7 +52,7 @@
             </p>
           </div>
         </div>
-      </ng-container>     
+      </ng-container>
     </ion-card>
 
     <div class="d-flex radio-box justify-content-around ion-margin-top ion-padding">
@@ -47,14 +62,14 @@
           <span class="checkmark"></span>
         </label>
       </div>
-      
+
       <div>
         <label class="container">Pose
           <input type="radio" name="radio" value="poseaugmentation" (change)="radioChange($event)">
           <span class="checkmark"></span>
         </label>
       </div>
-      
+
       <div>
         <label class="container">Both
           <input type="radio" name="radio" value="both" (change)="radioChange($event)">
