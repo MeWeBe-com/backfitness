@@ -6,13 +6,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { StorageService } from 'src/app/providers/storage.service';
 import { PickerController, AlertController } from '@ionic/angular';
 import { EventsService } from 'src/app/providers/events.service';
-import {
-  CanvasCameraCameraFacing,
-  CanvasCameraUserOptions,
-  CanvasCameraFrame,
-  CanvasCameraData,
-  CanvasCameraEvent,
-} from 'com.virtuoworks.cordova-plugin-canvascamera';
+import { CanvasCameraCameraFacing, CanvasCameraUserOptions, CanvasCameraData } from 'com.virtuoworks.cordova-plugin-canvascamera';
 
 declare var posenet;
 
