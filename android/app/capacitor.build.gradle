@@ -17,7 +17,6 @@ dependencies {
     implementation project(':capacitor-status-bar')
     implementation project(':capacitor-storage')
     implementation project(':robingenz-capacitor-screen-orientation')
-    implementation "androidx.exifinterface:exifinterface:1.2.0"
     implementation "androidx.webkit:webkit:1.4.0"
 }
 

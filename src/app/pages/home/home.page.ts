@@ -2,13 +2,10 @@ import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { App } from '@capacitor/app';
-import { CameraPreview, CameraPreviewOptions } from '@awesome-cordova-plugins/camera-preview/ngx';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { StorageService } from 'src/app/providers/storage.service';
 import { PickerController, AlertController } from '@ionic/angular';
 import { EventsService } from 'src/app/providers/events.service';
-import { Capacitor } from '@capacitor/core';
-
 import {
   CanvasCameraCameraFacing,
   CanvasCameraUserOptions,
@@ -16,7 +13,6 @@ import {
   CanvasCameraData,
   CanvasCameraEvent,
 } from 'com.virtuoworks.cordova-plugin-canvascamera';
-
 
 declare var posenet;
 
@@ -27,6 +23,7 @@ declare var posenet;
   styleUrls: ['./home.page.scss'],
 })
 export class HomePage implements OnInit {
+
   @ViewChild('fullsize') fullsizeCanvas: ElementRef;
 
   appInfo: any;
@@ -35,13 +32,11 @@ export class HomePage implements OnInit {
 
   type = "sensor";
 
-  private flash = false;
-  private flipStatus = {
-    hasListener: false,
-    flipped: false,
-    scaleH: 1,
-    scaleV: 1,
-  };
+  video: any;
+  canvas: any;
+  context: any;
+  result: any;
+  Model: any;
 
   private position: CanvasCameraCameraFacing = 'back';
   private options: CanvasCameraUserOptions = {
@@ -55,7 +50,7 @@ export class HomePage implements OnInit {
     },
     use: 'file',
     fps: 120,
-    flashMode: this.flash,
+    flashMode: false,
     hasThumbnail: false,
     thumbnailRatio: 1 / 6,
     cameraFacing: this.position,
@@ -66,7 +61,6 @@ export class HomePage implements OnInit {
     public http: HttpService,
     public storage: StorageService,
     public events: EventsService,
-    private cameraPreview: CameraPreview,
     private pickerCtrl: PickerController,
     private alertController: AlertController
   ) { }
@@ -83,21 +77,15 @@ export class HomePage implements OnInit {
 
   ionViewWillEnter() {
     this.user = GlobaldataService.userObject;
+    this.canvasCamInit();
     this.getAppData();
   }
 
   ionViewDidEnter() {
     this.getAppInfo();
-    this.canvasCamInit();
-
-    setTimeout(() => {
-      this.startCamera();
-    }, 100)
-
-    setTimeout(() => {
-      this.setVars();
-      this.LoadModel();
-    }, 250)
+    this.startCamera();
+    this.setVars();
+    this.LoadModel();
   }
 
   ionViewWillLeave() {
@@ -162,35 +150,30 @@ export class HomePage implements OnInit {
   }
 
   async logOut() {
-    GlobaldataService.clearGobal();
-    this.user = undefined;
-    this.storage.clear();
-    this.general.goToPage('login');
-    // const alert = await this.alertController.create({
-    //   header: 'Confirm!',
-    //   message: 'Are you sure you want to Logout?',
-    //   buttons: [
-    //     {
-    //       text: 'Cancel',
-    //       role: 'cancel',
-    //       handler: () => {
-    //       },
-    //     },
-    //     {
-    //       text: 'Okay',
-    //       role: 'confirm',
-    //       handler: async() => {
-    //         GlobaldataService.clearGobal();
-    //         this.user = undefined;
-    //         this.storage.clear();
-    //         await this.cameraPreview.stopCamera();
-    //         this.general.goToPage('login');
-    //       },
-    //     },
-    //   ],
-    // });
+    const alert = await this.alertController.create({
+      header: 'Confirm!',
+      message: 'Are you sure you want to Logout?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          handler: () => {
+          },
+        },
+        {
+          text: 'Okay',
+          role: 'confirm',
+          handler: () => {
+            GlobaldataService.clearGobal();
+            this.user = undefined;
+            this.storage.clear();
+            this.general.goToPage('login');
+          },
+        },
+      ],
+    });
 
-    // await alert.present();
+    await alert.present();
   }
 
   radioChange(e) {
@@ -211,12 +194,6 @@ export class HomePage implements OnInit {
     }
   }
 
-  video: any;
-  canvas: any;
-  context: any;
-  result: any;
-  Model: any;
-
   setVars() {
     this.video = document.getElementById('video') as HTMLElement;
     this.canvas = document.getElementById('canvas') as HTMLElement;
@@ -225,14 +202,10 @@ export class HomePage implements OnInit {
   }
 
   LoadModel() {
-    //this.result.innerHTML = "Please wait for loading model.";
     posenet.load().then((model) => {
       this.Model = model;
-      //this.result.innerHTML = "";
-
       this.canvas.setAttribute("width", window.screen.width);
       this.canvas.setAttribute("height", 300);
-
       setTimeout(() => {
         this.DetectVideo();
       }, 100)
@@ -246,11 +219,9 @@ export class HomePage implements OnInit {
     this.context.setTransform(1, 0, 0, 1, 0, 0);
 
     await this.Model.estimateSinglePose(this.canvas, { flipHorizontal: false }).then(pose => {
-      //this.result.innerHTML = "";
-      var scoreLimit = 0.1;
-
+      let scoreLimit = 0.1;
       if (pose.keypoints.length > 0) {
-        for (var i = 0; i < pose.keypoints.length; i++) {
+        for (let i = 0; i < pose.keypoints.length; i++) {
           if (pose.keypoints[i].score >= scoreLimit) {
             const x = pose.keypoints[i].position.x;
             const y = pose.keypoints[i].position.y;
@@ -260,11 +231,10 @@ export class HomePage implements OnInit {
             this.context.closePath();
             this.context.fill();
           }
-          //this.result.innerHTML += pose.keypoints[i].part + ", " + Math.round(pose.keypoints[i].score * 100) + "%, " + Math.round(pose.keypoints[i].position.x) + ", " + Math.round(pose.keypoints[i].position.y) + "<br>";
         }
 
-        var centerShoulderX = (pose.keypoints[5].position.x + pose.keypoints[6].position.x) / 2;
-        var centerShoulderY = (pose.keypoints[5].position.y + pose.keypoints[6].position.y) / 2;
+        let centerShoulderX = (pose.keypoints[5].position.x + pose.keypoints[6].position.x) / 2;
+        let centerShoulderY = (pose.keypoints[5].position.y + pose.keypoints[6].position.y) / 2;
         if (pose.keypoints[5].score >= scoreLimit && pose.keypoints[6].score >= scoreLimit) {
           this.context.beginPath();
           this.context.arc(centerShoulderX, centerShoulderY, 3, 0, 2 * Math.PI);
