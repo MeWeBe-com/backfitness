@@ -19,6 +19,7 @@ import XsensDotSdk
         XsensDotConnectionManager.setConnectionDelegate(self)
         XsensDotLog.setLogEnable(true)
         XsensDotReconnectManager.setEnable(true)
+        addObservers()
     }
     
     @objc func CoonectionviewWillDisappear(){
@@ -54,6 +55,7 @@ import XsensDotSdk
                 
                 
                 print("conncted")
+                device.battery?.value
                 connectList.append(device)
                 /// connect a sensor
                 XsensDotConnectionManager.connect(device)
@@ -62,6 +64,8 @@ import XsensDotSdk
                 /// 1. [XsensDotReconnectManager setEnable:YES];
                 /// 2. [XsensDotDevicePool bindDevice:device]
                 XsensDotDevicePool.bindDevice(device)
+                
+            
                 print("bind")
                 
                 
@@ -138,7 +142,7 @@ import XsensDotSdk
         
         for (index,element) in newDeviceList.enumerated(){
             if element["macId"] as! String == device.macAddress {
-                let finalList = ["name":device.displayName(),"macId":device.macAddress,"status":"\(device.stateIsConnected())"]
+                let finalList = ["name":device.displayName(),"macId":device.macAddress,"status":"\(device.stateIsConnected())","battery":"\(device.battery?.chargeState)"]
                 newDeviceList[index] = finalList
                 break
             }
@@ -153,7 +157,7 @@ import XsensDotSdk
         print("Device Discover:\n Device macAddress:\(device.macAddress) -|- Device Name:\(device.displayName())")
         if !deviceList.contains(device) {
             deviceList.append(device)
-            let finalList = ["name":device.displayName(),"macId":device.macAddress,"status":"\(device.stateIsConnected())"]
+            let finalList = ["name":device.displayName(),"macId":device.macAddress,"status":"\(device.stateIsConnected())","battery":"\(device.battery?.chargeState)"]
             newDeviceList.append(finalList)
             
             print("new device found \(newDeviceList.count) -> \(device.displayName())\(device.macAddress)\(device.stateIsConnected())")
@@ -225,9 +229,15 @@ import XsensDotSdk
             device.plotMeasureMode = XSBleDevicePayloadMode.completeEuler//XSBleDevicePayloadCompleteEuler;
             device.plotLogEnable = true
             device.plotMeasureEnable = true
+            if let rate = UserDefaults.standard.value(forKey: "OutRate") as? String {
+                device.setOutputRate(Int32(rate) ?? 30, filterIndex: device.filterIndex)
+            }else{
+                device.setOutputRate(Int32(30), filterIndex: device.filterIndex)
+            }
+            
             device.setDidParsePlotDataBlock { data in
                 
-                let dataWithID = ["macID":["deviceName": device.macAddress,"data":["orientation":
+                let dataWithID = ["macID":["deviceName": device.macAddress,"outPutRate":device.outputRate,"data":["orientation":
                                                                                     ["euler0":data.euler0,
                                                                                      "euler1":data.euler1,
                                                                                      "euler2":data.euler2]
@@ -249,6 +259,62 @@ import XsensDotSdk
     
     
     
+  
     
+    
+    
+    func setOutPutRate(rate:String){
+        UserDefaults.standard.setValue(rate, forKey: "OutRate")
+        
+    }
+    
+    
+    /// Start heading reset or revert
+    func startHeading()
+    {
+        for device in connectList {
+            if (device.isSupportHeadingReset)
+            {
+               
+                device.headingResetResult = { [self] result in
+                    print("Heading result \(result)")
+                    result != 0 ? true : false
+                    
+                }
+                
+                if (device.headingStatus == .xrmHeading)
+                {
+                    device.startHeadingRevert()
+                }
+                else if (device.headingStatus == .xrmDefaultAlignment ||
+                         device.headingStatus == .xrmNone){
+                    device.startHeadingReset()
+                }
+            }
+        }
+    }
+    
+    @objc func onDeviceBatteryUpdated(_ sender: Notification?) {
+//        print("battery<->\(sender.use)")
+        
+        for (index,element) in deviceList.enumerated(){
+            if newDeviceList[index]["macId"] as! String == element.macAddress {
+                let finalList = ["name":element.displayName(),
+                                 "macId":element.macAddress,
+                                 "status":"\(element.stateIsConnected())",
+                                 "battery":"\(element.battery!.chargeState ? "Charging \(element.battery!.value)%" : "\(element.battery!.value)%")"]
+                    newDeviceList[index] = finalList
+            }
+            
+        }
+        nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
+//        handleStartButton()
+    }
+    
+    func addObservers() {
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(onDeviceBatteryUpdated), name: Notification.Name(kXsensDotNotificationDeviceBatteryDidUpdate), object: nil)
+        
+    }
     
 }

@@ -98,13 +98,14 @@ export class VideolistPage implements OnInit {
     if (event.action == "done") {
       setTimeout(async () => {
         this.isOpen = false;
-        if((GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1){
+        if ((GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1) {
+          this.resetHeading(); // reset heading for serson on every video record
           this.toggleMeasuring(); // Start Sensor
         }
-        
+
         let res = await this.camera.recordVid(1, this.videosList[this.isOpenIndex].duration);
 
-        if((GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1){
+        if ((GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1) {
           this.toggleMeasuring(); // Stop Sensor
         }
 
@@ -136,7 +137,7 @@ export class VideolistPage implements OnInit {
 
     this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
       await this.general.stopLoading();
-      if (res.status == true) {        
+      if (res.status == true) {
         this.videosList[i].filter_data = res.data.filter_data;
         this.videosList[i].pose_data = res.data.pose_data;
         this.relationId = res.data.relation_id;
@@ -162,7 +163,7 @@ export class VideolistPage implements OnInit {
 
   addListeners() {
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
-      //console.log('DEVICE_PLOT_DATA >>> ', message);
+      console.log('DEVICE_PLOT_DATA >>> ', message);
       this.zone.run(() => {
         this.deviceData.push(message);
         this.videosList[this.isOpenIndex].deviceData.push(message);
@@ -180,6 +181,13 @@ export class VideolistPage implements OnInit {
       console.log('Measuring has been stopped')
       await IonicNativePluginExample.stopMeasure()
     }
+  }
+
+  async resetHeading() {
+    await IonicNativePluginExample.callXsensfunc({
+      name: 'startHeading',
+      paramOne: ''
+    });
   }
 
   formSubmitEvent($event) {

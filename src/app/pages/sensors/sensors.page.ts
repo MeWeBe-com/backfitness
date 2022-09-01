@@ -17,6 +17,8 @@ export class SensorsPage implements OnInit {
 
   isConnecting: boolean = false;
 
+  deviceHZ: any = '30';
+
   constructor(
     public zone: NgZone,
     public general: GeneralService
@@ -91,16 +93,11 @@ export class SensorsPage implements OnInit {
     await this.connectSpecifiDevice(device.macId);
   }
 
-  async toggleMeasuring() {
-    this.isMeasuring = !this.isMeasuring;
-
-    if (this.isMeasuring) {
-      console.log('Measuring has been started')
-      await IonicNativePluginExample.startMeasure()
-    } else {
-      console.log('Measuring has been stopped')
-      await IonicNativePluginExample.stopMeasure()
-    }
+  async onHZChange(e) {
+    await IonicNativePluginExample.callXsensfunc({
+      name: 'setOutPutRate',
+      paramOne: this.deviceHZ || ''
+    });
   }
 
 }

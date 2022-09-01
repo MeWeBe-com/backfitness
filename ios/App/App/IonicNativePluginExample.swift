@@ -75,7 +75,20 @@ public class IonicNativePluginExample: CAPPlugin {
             "message":notification.userInfo!["PlotData"]! as Any])
     }
 
-    
+    @objc func callXsensfunc(_ call: CAPPluginCall){
+        let name = call.getString("name") ?? ""
+        let paramOne = call.getString("paramOne") ?? ""
+
+        switch name {
+        case "setOutPutRate":
+            implementation.setOutPutRate(rate: paramOne)
+        case "startHeading":
+            implementation.startHeading()
+        default:
+            print("No funccalled")
+        }
+        call.resolve()
+    }
     
 
 }

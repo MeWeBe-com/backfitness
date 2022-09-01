@@ -62,6 +62,22 @@ public class IonicNativePluginExample extends Plugin implements MyIonicCallbackI
         call.resolve();
     }
 
+    @PluginMethod
+    public void callXsensfunc(PluginCall call) {
+        String name = (call.getString("name") == null || call.getString("name") == "null") ?
+                "" : call.getString("name");
+        String paramOne = (call.getString("paramOne") == null || call.getString("paramOne") == "null") ?
+                "" : call.getString("paramOne");
+
+        switch (name) {
+            case "setOutPutRate":
+                implementation.setOutputRate(Integer.parseInt(paramOne));
+                break;
+            case "startHeading":
+                implementation.startHeading();
+        }
+    }
+
     @Override
     public void scannedDevicesList(String scannedDevicesList) {
         JSObject result = new JSObject();

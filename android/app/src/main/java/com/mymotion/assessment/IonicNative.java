@@ -49,6 +49,7 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
     private boolean mIsScanning = false;
 
     private XsensDotScanner mXsScanner;
+    private int outputRate = 30;
 
     private MyIonicCallbackInterface myIonicCallbackInterface;
 
@@ -86,6 +87,7 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
             mIsScanning = false;
         }
         BluetoothDevice device = null;
+
         for (int i = 0; i < mScannedBlutoothList.size(); i++) {
             if (mScannedBlutoothList.get(i).getAddress().equals(value)) {
                 device = mScannedBlutoothList.get(i);
@@ -103,10 +105,12 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
                     break;
                 }
             }
+
             // The original connection state is Disconnected.
             HashMap<String, Object> map = new HashMap<>();
             map.put("name", device.getName());
             map.put("macId", device.getAddress());
+            map.put("battery", "");
 
             if (mScannedSensorList.get(foundedIndex).get("status") == "true") {
                 mSensorConnectList.get(foundedIndex).disconnect();
@@ -178,6 +182,7 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
             map.put("name", device.getName());
             map.put("macId", device.getAddress());
             map.put("status", "false");
+            map.put("battery", "");
 
             mScannedSensorList.add(map);
 
@@ -208,7 +213,18 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
     }
 
     @Override
-    public void onXsensDotBatteryChanged(String s, int i, int i1) {
+    public void onXsensDotBatteryChanged(String address, int status, int percentage) {
+        Log.i(TAG, "onXsensDotBatteryChanged() - address = " + address + ", status = " + status + ", percentage = " + percentage);
+
+        for (int i = 0; i < mScannedBlutoothList.size(); i++) {
+            if (mSensorConnectList.get(i).getAddress().equals(address)) {
+
+                mScannedSensorList.get(i).put("battery", percentage + "%");
+
+                myIonicCallbackInterface.scannedDevicesList(convertToJson(mScannedSensorList));
+                break;
+            }
+        }
 
     }
 
@@ -219,6 +235,13 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
         JSONObject json = new JSONObject();
 
         try {
+
+            XsensDotDevice device = null;
+            for (int i = 0; i < mScannedBlutoothList.size(); i++) {
+                if (mSensorConnectList.get(i).getAddress().equals(address)) {
+                    device = mSensorConnectList.get(i);
+                }
+            }
 
             JSONObject plots = new JSONObject();
             JSONObject data = new JSONObject();
@@ -239,6 +262,7 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
 
             data.put("data", plots);
             data.put("deviceName", address);
+            data.put("outPutRate", device.getCurrentOutputRate());
 
             json.put("macID", data);
 
@@ -251,24 +275,11 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
         myIonicCallbackInterface.plotConnectDeviceData(json);
     }
 
-    @NonNull
-    private ArrayList<HashMap<String, Object>> getDataFromXsense(XsensDotData xsensDotData) {
-        ArrayList<HashMap<String, Object>> mList = new ArrayList<>();
-
-        HashMap<String, Object> orientationMap = new HashMap<String, Object>();
-        orientationMap.put("euler0", xsensDotData.getEuler()[0]);
-        orientationMap.put("euler1", xsensDotData.getEuler()[1]);
-        orientationMap.put("euler2", xsensDotData.getEuler()[2]);
-
-        HashMap<String, Object> freeAccMap = new HashMap<String, Object>();
-        orientationMap.put("freeAccX", xsensDotData.getFreeAcc()[0]);
-        orientationMap.put("freeAccX", xsensDotData.getFreeAcc()[1]);
-        orientationMap.put("freeAccX", xsensDotData.getFreeAcc()[2]);
-
-        mList.add(orientationMap);
-        mList.add(freeAccMap);
-
-        return mList;
+    public void setOutputRate(int rate) {
+        outputRate = rate;
+        for (XsensDotDevice device : mSensorConnectList) {
+            device.setOutputRate(rate);
+        }
     }
 
     @Override
@@ -349,6 +360,12 @@ public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallb
             device.setLogState(LOG_STATE_ON);
             device.startMeasuring();
             device.setAutoPlot(true);
+        }
+    }
+
+    public void startHeading() {
+        for (XsensDotDevice device : mSensorConnectList) {
+            device.resetHeading();
         }
     }
 }

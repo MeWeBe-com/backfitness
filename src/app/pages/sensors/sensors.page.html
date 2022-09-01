@@ -16,12 +16,25 @@
   </ng-container>
 
   <ng-container *ngIf="!isScanning || devices.length > 0">
+    <ion-list *ngIf="devices.length != 0">
+      <ion-item>
+        <ion-label>Select device hz</ion-label>
+        <ion-select interface="popover" [(ngModel)]="deviceHZ" (ionChange)="onHZChange($event)" slot="end">
+          <ion-select-option value="30">30hz</ion-select-option>
+          <ion-select-option value="60">60hz</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
     <ion-list>
       <ion-item *ngFor="let d of devices">
         <ion-label color="primary">
           {{d?.name}}
           <p>
-            {{d?.macId}}
+            MAC: {{d?.macId}}
+          </p>
+          <p>
+            Battery: {{d?.battery}}
           </p>
         </ion-label>
         <ion-toggle slot="end" [checked]="d?.status" (ionChange)="connectToDevice($event, d)"></ion-toggle>
