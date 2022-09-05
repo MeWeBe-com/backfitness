@@ -43,6 +43,7 @@ import XsensDotSdk
         }
         
         XsensDotConnectionManager.scan()
+        addObservers()
         
         
     }
@@ -76,6 +77,7 @@ import XsensDotSdk
                 XsensDotConnectionManager.disconnect(device)
                 /// Remove from the DevicePool
                 XsensDotDevicePool.unbindDevice(device)
+                removObserverSpecifiDevice(id:device)
                 print("unbind")
             }
             
@@ -149,7 +151,7 @@ import XsensDotSdk
            
         }
         nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
-        handleStartButton()
+        // handleStartButton()
         
     }
     
@@ -219,22 +221,46 @@ import XsensDotSdk
     
     /// Start the real-time streaming
     /// This will start after sychronization success
+    ///
+    func startMeasureSetOutPutRate(completion: @escaping (Bool) -> Void){
+        
+        
+        let group = DispatchGroup()
+        for device in self.connectList {
+            group.enter()
+            if let rate = UserDefaults.standard.value(forKey: "OutRate") as? String {
+                device.setOutputRate(Int32(rate) ?? 30, filterIndex: device.filterIndex)
+                group.leave()
+            }else{
+                device.setOutputRate(Int32(30), filterIndex: device.filterIndex)
+                group.leave()
+            }
+        }
+        
+        group.wait()
+        completion(true)
+        
+    }
     func startMeasure()
     {
         self.startFlag = true
 //        9990593284
 //        self.tableView.hidden = NO;
+//        var rates = ""
+//        if let rate = UserDefaults.standard.value(forKey: "OutRate") as? String {
+//            rates = rate
+//
+//        }else{
+//            rates = "30"
+//
+//        }
+//
         for device in self.connectList
         {
             device.plotMeasureMode = XSBleDevicePayloadMode.completeEuler//XSBleDevicePayloadCompleteEuler;
             device.plotLogEnable = true
             device.plotMeasureEnable = true
-            if let rate = UserDefaults.standard.value(forKey: "OutRate") as? String {
-                device.setOutputRate(Int32(rate) ?? 30, filterIndex: device.filterIndex)
-            }else{
-                device.setOutputRate(Int32(30), filterIndex: device.filterIndex)
-            }
-            
+//            device.setOutputRate(Int32(rates)!, filterIndex: device.filterIndex)
             device.setDidParsePlotDataBlock { data in
                 
                 let dataWithID = ["macID":["deviceName": device.macAddress,"outPutRate":device.outputRate,"data":["orientation":
@@ -252,7 +278,7 @@ import XsensDotSdk
 //                print("freeAcc | \(data.freeAccX), \(data.freeAccY), \(data.freeAccZ)")
                 
             }
-            }
+        }
         
     }
 
@@ -265,6 +291,7 @@ import XsensDotSdk
     
     func setOutPutRate(rate:String){
         UserDefaults.standard.setValue(rate, forKey: "OutRate")
+        
         
     }
     
@@ -317,4 +344,7 @@ import XsensDotSdk
         
     }
     
+    func removObserverSpecifiDevice(id:XsensDotDevice){
+        NotificationCenter.default.removeObserver(self, name: Notification.Name(kXsensDotNotificationDeviceBatteryDidUpdate), object: nil)
+    }
 }

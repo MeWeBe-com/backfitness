@@ -136,10 +136,13 @@ export class VideolistPage implements OnInit {
     };
 
     this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
+    //this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), data).subscribe(async (res: any) => {
       await this.general.stopLoading();
+      console.log(res);
       if (res.status == true) {
         this.videosList[i].filter_data = res.data.filter_data;
         this.videosList[i].pose_data = res.data.pose_data;
+        this.videosList[i].label = res.data.label;
         this.relationId = res.data.relation_id;
         this.videosList[i].url = res.data.video_link;
         this.videosList[i].video_detail_id = res.data.video_detail_id;

@@ -14,6 +14,8 @@ import { FormComponent } from "./form/form.component";
 import { ChartComponent } from "./chart/chart.component";
 import { HistoryChartComponent } from "./history-chart/history-chart.component";
 
+import { PoseChartComponent } from "./pose-chart/pose-chart.component";
+
 import { DatesPipe } from 'src/app/pipes/dates.pipe';
 import { TimesPipe } from 'src/app/pipes/times.pipe';
 
@@ -23,6 +25,7 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     FormComponent,
     ChartComponent,
     HistoryChartComponent,
+    PoseChartComponent,
     DatesPipe,
     TimesPipe
   ],
@@ -41,6 +44,7 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     FormComponent,
     ChartComponent,
     HistoryChartComponent,
+    PoseChartComponent,
     DatesPipe,
     TimesPipe
   ]

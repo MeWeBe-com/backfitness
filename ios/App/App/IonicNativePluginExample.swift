@@ -58,7 +58,9 @@ public class IonicNativePluginExample: CAPPlugin {
     }
     @objc func startMeasure(_ call: CAPPluginCall){
         implementation.startFlag = true
-        implementation.startMeasure()
+        implementation.startMeasureSetOutPutRate { _ in
+            self.implementation.startMeasure()
+        }
         nc.addObserver(self, selector: #selector(DevicePlotData), name: Notification.Name("plotData"), object: nil)
         call.resolve()
     }
