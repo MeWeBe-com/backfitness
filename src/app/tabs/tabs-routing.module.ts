@@ -28,6 +28,10 @@ const routes: Routes = [
         loadChildren: () => import('../pages/videolist/videolist.module').then(m => m.VideolistPageModule)
       },
       {
+        path: 'editvideolist/:id',
+        loadChildren: () => import('../pages/editvideolist/editvideolist.module').then(m => m.EditvideolistPageModule)
+      },
+      {
         path: 'sensors',
         loadChildren: () => import('../pages/sensors/sensors.module').then(m => m.SensorsPageModule)
       },

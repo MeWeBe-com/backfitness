@@ -88,7 +88,8 @@
         </ion-item>
 
       </ion-radio-group>
-      <ion-note slot="error" color="danger" *ngIf="getControl.bcf.touched && getControl.bcf.errors?.required">Please Select 1 option*</ion-note>
+      <ion-note slot="error" color="danger" *ngIf="getControl.bcf.touched && getControl.bcf.errors?.required">Please
+        Select 1 option*</ion-note>
     </ion-list>
 
     <ion-list mode="ios">
@@ -98,7 +99,8 @@
 
       <ion-item *ngFor="let pv of pvladss; let i = index;">
         <ion-label>{{pv?.name}}</ion-label>
-        <ion-checkbox style="width:20px; height:20px" slot="end"  [value]="pv?.value" [checked]="pv?.selected" (ionChange)="onPvlaChange($event,i)"></ion-checkbox>
+        <ion-checkbox style="width:20px; height:20px" slot="end" [value]="pv?.value" [checked]="pv?.selected"
+          (ionChange)="onPvlaChange($event,i)"></ion-checkbox>
       </ion-item>
 
     </ion-list>
@@ -109,25 +111,6 @@
       </ion-list-header>
     </ion-list>
     <div class="ion-padding-horizontal">
-      <!-- <ng-select class="custom-ng-select" [items]="excerise" bindLabel="name" bindValue="val" [multiple]="true"
-        [closeOnSelect]="false" dropdownPosition="top" (change)="onExceriseSelect($event)" placeholder="Choose Excerise"
-        [searchable]="false" formControlName="excerise" [(ngModel)]="selectedExVal">
-
-        <ng-template ng-multi-label-tmp>
-          <span style="display:block;">Excerises</span>
-        </ng-template>
-        <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
-
-          <div class="d-flex"
-            [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
-            <div style="width: 80%;">{{item.name}}</div>
-            <div style="text-align: center; width: 20%;">
-              <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
-            </div>
-          </div>
-
-        </ng-template>
-      </ng-select> -->
 
       <div style="overflow-x:auto;">
         <table class="ex-table">
@@ -147,7 +130,7 @@
           <tbody>
             <tr *ngFor="let e of excerise">
               <td colspan="2">
-               <b>{{e?.type}}</b> 
+                <b>{{e?.type}}</b>
               </td>
               <td *ngFor="let ex of e?.data; let i = index;" colspan="5" (click)="selectExercise(ex, e?.type, i)">
                 {{ex?.name}}
@@ -172,8 +155,8 @@
     </ion-list>
     <div class="ion-padding-horizontal">
       <ng-select class="custom-ng-select" [items]="improved" bindLabel="name" bindValue="value" [multiple]="false"
-        [closeOnSelect]="false" dropdownPosition="top" placeholder="Client improved?"
-        [searchable]="false" formControlName="clientImproved">
+        [closeOnSelect]="false" dropdownPosition="top" placeholder="Client improved?" [searchable]="false"
+        formControlName="clientImproved">
 
         <ng-template ng-multi-label-tmp>
           <span style="display:block;">Client improved</span>
@@ -220,15 +203,24 @@
       <ion-textarea rows="4" formControlName="notes"></ion-textarea>
     </ion-item>
 
-    <ion-button expand="block" type="submit"  *ngIf="showAutoFill">
+    <ion-button expand="block" type="submit" *ngIf="!updateBtn">
       Submit
     </ion-button>
 
-    <div class="d-flex btns"  *ngIf="!showAutoFill">
-      <div>
-        <ion-button expand="block" color="danger" fill="outline" (click)="sessionDelete()">
-          Delete Session
-        </ion-button>
+    <ng-container *ngIf="updateBtn">
+      <div class="d-flex btns">
+        <div>
+          <ion-button expand="block" color="danger" fill="outline" (click)="sessionDelete()">
+            Delete
+          </ion-button>
+        </div>
+
+        <div>
+          <ion-button expand="block" color="primary" fill="outline" [routerLink]="['/tabs/editvideolist/'+ relationId]">
+            Edit
+          </ion-button>
+        </div>
+
       </div>
 
       <div>
@@ -236,8 +228,7 @@
           Update
         </ion-button>
       </div>
-
-    </div>
+    </ng-container>
 
   </form>
 

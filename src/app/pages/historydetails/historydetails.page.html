@@ -63,9 +63,8 @@
     </swiper>
   </div>
 
-
   <div *ngIf="userDetail != undefined && userData?.role == 'Master User'">
-    <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="false"
-      (deleteSession)="deletesSession($event)"></app-form>
+    <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="true"  [showAutoFill]="false"
+      (deleteSession)="deletesSession($event)" [relationId]="relationId"></app-form>
   </div>
 </ion-content>

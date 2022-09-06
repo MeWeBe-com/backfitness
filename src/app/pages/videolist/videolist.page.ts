@@ -77,6 +77,9 @@ export class VideolistPage implements OnInit {
       if (res.status == true) {
         this.videosList = res.data.videos;
         this.sessionId = res.data.session_id;
+      }else{
+        this.general.presentToast(res.data.message);
+        this.general.goBack();
       }
     })
   }
@@ -138,7 +141,6 @@ export class VideolistPage implements OnInit {
     this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
     //this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), data).subscribe(async (res: any) => {
       await this.general.stopLoading();
-      console.log(res);
       if (res.status == true) {
         this.videosList[i].filter_data = res.data.filter_data;
         this.videosList[i].pose_data = res.data.pose_data;
@@ -160,13 +162,13 @@ export class VideolistPage implements OnInit {
   }
 
   async connectionManager() {
-    console.log("calling connectionManager function from js")
+    //console.log("calling connectionManager function from js")
     await IonicNativePluginExample.connectionManager()
   }
 
   addListeners() {
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
-      console.log('DEVICE_PLOT_DATA >>> ', message);
+      //console.log('DEVICE_PLOT_DATA >>> ', message);
       this.zone.run(() => {
         this.deviceData.push(message);
         this.videosList[this.isOpenIndex].deviceData.push(message);
@@ -178,10 +180,10 @@ export class VideolistPage implements OnInit {
     this.isMeasuring = !this.isMeasuring;
 
     if (this.isMeasuring) {
-      console.log('Measuring has been started')
+      //console.log('Measuring has been started')
       await IonicNativePluginExample.startMeasure()
     } else {
-      console.log('Measuring has been stopped')
+      //console.log('Measuring has been stopped')
       await IonicNativePluginExample.stopMeasure()
     }
   }

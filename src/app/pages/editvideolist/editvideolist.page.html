@@ -1,0 +1,112 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/history"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Edit Movement Videos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <p color="primary" class="ion-text-center name">
+    {{patientData?.name}}
+  </p>
+
+  <ng-container>
+    <ng-container *ngFor="let a of videosList; let i = index;">
+      <ion-card mode="ios">
+
+        <ion-item lines="none">
+          <ion-label color="primary" class="ion-text-wrap">
+            {{(i+1) +') '+ a?.name }}
+            <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
+          </ion-label>
+          <ng-container *ngIf="a?.url == ''">
+            <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
+          </ng-container>
+
+          <ng-container *ngIf="a?.url != ''">
+            <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
+          </ng-container>
+
+          <ng-container *ngIf="a?.url != ''">
+            <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
+          </ng-container>
+
+        </ion-item>
+
+        <div *ngIf="a?.url != ''" class="ion-padding-vertical">
+          <app-videoplayer [plrOption]="{src: a?.url, type: 'video/mp4'}"></app-videoplayer>
+        </div>
+
+        <div style="display: block;"
+          *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
+          <div><b>Pose Augmentation Chart</b></div>
+          <app-chart [chartData]="a?.pose_data"></app-chart>
+          <!-- <app-pose-chart [chartData]="a?.pose_data" [label]="vid?.label"></app-pose-chart> -->
+        </div>
+
+        <div style="display: block;"
+          *ngIf="a?.url != '' && (a?.recording_type == 'sensor' || a?.recording_type == 'both')">
+          <ng-container *ngIf="a?.filter_data.length == 0">
+            <ion-text class="ion-padding-start">No Chart Data</ion-text>
+          </ng-container>
+          <ng-container *ngIf="a?.filter_data.length != 0">
+            <div><b>Sensor Chart</b></div>
+            <app-chart [chartData]="a?.filter_data"></app-chart>
+          </ng-container>
+        </div>
+
+        <div *ngIf="a?.url != ''">
+
+          <ion-list mode="ios">
+            <ion-radio-group (ionChange)="selectPain($event, i)">
+              <ion-list-header>
+                <ion-label>Is there any Pain / Discomfort / Restriction?</ion-label>
+              </ion-list-header>
+
+              <ion-item mode="md">
+                <ion-label>Yes</ion-label>
+                <ion-radio slot="end" value="true"></ion-radio>
+              </ion-item>
+
+              <ion-item mode="md">
+                <ion-label>No</ion-label>
+                <ion-radio slot="end" value="false"></ion-radio>
+              </ion-item>
+            </ion-radio-group>
+          </ion-list>
+
+        </div>
+
+      </ion-card>
+    </ng-container>
+  </ng-container>
+
+  <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" backdrop-dismiss="false">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div>
+          <p>{{videosList[isOpenIndex].duration}} seconds</p>
+          <p>Sensor Tracking Starting</p>
+          <p>Video Recording Starting</p>
+          <p>
+            <ion-text color="danger">(Press Record Immediately)</ion-text>
+          </p>
+        </div>
+        <countdown #countdown [config]="{leftTime: 4, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!
+        </countdown>
+      </ion-content>
+    </ng-template>
+  </ion-popover>
+
+  <ng-container *ngIf="showForm && (userData?.role != 'Master User')">
+    <ion-button expand="block" type="submit" (click)="SaveCompanyVideoData()">Submit</ion-button>
+  </ng-container>
+
+  <ng-container *ngIf="showForm && (userData?.role == 'Master User')">
+    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="false" [relationId]="null"></app-form>
+  </ng-container>
+
+</ion-content>

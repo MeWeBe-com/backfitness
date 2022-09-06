@@ -14,7 +14,9 @@ declare var Chart: any;
 export class FormComponent implements OnInit {
 
   @Input() data: any;
+  @Input() relationId:any;
   @Input() showAutoFill: boolean;
+  @Input() updateBtn: boolean;
 
   bcfOptions = [
     {

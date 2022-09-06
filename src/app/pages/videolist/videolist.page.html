@@ -106,7 +106,7 @@
   </ng-container>
 
   <ng-container *ngIf="showForm && (userData?.role == 'Master User')">
-    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [showAutoFill]="true"></app-form>
+    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="true" [relationId]="null"></app-form>
   </ng-container>
 
 </ion-content>

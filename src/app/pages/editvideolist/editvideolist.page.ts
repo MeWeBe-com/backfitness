@@ -1,0 +1,265 @@
+import { Component, OnInit, ViewChild, NgZone } from '@angular/core';
+import { IonContent } from '@ionic/angular';
+import { IonicNativePluginExample } from 'src/app/plugins/IonicNativePluginExample';
+import { CameraService } from 'src/app/providers/camera.service';
+import { GeneralService } from 'src/app/providers/general.service';
+import { HttpService } from 'src/app/providers/http.service';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { ActivatedRoute } from '@angular/router';
+
+@Component({
+  selector: 'app-editvideolist',
+  templateUrl: './editvideolist.page.html',
+  styleUrls: ['./editvideolist.page.scss'],
+})
+export class EditvideolistPage implements OnInit {
+
+  @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
+  patientData: any;
+  userData: any;
+  videosList = [];
+
+  isOpen: boolean = false;
+  isOpenIndex = null;
+
+  showForm: boolean = false;
+  formData: any;
+
+  connectedDevices = [];
+  isMeasuring: boolean = false;
+
+  deviceData = [];
+
+  sessionId: any = '';
+  relationId: any = '';
+  detectionType: any = '';
+
+  constructor(
+    private aRoute: ActivatedRoute,
+    public camera: CameraService,
+    public general: GeneralService,
+    public http: HttpService,
+    public zone: NgZone
+  ) { }
+
+  ngOnInit() {
+    this.aRoute.params.subscribe((params: any) => {
+      if (params.id) {
+        this.getVideoEditList(params.id)
+      }
+    });
+  }
+
+  async ionViewWillEnter() {
+    this.clearVars();
+    this.userData = GlobaldataService.userObject;
+    await this.connectionManager();
+  }
+
+  ionViewDidEnter() {
+    this.myContent.scrollToPoint(0, 0);
+    this.addListeners();
+  }
+
+  clearVars() {
+    this.videosList = [];
+    this.isOpen = false;
+    this.isOpenIndex = null;
+    this.showForm = false;
+    this.isMeasuring = false;
+    this.relationId = '';
+  }
+
+  getVideoEditList(id) {
+    this.http.get(`GetSessionEditVideos/${id}`, false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.patientData = res.data.user;
+        this.sessionId = res.data.session_id;
+        this.relationId = res.data.relation_id;
+        this.videosList = res.data.videos;
+        this.detectionType = res.data.recording_type;
+        this.formData = res.data.formData;
+        this.showForm = true;
+        this.connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
+        if (this.detectionType == 'sensor' || this.detectionType == 'both') {
+          if (this.connectedDevices.length <= 0) {
+            this.general.presentToast('Please connect atleast 1 sensor!');
+            this.general.goToPage('tabs/sensors');
+          }
+        }
+      }
+    })
+  }
+
+  async recVid(i) {
+    this.isOpenIndex = i;
+    this.isOpen = true;
+  }
+
+  timesUp(event) {
+    if (event.action == "done") {
+      setTimeout(async () => {
+        this.isOpen = false;
+        if ((this.detectionType == 'sensor' || this.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1) {
+          this.videosList[this.isOpenIndex].deviceData = [];
+          debugger
+          this.resetHeading(); // reset heading for serson on every video record
+          this.toggleMeasuring(); // Start Sensor
+        }
+
+        let res = await this.camera.recordVid(1, this.videosList[this.isOpenIndex].duration);
+
+        if ((this.detectionType == 'sensor' || this.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1) {
+          this.toggleMeasuring(); // Stop Sensor
+        }
+
+        if (res.code == 3) {
+          this.general.presentToast('User Cancelled Video!');
+        } else {
+          await this.general.presentLoading();
+          this.uploadVid(res[0].fullPath, this.isOpenIndex);
+        }
+      })
+    }
+  }
+
+  deleteVideo(i) {
+    this.videosList[i].video = '';
+  }
+
+  uploadVid(path, i) {
+    let data = {
+      client_id: this.patientData.id,
+      screen_id: this.videosList[i].id,
+      deviceData: JSON.stringify(this.videosList[i].deviceData),
+      session_id: this.sessionId,
+      relation_id: this.relationId,
+      video_detail_id: this.videosList[i].video_detail_id,
+      recording_type: this.detectionType
+    };
+
+    this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
+      //this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), data).subscribe(async (res: any) => {
+      await this.general.stopLoading();
+      if (res.status == true) {
+        this.videosList[i].filter_data = res.data.filter_data;
+        this.videosList[i].pose_data = res.data.pose_data;
+        this.videosList[i].label = res.data.label;
+        this.relationId = res.data.relation_id;
+        this.videosList[i].url = res.data.video_link;
+        this.videosList[i].video_detail_id = res.data.video_detail_id;
+        this.videosList[i].recording_type = res.data.recording_type;
+        this.showForm = true;
+      }
+    }, async (e) => {
+      console.log(e)
+      await this.general.stopLoading();
+    })
+  }
+
+  selectPain(e, i) {
+    this.videosList[i].pain = e.detail.value == 'true' ? 1 : 0;
+  }
+
+  async connectionManager() {
+    //console.log("calling connectionManager function from js")
+    await IonicNativePluginExample.connectionManager()
+  }
+
+  addListeners() {
+    IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
+      //console.log('DEVICE_PLOT_DATA >>> ', message);
+      this.zone.run(() => {
+        this.deviceData.push(message);
+        this.videosList[this.isOpenIndex].deviceData.push(message);
+      })
+    });
+  }
+
+  async toggleMeasuring() {
+    this.isMeasuring = !this.isMeasuring;
+
+    if (this.isMeasuring) {
+      //console.log('Measuring has been started')
+      await IonicNativePluginExample.startMeasure()
+    } else {
+      //console.log('Measuring has been stopped')
+      await IonicNativePluginExample.stopMeasure()
+    }
+  }
+
+  async resetHeading() {
+    await IonicNativePluginExample.callXsensfunc({
+      name: 'startHeading',
+      paramOne: ''
+    });
+  }
+
+  formSubmitEvent($event) {
+    let data = {
+      videos: this.videosList,
+      formData: $event,
+      client_id: this.patientData.id,
+      session_id: this.sessionId,
+      relation_id: this.relationId
+    };
+
+    let v = this.videosList.filter(e => e.url == '')
+    if (v.length == this.videosList.length) {
+      this.general.presentToast('Please Record atleast 1 Video.')
+      return
+    }
+    this.http.post('SaveForm', data, true).subscribe((res: any) => {
+      this.general.stopLoading();
+      if (res.status) {
+        this.clearVars();
+        GlobaldataService.sessionId = '';
+        this.general.presentToast('Session Saved Successfully!')
+        this.general.goToPage('tabs/history');
+      }
+    }, (e) => {
+      console.log(e);
+      this.general.stopLoading();
+    })
+  }
+
+  SaveCompanyVideoData() {
+    this.formSubmitEvent({
+      fallRisk: '',
+      bcf: '',
+      pvladss: [
+        {
+          name: 'P',
+          value: 'p',
+          selected: false
+        },
+        {
+          name: 'V',
+          value: 'v',
+          selected: false
+        },
+        {
+          name: 'L',
+          value: 'l',
+          selected: false
+        },
+        {
+          name: 'A',
+          value: 'a',
+          selected: false
+        },
+        {
+          name: 'DSS',
+          value: 'dss',
+          selected: false
+        }
+      ],
+      excerise: [],
+      clientImproved: '',
+      responderSpeed: '',
+      notes: ''
+    })
+  }
+
+
+}
