@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { IonContent, AlertController } from '@ionic/angular';
 import { GeneralService } from 'src/app/providers/general.service';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { HttpService } from 'src/app/providers/http.service';
 
 @Component({
@@ -15,6 +16,7 @@ export class HistoryPage implements OnInit {
   list = []
   list2 = [];
   searchItem:string = '';
+  userData:any;
 
   constructor(
     public general: GeneralService,
@@ -26,6 +28,7 @@ export class HistoryPage implements OnInit {
   }
   
   ionViewWillEnter() {
+    this.userData = GlobaldataService.userObject;
     this.getClientList();
   }
 

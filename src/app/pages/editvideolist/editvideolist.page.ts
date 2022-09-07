@@ -52,6 +52,7 @@ export class EditvideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    GlobaldataService.listenerPage = 'editvideo';
     this.userData = GlobaldataService.userObject;
     await this.connectionManager();
   }
@@ -167,11 +168,11 @@ export class EditvideolistPage implements OnInit {
 
   addListeners() {
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
-      //console.log('DEVICE_PLOT_DATA >>> ', message);
       this.zone.run(() => {
-        this.deviceData.push(message);
-        console.log(this.videosList, this.isOpenIndex);
-        this.videosList[this.isOpenIndex].deviceData.push(message);
+        if(GlobaldataService.listenerPage != 'videolist'){
+          this.deviceData.push(message);
+          this.videosList[this.isOpenIndex].deviceData.push(message);
+        }
       })
     });
   }
