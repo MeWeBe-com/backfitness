@@ -44,7 +44,7 @@
           *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
           <div><b>Pose Augmentation Chart</b></div>
           <app-chart [chartData]="a?.pose_data"></app-chart>
-          <!-- <app-pose-chart [chartData]="a?.pose_data" [label]="vid?.label"></app-pose-chart> -->
+          <!-- <app-pose-chart [chartData]="a?.pose_data" ></app-pose-chart> -->
         </div>
 
         <div style="display: block;"

@@ -13,7 +13,6 @@ export class PoseChartComponent implements OnInit {
   @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
 
   @Input() chartData: any;
-  @Input() label: any;
 
   public lineChartOptions: ChartOptions<'line'> = {
     responsive: true,
@@ -32,7 +31,7 @@ export class PoseChartComponent implements OnInit {
     datasets: [
       {
         data: [0, 0, 0, 0, 0],
-        label: 'X',
+        label: 'LX',
         fill: false,
         tension: 0.5,
         borderColor: 'red',
@@ -41,7 +40,7 @@ export class PoseChartComponent implements OnInit {
       ,
       {
         data: [0, 0, 0, 0, 0],
-        label: 'Y',
+        label: 'LY',
         fill: false,
         tension: 0.5,
         borderColor: 'blue',
@@ -49,12 +48,38 @@ export class PoseChartComponent implements OnInit {
       },
       {
         data: [0, 0, 0, 0, 0],
-        label: 'Z',
+        label: 'LZ',
         fill: false,
         tension: 0.5,
         borderColor: 'green',
         borderWidth: 1
+      },
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'RX',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'yellow',
+        borderWidth: 1
       }
+      ,
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'RY',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'purple',
+        borderWidth: 1
+      },
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'RZ',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'orange',
+        borderWidth: 1
+      },
+      
     ],
 
   };
@@ -66,7 +91,7 @@ export class PoseChartComponent implements OnInit {
     datasets: [
       {
         data: [0, 0, 0, 0, 0],
-        label: 'X',
+        label: 'LX',
         fill: false,
         tension: 0.5,
         borderColor: 'red',
@@ -75,7 +100,7 @@ export class PoseChartComponent implements OnInit {
       ,
       {
         data: [0, 0, 0, 0, 0],
-        label: 'Y',
+        label: 'LY',
         fill: false,
         tension: 0.5,
         borderColor: 'blue',
@@ -83,12 +108,38 @@ export class PoseChartComponent implements OnInit {
       },
       {
         data: [0, 0, 0, 0, 0],
-        label: 'Z',
+        label: 'LZ',
         fill: false,
         tension: 0.5,
         borderColor: 'green',
         borderWidth: 1
+      },
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'RX',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'yellow',
+        borderWidth: 1
       }
+      ,
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'RY',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'purple',
+        borderWidth: 1
+      },
+      {
+        data: [0, 0, 0, 0, 0],
+        label: 'RZ',
+        fill: false,
+        tension: 0.5,
+        borderColor: 'orange',
+        borderWidth: 1
+      },
+      
     ],
 
   };
@@ -96,23 +147,51 @@ export class PoseChartComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     setTimeout(() => {
-      console.log(changes.chartData.currentValue)
       let newArr = changes.chartData.currentValue;
-      let leb: [] = changes.label.currentValue;
-
       this.clearChart();
-      this.lineChartData.datasets = newArr;
-      this.lineChartData.labels = leb;
-
-      setTimeout(() => {
-        this.chart?.update();
-      }, 250)
-
+      newArr.map((val, i) => {
+        this.pushOne(val.lx, val.ly, val.lz, val.rx, val.ry, val.rz, '');
+      });
     }, 100)
+  }
+
+  public pushOne(lx, ly, lz, rx, ry, rz, l): void {
+    this.lineChartData.datasets.forEach((lines, i) => {
+
+      if (lines.label == "LX") {
+        lines.data.push(lx);
+      }
+
+      if (lines.label == "LY") {
+        lines.data.push(ly);
+      }
+
+      if (lines.label == "LZ") {
+        lines.data.push(lz);
+      }
+
+
+      if (lines.label == "RX") {
+        lines.data.push(rx);
+      }
+
+      if (lines.label == "RY") {
+        lines.data.push(ry);
+      }
+
+      if (lines.label == "RZ") {
+        lines.data.push(rz);
+      }
+
+    });
+
+    this.lineChartData?.labels?.push(l);
+    this.chart?.update();
   }
 
   clearChart() {
