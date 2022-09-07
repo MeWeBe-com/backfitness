@@ -158,7 +158,7 @@ export class VideolistPage implements OnInit {
   }
 
   selectPain(e, i) {
-    this.videosList[i].pain = e.detail.value == true ? 1 : 0;
+    this.videosList[i].pain = e.detail.value == 'true' ? 1 : 0;
   }
 
   async connectionManager() {

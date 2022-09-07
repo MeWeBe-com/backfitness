@@ -11,7 +11,7 @@ import XsensDotSdk
     let nc = NotificationCenter.default
     var startFlag = false
     var syncEnable = false
-    
+    var scanTrue = false
     
     
     
@@ -34,16 +34,18 @@ import XsensDotSdk
             return
         }
         
-//        deviceList.removeAll()
-//        newDeviceList.removeAll()
+        //        deviceList.removeAll()
+        //        newDeviceList.removeAll()
         
-        if connectList.count != 0 {
+        if connectList.count != 0 && !deviceList.contains(where: {connectList.contains($0)}){
             
             deviceList += connectList
         }
         
+        scanTrue = true
         XsensDotConnectionManager.scan()
-        addObservers()
+        
+        
         
         
     }
@@ -54,7 +56,7 @@ import XsensDotSdk
         let _ = deviceList.first { device in
             if device.macAddress == udid && !device.stateIsConnected(){
                 
-                
+                addObservers()
                 print("conncted")
                 device.battery?.value
                 connectList.append(device)
@@ -66,7 +68,7 @@ import XsensDotSdk
                 /// 2. [XsensDotDevicePool bindDevice:device]
                 XsensDotDevicePool.bindDevice(device)
                 
-            
+                
                 print("bind")
                 
                 
@@ -97,7 +99,7 @@ import XsensDotSdk
         
         
         nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
-        
+        scanTrue = false
         
         
     }
@@ -128,7 +130,7 @@ import XsensDotSdk
                 newDeviceList[index] = finalList
                 break
             }
-
+            
             
         }
         nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
@@ -148,7 +150,7 @@ import XsensDotSdk
                 newDeviceList[index] = finalList
                 break
             }
-           
+            
         }
         nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
         // handleStartButton()
@@ -207,9 +209,9 @@ import XsensDotSdk
         }
     }
     
-
+    
     func startSync(){
-
+        
         let block:XsensDotSyncResultBolck = { array in
             for item in array {
                 print("XsensDotSyncResultBolck->\(item)")
@@ -244,48 +246,48 @@ import XsensDotSdk
     func startMeasure()
     {
         self.startFlag = true
-//        9990593284
-//        self.tableView.hidden = NO;
-//        var rates = ""
-//        if let rate = UserDefaults.standard.value(forKey: "OutRate") as? String {
-//            rates = rate
-//
-//        }else{
-//            rates = "30"
-//
-//        }
-//
+        //        9990593284
+        //        self.tableView.hidden = NO;
+        //        var rates = ""
+        //        if let rate = UserDefaults.standard.value(forKey: "OutRate") as? String {
+        //            rates = rate
+        //
+        //        }else{
+        //            rates = "30"
+        //
+        //        }
+        //
         for device in self.connectList
         {
             device.plotMeasureMode = XSBleDevicePayloadMode.completeEuler//XSBleDevicePayloadCompleteEuler;
             device.plotLogEnable = true
             device.plotMeasureEnable = true
-//            device.setOutputRate(Int32(rates)!, filterIndex: device.filterIndex)
+            //            device.setOutputRate(Int32(rates)!, filterIndex: device.filterIndex)
             device.setDidParsePlotDataBlock { data in
                 
                 let dataWithID = ["macID":["deviceName": device.macAddress,"outPutRate":device.outputRate,"data":["orientation":
-                                                                                    ["euler0":data.euler0,
-                                                                                     "euler1":data.euler1,
-                                                                                     "euler2":data.euler2]
-                                                                                 ,"freeAcc":
-                                                                                    ["freeAccX":data.freeAccX,
-                                                                                     "freeAccY":data.freeAccY,
-                                                                                     "freeAccZ":data.freeAccZ]
-                                                                                ]]]
+                                                                                                                    ["euler0":data.euler0,
+                                                                                                                     "euler1":data.euler1,
+                                                                                                                     "euler2":data.euler2]
+                                                                                                                  ,"freeAcc":
+                                                                                                                    ["freeAccX":data.freeAccX,
+                                                                                                                     "freeAccY":data.freeAccY,
+                                                                                                                     "freeAccZ":data.freeAccZ]
+                                                                                                                 ]]]
                 
                 self.nc.post(name: Notification.Name("plotData"), object: nil, userInfo: ["PlotData":dataWithID]);
-//                print("orientation | \(data.euler0), \(data.euler1), \(data.euler2)")
-//                print("freeAcc | \(data.freeAccX), \(data.freeAccY), \(data.freeAccZ)")
+                //                print("orientation | \(data.euler0), \(data.euler1), \(data.euler2)")
+                //                print("freeAcc | \(data.freeAccX), \(data.freeAccY), \(data.freeAccZ)")
                 
             }
         }
         
     }
-
     
     
     
-  
+    
+    
     
     
     
@@ -302,7 +304,7 @@ import XsensDotSdk
         for device in connectList {
             if (device.isSupportHeadingReset)
             {
-               
+                
                 device.headingResetResult = { [self] result in
                     print("Heading result \(result)")
                     result != 0 ? true : false
@@ -322,20 +324,25 @@ import XsensDotSdk
     }
     
     @objc func onDeviceBatteryUpdated(_ sender: Notification?) {
-//        print("battery<->\(sender.use)")
         
+        
+        
+//        if scanTrue {
+//            return
+//        }
         for (index,element) in deviceList.enumerated(){
             if newDeviceList[index]["macId"] as! String == element.macAddress {
                 let finalList = ["name":element.displayName(),
                                  "macId":element.macAddress,
                                  "status":"\(element.stateIsConnected())",
                                  "battery":"\(element.battery!.chargeState ? "Charging \(element.battery!.value)%" : "\(element.battery!.value)%")"]
-                    newDeviceList[index] = finalList
+                newDeviceList[index] = finalList
             }
             
         }
-        nc.post(name: Notification.Name("UserLoggedIn"), object: nil, userInfo: ["message":newDeviceList]);
-//        handleStartButton()
+        nc.post(name: Notification.Name("BATTERY_UPDATE"), object: nil, userInfo: ["message":newDeviceList]);
+        
+        
     }
     
     func addObservers() {

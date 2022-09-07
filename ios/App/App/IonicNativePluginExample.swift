@@ -12,12 +12,20 @@ public class IonicNativePluginExample: CAPPlugin {
         self.notifyListeners("EVENT_LISTENER_NAMEQ", data: [
             "message":notification.userInfo!["message"]! as Any])
     }
+    
+    @objc func BATTERYUPDATE(notification: Notification){
+        print("BATTERY_UPDATE")
+        self.notifyListeners("BATTERY_UPDATE", data: [
+            "message":notification.userInfo!["message"]! as Any])
+    }
 
     
     @objc func connectionManager(_ call: CAPPluginCall){
         nc.removeObserver(self, name: Notification.Name("UserLoggedIn"), object: nil)
+        nc.removeObserver(self, name: Notification.Name("BATTERY_UPDATE"), object: nil)
         implementation.connectionManager()
         nc.addObserver(self, selector: #selector(DeviceList), name: Notification.Name("UserLoggedIn"), object: nil)
+        nc.addObserver(self, selector: #selector(BATTERYUPDATE), name: Notification.Name("BATTERY_UPDATE"), object: nil)
         call.resolve()
     }
     

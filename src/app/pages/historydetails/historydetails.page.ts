@@ -43,6 +43,7 @@ export class HistorydetailsPage implements OnInit {
   }
 
   ionViewWillEnter(){
+    this.userDetail = null;
     this.userData = GlobaldataService.userObject;
   }
 
