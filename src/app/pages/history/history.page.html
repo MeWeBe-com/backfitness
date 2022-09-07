@@ -42,6 +42,7 @@
     <table class="ex-table">
       <thead>
         <tr>
+          <th nowrap="nowrap">Status</th>
           <th nowrap="nowrap">Name</th>
           <th nowrap="nowrap">Company</th>
           <th nowrap="nowrap">User</th>
@@ -53,6 +54,9 @@
 
       <tbody>
         <tr *ngFor="let u of list">
+          <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
+            <ion-icon style="font-size: 25px" [name]="u?.form_status == '0' ? 'create-outline' : 'checkmark-done-circle-outline'" [color]="u?.form_status == '0' ? 'danger' : 'primary'"></ion-icon>
+          </td>
           <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.fullname}}
           </td>
