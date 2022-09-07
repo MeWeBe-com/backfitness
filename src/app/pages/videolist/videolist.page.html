@@ -61,7 +61,7 @@
         <div *ngIf="a?.url != ''">
 
           <ion-list mode="ios">
-            <ion-radio-group [value]="a?.pain" (ionChange)="selectPain($event, i)">
+            <ion-radio-group (ionChange)="selectPain($event, i)">
               <ion-list-header>
                 <ion-label>Is there any Pain / Discomfort / Restriction?</ion-label>
               </ion-list-header>

@@ -20,7 +20,7 @@ export class EditvideolistPage implements OnInit {
   videosList = [];
 
   isOpen: boolean = false;
-  isOpenIndex = null;
+  isOpenIndex:number = 0;
 
   showForm: boolean = false;
   formData: any;
@@ -45,13 +45,13 @@ export class EditvideolistPage implements OnInit {
   ngOnInit() {
     this.aRoute.params.subscribe((params: any) => {
       if (params.id) {
+        this.clearVars();
         this.getVideoEditList(params.id)
       }
     });
   }
 
   async ionViewWillEnter() {
-    this.clearVars();
     this.userData = GlobaldataService.userObject;
     await this.connectionManager();
   }
@@ -64,7 +64,7 @@ export class EditvideolistPage implements OnInit {
   clearVars() {
     this.videosList = [];
     this.isOpen = false;
-    this.isOpenIndex = null;
+    this.isOpenIndex = 0;
     this.showForm = false;
     this.isMeasuring = false;
     this.relationId = '';
@@ -100,16 +100,15 @@ export class EditvideolistPage implements OnInit {
     if (event.action == "done") {
       setTimeout(async () => {
         this.isOpen = false;
-        if ((this.detectionType == 'sensor' || this.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1) {
+        if ((this.detectionType == 'sensor' || this.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == '1') {
           this.videosList[this.isOpenIndex].deviceData = [];
-          debugger
           this.resetHeading(); // reset heading for serson on every video record
           this.toggleMeasuring(); // Start Sensor
         }
 
         let res = await this.camera.recordVid(1, this.videosList[this.isOpenIndex].duration);
 
-        if ((this.detectionType == 'sensor' || this.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1) {
+        if ((this.detectionType == 'sensor' || this.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == '1') {
           this.toggleMeasuring(); // Stop Sensor
         }
 
@@ -171,6 +170,7 @@ export class EditvideolistPage implements OnInit {
       //console.log('DEVICE_PLOT_DATA >>> ', message);
       this.zone.run(() => {
         this.deviceData.push(message);
+        console.log(this.videosList, this.isOpenIndex);
         this.videosList[this.isOpenIndex].deviceData.push(message);
       })
     });

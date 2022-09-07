@@ -18,7 +18,7 @@ export class VideolistPage implements OnInit {
   videosList = [];
 
   isOpen: boolean = false;
-  isOpenIndex = null;
+  isOpenIndex: number = 0;
 
   showForm: boolean = false;
   formData: any;
@@ -66,7 +66,7 @@ export class VideolistPage implements OnInit {
   clearVars() {
     this.videosList = [];
     this.isOpen = false;
-    this.isOpenIndex = null;
+    this.isOpenIndex = 0;
     this.showForm = false;
     this.isMeasuring = false;
     this.relationId = '';
@@ -102,6 +102,7 @@ export class VideolistPage implements OnInit {
       setTimeout(async () => {
         this.isOpen = false;
         if ((GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') && this.videosList[this.isOpenIndex].allow_sensor == 1) {
+          this.videosList[this.isOpenIndex].deviceData = [];
           this.resetHeading(); // reset heading for serson on every video record
           this.toggleMeasuring(); // Start Sensor
         }
