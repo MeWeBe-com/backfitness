@@ -72,7 +72,7 @@ export class EditvideolistPage implements OnInit {
   }
 
   getVideoEditList(id) {
-    this.http.get(`GetSessionEditVideos/${id}`, false).subscribe((res: any) => {
+    this.http.get(`GetSessionEditVideosWithPose/${id}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.patientData = res.data.user;
         this.sessionId = res.data.session_id;
