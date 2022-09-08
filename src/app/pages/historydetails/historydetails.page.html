@@ -47,7 +47,8 @@
             <ng-container
               *ngIf="vid?.pose_data != null && (vid?.recording_type == 'poseaugmentation' || vid?.recording_type == 'both')">
               <div>Pose Augmentation Chart</div>
-              <app-history-chart [chartData]="vid?.pose_data" [label]="vid?.label"></app-history-chart>
+              <app-pose-chart [chartData]="vid?.pose_data" ></app-pose-chart>
+              <!-- <app-history-chart [chartData]="vid?.pose_data" [label]="vid?.label"></app-history-chart> -->
             </ng-container>
 
             <ng-container

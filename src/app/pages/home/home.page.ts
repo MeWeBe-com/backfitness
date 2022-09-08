@@ -70,6 +70,7 @@ export class HomePage implements OnInit {
   }
 
   ionViewWillEnter() {
+    this.type = 'sensor';
     this.user = GlobaldataService.userObject;
     this.canvasCamInit();
     this.getAppData();
@@ -122,6 +123,7 @@ export class HomePage implements OnInit {
         (error) => {
         },
         (data) => {
+          this.UnloadModel()
         }
       );
     }

@@ -52,7 +52,9 @@ export class HistorydetailsPage implements OnInit {
   }
 
   getData(rid) {
-    this.http.get(`GetSessionData/${rid}`, true).subscribe(async(res: any) => {
+    //this.http.get(`GetSessionData/${rid}`, true).subscribe(async(res: any) => {
+    this.http.get(`GetSessionDataWithPose/${rid}`, true).subscribe(async(res: any) => {
+      console.log(res)      
       await this.general.stopLoading();
       if (res.status == true) {
         this.userDetail = {
@@ -82,7 +84,6 @@ export class HistorydetailsPage implements OnInit {
       this.activeIndex = this.swiper.swiperRef.activeIndex;
     })    
   }
-
 
   async presentAlert() {
     const alert = await this.alertController.create({

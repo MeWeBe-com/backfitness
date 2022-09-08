@@ -58,21 +58,21 @@
     <div class="d-flex radio-box justify-content-around ion-margin-top ion-padding">
       <div>
         <label class="container">Sensor
-          <input type="radio" checked="checked" name="radio" value="sensor" (change)="radioChange($event)">
+          <input type="radio" [checked]="type == 'sensor'" name="radio" value="sensor" (change)="radioChange($event)">
           <span class="checkmark"></span>
         </label>
       </div>
 
       <div>
         <label class="container">Pose
-          <input type="radio" name="radio" value="poseaugmentation" (change)="radioChange($event)">
+          <input type="radio" [checked]="type == 'poseaugmentation'" name="radio" value="poseaugmentation" (change)="radioChange($event)">
           <span class="checkmark"></span>
         </label>
       </div>
 
       <div>
         <label class="container">Both
-          <input type="radio" name="radio" value="both" (change)="radioChange($event)">
+          <input type="radio" [checked]="type == 'both'" name="radio" value="both" (change)="radioChange($event)">
           <span class="checkmark"></span>
         </label>
       </div>

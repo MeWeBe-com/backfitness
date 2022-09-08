@@ -138,8 +138,8 @@ export class EditvideolistPage implements OnInit {
       recording_type: this.detectionType
     };
 
-    this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
-      //this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), data).subscribe(async (res: any) => {
+    //this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
+    this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), data).subscribe(async (res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
         this.videosList[i].filter_data = res.data.filter_data;
