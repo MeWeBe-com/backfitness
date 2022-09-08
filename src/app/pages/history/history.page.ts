@@ -28,6 +28,8 @@ export class HistoryPage implements OnInit {
   }
   
   ionViewWillEnter() {
+    this.list = [];
+    this.list2 = [];
     this.userData = GlobaldataService.userObject;
     this.getClientList();
   }

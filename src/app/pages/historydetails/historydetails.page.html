@@ -27,6 +27,9 @@
       </ion-row>
 
     </ion-grid>
+    <div *ngIf="userData?.role != 'Master User'">
+      <ion-button expand="block" fill="outline" [routerLink]="['/tabs/editvideolist/'+ relationId]">Edit Session</ion-button>
+    </div>
   </ion-card>
 
   <div class="vid ion-padding">

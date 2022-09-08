@@ -79,7 +79,6 @@ export class HomePage implements OnInit {
     this.getAppInfo();
     this.startCamera();
     this.setVars();
-    this.LoadModel();
   }
 
   ionViewWillLeave() {
@@ -172,6 +171,11 @@ export class HomePage implements OnInit {
 
   radioChange(e) {
     this.type = e.target.value;
+    if (this.type != 'sensor') {
+      this.LoadModel();
+    } else {
+      this.UnloadModel();
+    }
   }
 
   startSession() {
@@ -206,131 +210,138 @@ export class HomePage implements OnInit {
     });
   }
 
+  UnloadModel() {
+    this.Model = undefined
+  }
+
   async DetectVideo() {
     this.context.translate((this.canvas.width + window.screen.width) / 2, 0);
     this.context.scale(-1, 1);
     this.context.drawImage(this.video, 0, 0, window.screen.width, 300);
     this.context.setTransform(1, 0, 0, 1, 0, 0);
 
-    await this.Model.estimateSinglePose(this.canvas, { flipHorizontal: false }).then(pose => {
-      let scoreLimit = 0.1;
-      if (pose.keypoints.length > 0) {
-        for (let i = 0; i < pose.keypoints.length; i++) {
-          if (pose.keypoints[i].score >= scoreLimit) {
-            const x = pose.keypoints[i].position.x;
-            const y = pose.keypoints[i].position.y;
-            this.context.fillStyle = "#00FFFF";
+    if (this.Model != undefined) {
+      await this.Model.estimateSinglePose(this.canvas, { flipHorizontal: false }).then(pose => {
+        let scoreLimit = 0.1;
+        if (pose.keypoints.length > 0) {
+          for (let i = 0; i < pose.keypoints.length; i++) {
+            if (pose.keypoints[i].score >= scoreLimit) {
+              const x = pose.keypoints[i].position.x;
+              const y = pose.keypoints[i].position.y;
+              this.context.fillStyle = "#00FFFF";
+              this.context.beginPath();
+              this.context.arc(x, y, 3, 0, 2 * Math.PI);
+              this.context.closePath();
+              this.context.fill();
+            }
+          }
+
+          let centerShoulderX = (pose.keypoints[5].position.x + pose.keypoints[6].position.x) / 2;
+          let centerShoulderY = (pose.keypoints[5].position.y + pose.keypoints[6].position.y) / 2;
+          if (pose.keypoints[5].score >= scoreLimit && pose.keypoints[6].score >= scoreLimit) {
             this.context.beginPath();
-            this.context.arc(x, y, 3, 0, 2 * Math.PI);
+            this.context.arc(centerShoulderX, centerShoulderY, 3, 0, 2 * Math.PI);
             this.context.closePath();
             this.context.fill();
           }
+          if (pose.keypoints[0].score >= scoreLimit) {
+            this.context.strokeStyle = "#0000FF";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[0].position.x, pose.keypoints[0].position.y);
+            this.context.lineTo(centerShoulderX, centerShoulderY);
+            this.context.stroke();
+          }
+          if (pose.keypoints[5].score >= scoreLimit) {
+            this.context.strokeStyle = "#FF3333";
+            this.context.beginPath();
+            this.context.moveTo(centerShoulderX, centerShoulderY);
+            this.context.lineTo(pose.keypoints[5].position.x, pose.keypoints[5].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[6].score >= scoreLimit) {
+            this.context.strokeStyle = "#FF8800";
+            this.context.beginPath();
+            this.context.moveTo(centerShoulderX, centerShoulderY);
+            this.context.lineTo(pose.keypoints[6].position.x, pose.keypoints[6].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[5].score >= scoreLimit && pose.keypoints[7].score >= scoreLimit) {
+            this.context.strokeStyle = "#FFCC22";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[5].position.x, pose.keypoints[5].position.y);
+            this.context.lineTo(pose.keypoints[7].position.x, pose.keypoints[7].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[6].score >= scoreLimit && pose.keypoints[8].score >= scoreLimit) {
+            this.context.strokeStyle = "#66DD00";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[6].position.x, pose.keypoints[6].position.y);
+            this.context.lineTo(pose.keypoints[8].position.x, pose.keypoints[8].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[7].score >= scoreLimit && pose.keypoints[9].score >= scoreLimit) {
+            this.context.strokeStyle = "#55AA00";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[7].position.x, pose.keypoints[7].position.y);
+            this.context.lineTo(pose.keypoints[9].position.x, pose.keypoints[9].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[8].score >= scoreLimit && pose.keypoints[10].score >= scoreLimit) {
+            this.context.strokeStyle = "#00BBFF";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[8].position.x, pose.keypoints[8].position.y);
+            this.context.lineTo(pose.keypoints[10].position.x, pose.keypoints[10].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[11].score >= scoreLimit) {
+            this.context.strokeStyle = "#227700";
+            this.context.beginPath();
+            this.context.moveTo(centerShoulderX, centerShoulderY);
+            this.context.lineTo(pose.keypoints[11].position.x, pose.keypoints[11].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[12].score >= scoreLimit) {
+            this.context.strokeStyle = "#9999FF";
+            this.context.beginPath();
+            this.context.moveTo(centerShoulderX, centerShoulderY);
+            this.context.lineTo(pose.keypoints[12].position.x, pose.keypoints[12].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[11].score >= scoreLimit && pose.keypoints[13].score >= scoreLimit) {
+            this.context.strokeStyle = "#77FF00";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[11].position.x, pose.keypoints[11].position.y);
+            this.context.lineTo(pose.keypoints[13].position.x, pose.keypoints[13].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[12].score >= scoreLimit && pose.keypoints[14].score >= scoreLimit) {
+            this.context.strokeStyle = "#0066FF";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[12].position.x, pose.keypoints[12].position.y);
+            this.context.lineTo(pose.keypoints[14].position.x, pose.keypoints[14].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[13].score >= scoreLimit && pose.keypoints[15].score >= scoreLimit) {
+            this.context.strokeStyle = "#99FF99";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[13].position.x, pose.keypoints[13].position.y);
+            this.context.lineTo(pose.keypoints[15].position.x, pose.keypoints[15].position.y);
+            this.context.stroke();
+          }
+          if (pose.keypoints[14].score >= scoreLimit && pose.keypoints[16].score >= scoreLimit) {
+            this.context.strokeStyle = "#0000CC";
+            this.context.beginPath();
+            this.context.moveTo(pose.keypoints[14].position.x, pose.keypoints[14].position.y);
+            this.context.lineTo(pose.keypoints[16].position.x, pose.keypoints[16].position.y);
+            this.context.stroke();
+          }
         }
+        setTimeout(() => {
+          this.DetectVideo();
+        }, 20);
+      });
+    }
 
-        let centerShoulderX = (pose.keypoints[5].position.x + pose.keypoints[6].position.x) / 2;
-        let centerShoulderY = (pose.keypoints[5].position.y + pose.keypoints[6].position.y) / 2;
-        if (pose.keypoints[5].score >= scoreLimit && pose.keypoints[6].score >= scoreLimit) {
-          this.context.beginPath();
-          this.context.arc(centerShoulderX, centerShoulderY, 3, 0, 2 * Math.PI);
-          this.context.closePath();
-          this.context.fill();
-        }
-        if (pose.keypoints[0].score >= scoreLimit) {
-          this.context.strokeStyle = "#0000FF";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[0].position.x, pose.keypoints[0].position.y);
-          this.context.lineTo(centerShoulderX, centerShoulderY);
-          this.context.stroke();
-        }
-        if (pose.keypoints[5].score >= scoreLimit) {
-          this.context.strokeStyle = "#FF3333";
-          this.context.beginPath();
-          this.context.moveTo(centerShoulderX, centerShoulderY);
-          this.context.lineTo(pose.keypoints[5].position.x, pose.keypoints[5].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[6].score >= scoreLimit) {
-          this.context.strokeStyle = "#FF8800";
-          this.context.beginPath();
-          this.context.moveTo(centerShoulderX, centerShoulderY);
-          this.context.lineTo(pose.keypoints[6].position.x, pose.keypoints[6].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[5].score >= scoreLimit && pose.keypoints[7].score >= scoreLimit) {
-          this.context.strokeStyle = "#FFCC22";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[5].position.x, pose.keypoints[5].position.y);
-          this.context.lineTo(pose.keypoints[7].position.x, pose.keypoints[7].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[6].score >= scoreLimit && pose.keypoints[8].score >= scoreLimit) {
-          this.context.strokeStyle = "#66DD00";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[6].position.x, pose.keypoints[6].position.y);
-          this.context.lineTo(pose.keypoints[8].position.x, pose.keypoints[8].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[7].score >= scoreLimit && pose.keypoints[9].score >= scoreLimit) {
-          this.context.strokeStyle = "#55AA00";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[7].position.x, pose.keypoints[7].position.y);
-          this.context.lineTo(pose.keypoints[9].position.x, pose.keypoints[9].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[8].score >= scoreLimit && pose.keypoints[10].score >= scoreLimit) {
-          this.context.strokeStyle = "#00BBFF";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[8].position.x, pose.keypoints[8].position.y);
-          this.context.lineTo(pose.keypoints[10].position.x, pose.keypoints[10].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[11].score >= scoreLimit) {
-          this.context.strokeStyle = "#227700";
-          this.context.beginPath();
-          this.context.moveTo(centerShoulderX, centerShoulderY);
-          this.context.lineTo(pose.keypoints[11].position.x, pose.keypoints[11].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[12].score >= scoreLimit) {
-          this.context.strokeStyle = "#9999FF";
-          this.context.beginPath();
-          this.context.moveTo(centerShoulderX, centerShoulderY);
-          this.context.lineTo(pose.keypoints[12].position.x, pose.keypoints[12].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[11].score >= scoreLimit && pose.keypoints[13].score >= scoreLimit) {
-          this.context.strokeStyle = "#77FF00";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[11].position.x, pose.keypoints[11].position.y);
-          this.context.lineTo(pose.keypoints[13].position.x, pose.keypoints[13].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[12].score >= scoreLimit && pose.keypoints[14].score >= scoreLimit) {
-          this.context.strokeStyle = "#0066FF";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[12].position.x, pose.keypoints[12].position.y);
-          this.context.lineTo(pose.keypoints[14].position.x, pose.keypoints[14].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[13].score >= scoreLimit && pose.keypoints[15].score >= scoreLimit) {
-          this.context.strokeStyle = "#99FF99";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[13].position.x, pose.keypoints[13].position.y);
-          this.context.lineTo(pose.keypoints[15].position.x, pose.keypoints[15].position.y);
-          this.context.stroke();
-        }
-        if (pose.keypoints[14].score >= scoreLimit && pose.keypoints[16].score >= scoreLimit) {
-          this.context.strokeStyle = "#0000CC";
-          this.context.beginPath();
-          this.context.moveTo(pose.keypoints[14].position.x, pose.keypoints[14].position.y);
-          this.context.lineTo(pose.keypoints[16].position.x, pose.keypoints[16].position.y);
-          this.context.stroke();
-        }
-      }
-      setTimeout(() => {
-        this.DetectVideo();
-      }, 20);
-    });
 
   }
 
