@@ -133,4 +133,9 @@ export class HistorydetailsPage implements OnInit {
     })
   }
 
+  toEdit(){
+    GlobaldataService.listenerPage = 'editvideo';
+    this.general.goToPage('/tabs/editvideolist/'+ this.relationId);
+  }
+
 }

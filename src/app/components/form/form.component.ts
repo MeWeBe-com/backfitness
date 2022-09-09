@@ -217,4 +217,9 @@ export class FormComponent implements OnInit {
     this.deleteSession.emit(true);
   }
 
+  toEdit(){
+    GlobaldataService.listenerPage = 'editvideo';
+    this.general.goToPage('/tabs/editvideolist/'+ this.relationId);
+  }
+
 }

@@ -67,6 +67,23 @@ export class HomePage implements OnInit {
         this.getAppData();
       }
     })
+    App.addListener('appStateChange', ({ isActive }) => {
+      if(!isActive){
+        this.stopCamera();
+        if (this.type != 'sensor') {
+          this.LoadModel();
+        } else {
+          this.UnloadModel();
+        }
+      }else{
+        this.startCamera();
+        if (this.type != 'sensor') {
+          this.LoadModel();
+        } else {
+          this.UnloadModel();
+        }
+      }
+    });
   }
 
   ionViewWillEnter() {

@@ -169,7 +169,7 @@ export class EditvideolistPage implements OnInit {
   addListeners() {
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
       this.zone.run(() => {
-        if(GlobaldataService.listenerPage != 'videolist'){
+        if(GlobaldataService.listenerPage == 'editvideo'){
           this.deviceData.push(message);
           this.videosList[this.isOpenIndex].deviceData.push(message);
         }
