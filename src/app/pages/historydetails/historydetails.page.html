@@ -45,8 +45,9 @@
             </ion-text>
           </div>
           <div>
-            <ion-button size="small" (click)="generateStickman(vid?.video_detail_id, i)" fill="outline">Generate
-              Stickman</ion-button>
+            <ion-button size="small" (click)="generateStickman(vid?.video_detail_id, i)" fill="outline" [disabled]="vid?.generating_video == true">
+              {{!vid?.generating_video? 'Generate Stickman': 'Generating'}}
+            </ion-button>
           </div>
         </div>
 
