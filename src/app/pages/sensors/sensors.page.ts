@@ -65,14 +65,14 @@ export class SensorsPage implements OnInit {
 
     IonicNativePluginExample.addListener('BATTERY_UPDATE', ({message}) => {
 
-      console.log('Notifying BATTERY_UPDATE SCANNING->', this.isScanning);
+      //console.log('Notifying BATTERY_UPDATE SCANNING->', this.isScanning);
 
       if(this.isScanning) return;
 
       if (typeof message == 'string') {
         message = JSON.parse(message);
       }
-      console.log('Notifying BATTERY_UPDATE->', JSON.stringify(message));
+      //console.log('Notifying BATTERY_UPDATE->', JSON.stringify(message));
       this.devices = message
     });
   }

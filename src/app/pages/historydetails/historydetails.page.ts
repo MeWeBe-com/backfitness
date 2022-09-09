@@ -20,8 +20,7 @@ export class HistorydetailsPage implements OnInit {
   @ViewChild('swiper', { static: false }) swiper?: SwiperComponent;
   activeIndex: number = 0;
 
-
-  userData:any;
+  userData: any;
   relationId: any = null;
   userDetail: any;
 
@@ -37,12 +36,12 @@ export class HistorydetailsPage implements OnInit {
 
   ngOnInit() {
     this.aRoute.params.subscribe((params: any) => {
-      this.relationId = JSON.parse(params.id);     
+      this.relationId = JSON.parse(params.id);
       this.getData(JSON.parse(params.id))
     });
   }
 
-  ionViewWillEnter(){
+  ionViewWillEnter() {
     this.userDetail = null;
     this.userData = GlobaldataService.userObject;
   }
@@ -53,8 +52,7 @@ export class HistorydetailsPage implements OnInit {
 
   getData(rid) {
     //this.http.get(`GetSessionData/${rid}`, true).subscribe(async(res: any) => {
-    this.http.get(`GetSessionDataWithPose/${rid}`, true).subscribe(async(res: any) => {
-      console.log(res)      
+    this.http.get(`GetSessionDataWithPose/${rid}`, true).subscribe(async (res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
         this.userDetail = {
@@ -66,7 +64,7 @@ export class HistorydetailsPage implements OnInit {
           username: res.data.fullname
         }
       }
-    }, async(e) => {
+    }, async (e) => {
       await this.general.stopLoading()
     })
   }
@@ -75,14 +73,14 @@ export class HistorydetailsPage implements OnInit {
     this.presentAlert();
   }
 
-  onSwiper($event){
+  onSwiper($event) {
     this.activeIndex = $event.activeIndex;
   }
 
-  onSlideChange(){
-    this.zone.run(()=>{
+  onSlideChange() {
+    this.zone.run(() => {
       this.activeIndex = this.swiper.swiperRef.activeIndex;
-    })    
+    })
   }
 
   async presentAlert() {
@@ -133,9 +131,23 @@ export class HistorydetailsPage implements OnInit {
     })
   }
 
-  toEdit(){
+  toEdit() {
     GlobaldataService.listenerPage = 'editvideo';
-    this.general.goToPage('/tabs/editvideolist/'+ this.relationId);
+    this.general.goToPage('/tabs/editvideolist/' + this.relationId);
+  }
+
+  generateStickman(id, i) {
+    this.http.get(`GenerateStickManVideo/${id + '/' + i}`, false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.userDetail.videoData[parseInt(res.data.index)].pose_video_link = res.data.pose_video_link;
+      }
+    }, (e) => {
+      console.log(e)
+    })
+  }
+
+  showStickman(e, i) {
+    this.userDetail.videoData[i].show_stickman = e.detail.checked;
   }
 
 }

@@ -142,7 +142,6 @@ export class VideolistPage implements OnInit {
 
     //this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
     this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), data).subscribe(async (res: any) => {
-      console.log(res)
       await this.general.stopLoading();
       if (res.status == true) {
         this.videosList[i].filter_data = res.data.filter_data;
