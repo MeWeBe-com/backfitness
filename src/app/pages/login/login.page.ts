@@ -4,6 +4,7 @@ import { HttpService } from 'src/app/providers/http.service';
 import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 
 @Component({
   selector: 'app-login',
@@ -19,11 +20,16 @@ export class LoginPage implements OnInit {
     public general: GeneralService,
     public formBuilder: FormBuilder,
     private storage: StorageService,
-    public http: HttpService
+    public http: HttpService,
+    public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
     this.initLoginForm();
+  }
+
+  ionViewWillEnter(){
+    this.crash.setContext('Login Page')
   }
 
   initLoginForm() {

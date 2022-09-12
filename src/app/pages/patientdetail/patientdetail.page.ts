@@ -5,6 +5,7 @@ import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { Capacitor } from '@capacitor/core';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 
 @Component({
   selector: 'app-patientdetail',
@@ -67,7 +68,8 @@ export class PatientdetailPage implements OnInit {
     private pickerCtrl: PickerController,
     private alertController: AlertController,
     public formBuilder: FormBuilder,
-    public http: HttpService
+    public http: HttpService,
+    public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
@@ -75,6 +77,7 @@ export class PatientdetailPage implements OnInit {
   }
 
   ionViewWillEnter() {
+    this.crash.setContext('Add Patient Page')
     this.user = GlobaldataService.userObject;
     this.pltfrm = Capacitor.getPlatform();
     this.getCompanies();

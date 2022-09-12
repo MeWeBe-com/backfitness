@@ -6,6 +6,7 @@ import { GeneralService } from './general.service';
 import { StorageService } from './storage.service';
 import { EventsService } from './events.service';
 import { HttpService } from './http.service';
+import { CrashlyticsService } from './crashlytics.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,8 @@ export class AuthguardService {
     private storage: StorageService,
     public general: GeneralService,
     public http: HttpService,
-    public events: EventsService
+    public events: EventsService,
+    public crash: CrashlyticsService
   ) { }
 
   canActivate(
@@ -36,6 +38,7 @@ export class AuthguardService {
               this.events.publishLogin(res2.data);
               GlobaldataService.userObject = res2.data;
               this.storage.setObject('userObject', res2.data);
+              this.crash.setUserId(res2.data.user_id)
               resolve(true);
             } else {
               this.general.goToPage('login');

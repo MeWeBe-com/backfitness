@@ -41,6 +41,10 @@ dependencies {
     implementation "androidx.lifecycle:lifecycle-runtime:$androidxLifecycleVersion"
     implementation files('libs/XsensDotCore.aar')
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.8.9'
+    implementation platform('com.google.firebase:firebase-bom:30.2.0')
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.firebase:firebase-analytics'
+
 }
 
 apply from: 'capacitor.build.gradle'
@@ -49,6 +53,8 @@ try {
     def servicesJSON = file('google-services.json')
     if (servicesJSON.text) {
         apply plugin: 'com.google.gms.google-services'
+        //apply plugin: 'com.google.firebase.firebase-perf' // Firebase Performance Monitoring plugin
+        apply plugin: 'com.google.firebase.crashlytics' // Firebase Crashlytics plugin
     }
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")

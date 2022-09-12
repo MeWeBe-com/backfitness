@@ -5,6 +5,7 @@ import { CameraService } from 'src/app/providers/camera.service';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 
 @Component({
   selector: 'app-videolist',
@@ -35,13 +36,15 @@ export class VideolistPage implements OnInit {
     public camera: CameraService,
     public general: GeneralService,
     public http: HttpService,
-    public zone: NgZone
+    public zone: NgZone,
+    public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
   }
 
   async ionViewWillEnter() {
+    await this.crash.setContext('Screening Page');
     GlobaldataService.listenerPage = 'videolist';
     this.clearVars();
     this.userData = GlobaldataService.userObject;

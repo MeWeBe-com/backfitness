@@ -2,6 +2,7 @@ import { Component, OnInit, NgZone } from '@angular/core';
 import { IonicNativePluginExample } from 'src/app/plugins/IonicNativePluginExample';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { GeneralService } from 'src/app/providers/general.service';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 
 @Component({
   selector: 'app-sensors',
@@ -21,13 +22,15 @@ export class SensorsPage implements OnInit {
 
   constructor(
     public zone: NgZone,
-    public general: GeneralService
+    public general: GeneralService,
+    public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
   }
 
   async ionViewWillEnter() {
+    this.crash.setContext('Sensor Page')
     this.devices = [];
     await this.connectionManager();
     this.addListeners();

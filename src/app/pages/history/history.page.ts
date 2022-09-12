@@ -3,6 +3,7 @@ import { IonContent, AlertController } from '@ionic/angular';
 import { GeneralService } from 'src/app/providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { HttpService } from 'src/app/providers/http.service';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 
 @Component({
   selector: 'app-history',
@@ -21,13 +22,15 @@ export class HistoryPage implements OnInit {
   constructor(
     public general: GeneralService,
     public http: HttpService,
-    private alertController: AlertController
+    private alertController: AlertController,
+    public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
   }
   
   ionViewWillEnter() {
+    this.crash.setContext('History Page')
     this.list = [];
     this.list2 = [];
     this.userData = GlobaldataService.userObject;

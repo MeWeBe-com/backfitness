@@ -6,6 +6,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { StorageService } from 'src/app/providers/storage.service';
 import { PickerController, AlertController } from '@ionic/angular';
 import { EventsService } from 'src/app/providers/events.service';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { CanvasCameraCameraFacing, CanvasCameraUserOptions, CanvasCameraData } from 'com.virtuoworks.cordova-plugin-canvascamera';
 
 declare var posenet;
@@ -56,16 +57,15 @@ export class HomePage implements OnInit {
     public storage: StorageService,
     public events: EventsService,
     private pickerCtrl: PickerController,
-    private alertController: AlertController
+    private alertController: AlertController,
+    public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
     this.events.receiveLogin().subscribe((res: any) => {
       GlobaldataService.userObject = res;
       this.user = res;
-      if (this.user.role != 'Master User') {
-        this.getAppData();
-      }
+      this.getAppData();
     })
     App.addListener('appStateChange', ({ isActive }) => {
       if(!isActive){
@@ -83,10 +83,11 @@ export class HomePage implements OnInit {
           this.UnloadModel();
         }
       }
-    });
+    }); 
   }
 
-  ionViewWillEnter() {
+  async ionViewWillEnter() {
+    await this.crash.setContext('Home');
     this.type = 'sensor';
     this.user = GlobaldataService.userObject;
     this.canvasCamInit();

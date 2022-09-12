@@ -5,6 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import SwiperCore, { Pagination } from "swiper";
 import { SwiperComponent } from "swiper/angular";
 SwiperCore.use([Pagination]);
@@ -31,7 +32,8 @@ export class HistorydetailsPage implements OnInit {
     public general: GeneralService,
     public http: HttpService,
     private alertController: AlertController,
-    public zone: NgZone
+    public zone: NgZone,
+    public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
@@ -42,6 +44,7 @@ export class HistorydetailsPage implements OnInit {
   }
 
   ionViewWillEnter() {
+    this.crash.setContext('History Detail Page')
     this.userDetail = null;
     this.userData = GlobaldataService.userObject;
   }

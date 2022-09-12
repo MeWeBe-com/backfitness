@@ -6,6 +6,7 @@ import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { ActivatedRoute } from '@angular/router';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 
 @Component({
   selector: 'app-editvideolist',
@@ -39,7 +40,8 @@ export class EditvideolistPage implements OnInit {
     public camera: CameraService,
     public general: GeneralService,
     public http: HttpService,
-    public zone: NgZone
+    public zone: NgZone,
+    public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
@@ -52,6 +54,7 @@ export class EditvideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    await this.crash.setContext('Edit Screening Page')
     GlobaldataService.listenerPage = 'editvideo';
     this.userData = GlobaldataService.userObject;
     await this.connectionManager();
