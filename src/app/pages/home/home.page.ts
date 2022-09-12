@@ -87,11 +87,11 @@ export class HomePage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.crash.setContext('Home');
     this.type = 'sensor';
     this.user = GlobaldataService.userObject;
     this.canvasCamInit();
     this.getAppData();
+    await this.crash.setContext('Home');
   }
 
   ionViewDidEnter() {
