@@ -210,13 +210,13 @@ export class HomePage implements OnInit {
     } else {
       this.general.goToPage('tabs/patientdetail');
     }
+    this.UnloadModel();
   }
 
   setVars() {
     this.video = document.getElementById('video') as HTMLElement;
     this.canvas = document.getElementById('canvas') as HTMLElement;
     this.context = this.canvas.getContext('2d');
-    //this.result = document.getElementById('result') as HTMLElement;
   }
 
   LoadModel() {
