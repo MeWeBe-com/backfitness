@@ -35,7 +35,8 @@ export class HistoryChartComponent implements OnInit {
         fill: false,
         tension: 0.5,
         borderColor: 'red',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       }
       ,
       {
@@ -44,7 +45,8 @@ export class HistoryChartComponent implements OnInit {
         fill: false,
         tension: 0.5,
         borderColor: 'blue',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       },
       {
         data: [0, 0, 0, 0, 0],
@@ -52,7 +54,8 @@ export class HistoryChartComponent implements OnInit {
         fill: false,
         tension: 0.5,
         borderColor: 'green',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       }
     ],
 
@@ -69,7 +72,8 @@ export class HistoryChartComponent implements OnInit {
         fill: false,
         tension: 0.5,
         borderColor: 'red',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       }
       ,
       {
@@ -78,7 +82,8 @@ export class HistoryChartComponent implements OnInit {
         fill: false,
         tension: 0.5,
         borderColor: 'blue',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       },
       {
         data: [0, 0, 0, 0, 0],
@@ -86,7 +91,8 @@ export class HistoryChartComponent implements OnInit {
         fill: false,
         tension: 0.5,
         borderColor: 'green',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       }
     ],
 

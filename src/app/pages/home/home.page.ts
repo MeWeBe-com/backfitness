@@ -242,7 +242,7 @@ export class HomePage implements OnInit {
 
     if (this.Model != undefined) {
       await this.Model.estimateSinglePose(this.canvas, { flipHorizontal: false }).then(pose => {
-        let scoreLimit = 0.1;
+        let scoreLimit = 0.7;
         if (pose.keypoints.length > 0) {
           for (let i = 0; i < pose.keypoints.length; i++) {
             if (pose.keypoints[i].score >= scoreLimit) {

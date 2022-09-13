@@ -33,7 +33,8 @@ export class ChartComponent implements OnInit, OnChanges {
         fill: false,
         tension: 0.5,
         borderColor: 'red',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       }
       ,
       {
@@ -42,7 +43,8 @@ export class ChartComponent implements OnInit, OnChanges {
         fill: false,
         tension: 0.5,
         borderColor: 'blue',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       },
       {
         data: [0, 0, 0, 0, 0],
@@ -50,7 +52,8 @@ export class ChartComponent implements OnInit, OnChanges {
         fill: false,
         tension: 0.5,
         borderColor: 'green',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       }
     ],
 
@@ -67,7 +70,8 @@ export class ChartComponent implements OnInit, OnChanges {
         fill: false,
         tension: 0.5,
         borderColor: 'red',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       }
       ,
       {
@@ -76,7 +80,8 @@ export class ChartComponent implements OnInit, OnChanges {
         fill: false,
         tension: 0.5,
         borderColor: 'blue',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       },
       {
         data: [0, 0, 0, 0, 0],
@@ -84,7 +89,8 @@ export class ChartComponent implements OnInit, OnChanges {
         fill: false,
         tension: 0.5,
         borderColor: 'green',
-        borderWidth: 1
+        borderWidth: 1,
+        pointRadius: 0
       }
     ],
 
