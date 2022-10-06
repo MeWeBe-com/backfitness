@@ -12,7 +12,6 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 
 import { MediaCapture } from '@awesome-cordova-plugins/media-capture/ngx';
-import { PlyrModule } from 'ngx-plyr';
 import { File } from '@awesome-cordova-plugins/file/ngx';
 import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
 
@@ -27,7 +26,6 @@ import { CountdownModule } from 'ngx-countdown';
     BrowserModule,
     IonicModule.forRoot(),
     AppRoutingModule,
-    PlyrModule,
     FormsModule,
     HttpClientModule,
     ReactiveFormsModule,

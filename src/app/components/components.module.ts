@@ -5,7 +5,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
-import { PlyrModule } from 'ngx-plyr';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { NgChartsModule } from "ng2-charts";
 
@@ -34,7 +33,6 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     FormsModule,
     IonicModule,
     RouterModule,
-    PlyrModule,
     ReactiveFormsModule,
     NgSelectModule,
     NgChartsModule

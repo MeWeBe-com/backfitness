@@ -7,7 +7,7 @@ import videojs from 'video.js';
   styleUrls: ['./videoplayer.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class VideoplayerComponent implements OnInit {
+export class VideoplayerComponent implements OnInit, OnDestroy {
   @ViewChild('target', { static: true }) target: ElementRef;
 
   @Input() options: {
