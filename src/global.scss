@@ -28,9 +28,9 @@
 @import "~swiper/css/pagination";
 @import "~@ng-select/ng-select/themes/material.theme.css";
 
-// *{
-//     font-family: 'Roboto-Regular';
-// }
+@import '~video.js/dist/video-js.css';
+@import '~@videojs/themes/dist/forest/index.css';
+
 
 html, body, .ion-app, .ion-content {
     background-color: transparent;

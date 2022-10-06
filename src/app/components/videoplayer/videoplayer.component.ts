@@ -1,6 +1,5 @@
 import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
-import { PlyrComponent } from 'ngx-plyr';
-import * as Plyr from 'plyr';
+import videojs from 'video.js';
 
 @Component({
   selector: 'app-videoplayer',
@@ -9,33 +8,36 @@ import * as Plyr from 'plyr';
   encapsulation: ViewEncapsulation.None,
 })
 export class VideoplayerComponent implements OnInit {
+  @ViewChild('target', { static: true }) target: ElementRef;
 
-  @Input() plrOption: {
-    src: string,
-    type: string
-  }
-
-  @Input() poster: string;
-
-  // get the component instance to have access to plyr instance
-  @ViewChild(PlyrComponent, { static: true }) plyr: PlyrComponent;
-
-  // or get it from plyrInit event
-  player: Plyr;
+  @Input() options: {
+    fluid: boolean,
+    aspectRatio: string,
+    autoplay: boolean,
+    sources: {
+      src: string,
+      type: string,
+    }[],
+  };
+  player: videojs.Player;
 
   constructor(
     private elementRef: ElementRef,
   ) { }
 
-
-  played(event: Plyr.PlyrEvent) {
-    //console.log('played', event);
-  }
-
   ngOnInit() {
+    this.player = videojs(this.target.nativeElement, this.options, function onPlayerReady() {
+    });
   }
 
   ngOnDestroy() {
+    if (this.player) {
+      this.player.dispose();
+    }
   }
+
+
+
+
 
 }
