@@ -62,9 +62,9 @@
         <!-- <app-videoplayer [plrOption]="{src: vid?.show_stickman ? vid?.pose_video_link : vid.url, type: 'video/mp4'}">
         </app-videoplayer> -->
         <app-videoplayer [options]="{
+          fluid: true,
           autoplay: false,
-          controls: true,
-          sources: [{ src: vid?.show_stickman ? vid?.pose_video_link : vid.url, type: 'video/mp4' }]}">          
+          sources: [{ src: vid?.show_stickman ? vid?.pose_video_link : vid.url, type: 'video/mp4' }]}">
         </app-videoplayer>
 
         <div>
