@@ -32,6 +32,7 @@ export class HomePage implements OnInit {
   context: any;
   result: any;
   Model: any;
+  isLeaving: boolean = false;
 
   private position: CanvasCameraCameraFacing = 'back';
   private options: CanvasCameraUserOptions = {
@@ -88,6 +89,7 @@ export class HomePage implements OnInit {
 
   async ionViewWillEnter() {
     this.type = 'sensor';
+    this.isLeaving = false;
     this.user = GlobaldataService.userObject;
     this.canvasCamInit();
     this.getAppData();
@@ -101,6 +103,7 @@ export class HomePage implements OnInit {
   }
 
   ionViewWillLeave() {
+    this.isLeaving = true;
     this.stopCamera()
   }
 
@@ -204,13 +207,16 @@ export class HomePage implements OnInit {
     if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
       if (connectedDevices.length <= 0) {
         this.general.presentToast('Please connect a Sensor!');
+        return
       } else {
         this.general.goToPage('tabs/patientdetail');
       }
     } else {
       this.general.goToPage('tabs/patientdetail');
     }
-    this.UnloadModel();
+    setTimeout(()=>{
+      this.UnloadModel();
+    }, 1000);
   }
 
   setVars() {
@@ -225,7 +231,7 @@ export class HomePage implements OnInit {
       this.canvas.setAttribute("width", window.screen.width);
       this.canvas.setAttribute("height", 300);
       setTimeout(() => {
-        if (this.type != 'sensor') {
+        if (this.type != 'sensor' && !this.isLeaving) {
           this.DetectVideo();
         }
       }, 100)
@@ -365,7 +371,7 @@ export class HomePage implements OnInit {
         }
       }
       setTimeout(() => {
-        if (this.type != 'sensor') {
+        if (this.type != 'sensor' && !this.isLeaving) {
           this.DetectVideo();
         }
       }, 20);
