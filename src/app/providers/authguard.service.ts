@@ -33,12 +33,12 @@ export class AuthguardService {
           reject(false);
         } else {
           GlobaldataService.loginToken = res.token;
-          this.http.get('GetUserDetails', false).subscribe((res2: any) => {
+          this.http.get('GetUserDetails', false).subscribe(async (res2: any) => {
             if (res2.status == true) {
               this.events.publishLogin(res2.data);
               GlobaldataService.userObject = res2.data;
               this.storage.setObject('userObject', res2.data);
-              this.crash.setUserId(res2.data.user_id)
+              await this.crash.setUserId((res2.data.user_id).toString())
               resolve(true);
             } else {
               this.general.goToPage('login');

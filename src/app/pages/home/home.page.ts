@@ -225,7 +225,9 @@ export class HomePage implements OnInit {
       this.canvas.setAttribute("width", window.screen.width);
       this.canvas.setAttribute("height", 300);
       setTimeout(() => {
-        this.DetectVideo();
+        if (this.type != 'sensor') {
+          this.DetectVideo();
+        }
       }, 100)
     });
   }
@@ -363,7 +365,9 @@ export class HomePage implements OnInit {
         }
       }
       setTimeout(() => {
-        this.DetectVideo();
+        if (this.type != 'sensor') {
+          this.DetectVideo();
+        }
       }, 20);
     });
   }
