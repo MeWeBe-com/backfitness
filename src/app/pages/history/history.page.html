@@ -48,7 +48,7 @@
           <th nowrap="nowrap">User</th>
           <th nowrap="nowrap">Date</th>
           <th nowrap="nowrap">ID</th>
-          <th nowrap="nowrap" *ngIf="userData?.role == 'Master User'">Delete</th>
+          <th nowrap="nowrap" >Delete</th>
         </tr>
       </thead>
 
@@ -72,7 +72,7 @@
           <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.show_client_id}}
           </td>
-          <td nowrap="nowrap" class="ion-text-center" (click)="deleteClientHistory(u?.relation_id)" *ngIf="userData?.role == 'Master User'">
+          <td nowrap="nowrap" class="ion-text-center" (click)="deleteClientHistory(u?.relation_id)">
             <ion-icon name="trash-outline" color="danger"></ion-icon>
           </td>
         </tr>
