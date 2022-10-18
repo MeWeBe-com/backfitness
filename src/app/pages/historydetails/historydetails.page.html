@@ -29,7 +29,7 @@
     </ion-grid>
     <div *ngIf="userData?.role != 'Master User'">
       <ion-button expand="block" fill="outline" (click)="toEdit()">Edit Session</ion-button>
-      <ion-button expand="block" fill="outline" color="danger" (click)="deletesSession()">Delete Session</ion-button>
+      <ion-button expand="block" fill="outline" color="danger" (click)="deletesSession($event)">Delete Session</ion-button>
     </div>
   </ion-card>
 
