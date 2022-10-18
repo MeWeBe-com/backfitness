@@ -44,22 +44,6 @@
           required*</ion-note>
       </ion-item>
 
-      <!-- <ion-list mode="ios" >
-        <ion-radio-group formControlName="age_range">
-          <ion-list-header mode="md">
-            <ion-label [ngClass]="pltfrm == 'ios' ? 'age-label-ios' : 'age-label-md'">Age Range</ion-label>
-          </ion-list-header>
-
-          <ion-item *ngFor="let a of ageList" mode="md" [ngClass]="pltfrm == 'ios' ? 'age-list-padd-ios' : ''">
-            <ion-label>{{a?.name}}</ion-label>
-            <ion-radio slot="end" [value]="a?.value"></ion-radio>
-            
-          </ion-item>
-          
-        </ion-radio-group>
-        <ion-note slot="error" style="font-size: 12px;padding-left: 16px;" color="danger" *ngIf="submitted && getControl.age_range.errors?.required">Age is required*</ion-note>
-      </ion-list> -->
-
       <div [ngClass]="pltfrm == 'ios' ? 'ng-padding-ios' : 'ng-padding-md'">
         <ng-select [ngClass]="pltfrm == 'ios' ? 'custom-ng-select-ios' : 'custom-ng-select-md'" [items]="ageList"
           bindLabel="name" bindValue="value" [multiple]="false" [closeOnSelect]="true" placeholder="Age Range"
@@ -117,6 +101,12 @@
           </ion-note>
         </div>
       </ng-container>
+
+      <ion-item lines="none" style="margin-top: 10px;">
+        <ion-label class="ion-text-wrap" style="font-size: 11px;">By ticking this box you agree to our standard terms and conditions and GDPR compliance.</ion-label>
+        <ion-checkbox slot="start" formControlName="gdpr"></ion-checkbox>
+        <ion-note slot="error" style="display: block;" color="danger" *ngIf="submitted && clientForm.value.gdpr == false">GDPR terms are required*</ion-note>
+      </ion-item>
 
       <div class="ion-padding-vertical">
         <ion-button expand="block" type="submit">

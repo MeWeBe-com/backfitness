@@ -99,7 +99,8 @@ export class PatientdetailPage implements OnInit {
       gender: ['', Validators.required],
       age_range: ['', Validators.required],
       height: ['', Validators.required],
-      company_id: ['']
+      company_id: [''],
+      gdpr: [false, Validators.required]
     })
   }
 
@@ -214,7 +215,7 @@ export class PatientdetailPage implements OnInit {
 
   onSubmit() {
     this.submitted = true;
-    if (this.clientForm.invalid || (this.user.role == 'Master User' && this.clientForm.value.company_id == '')) {
+    if (this.clientForm.invalid || (this.clientForm.value.gdpr == false) || (this.user.role == 'Master User' && this.clientForm.value.company_id == '')) {
       this.general.presentToast('Please fill form correctly');
       return
     }
