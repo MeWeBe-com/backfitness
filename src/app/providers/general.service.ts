@@ -10,8 +10,8 @@ import { Location } from '@angular/common';
 export class GeneralService {
   loading: any;
 
-  globalUrl: string = 'https://mmalpha.mewebe.net/api/';
-  //globalUrl: string = 'https://alphaapi.mymotion.ai/api/';
+  //globalUrl: string = 'https://mmalpha.mewebe.net/api/';
+  globalUrl: string = 'https://alphaapi.mymotion.ai/api/';
   
 
 

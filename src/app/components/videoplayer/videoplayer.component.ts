@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, ViewEncapsulation, SimpleChanges, OnChanges } from '@angular/core';
 import videojs from 'video.js';
 
 @Component({
@@ -7,7 +7,7 @@ import videojs from 'video.js';
   styleUrls: ['./videoplayer.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class VideoplayerComponent implements OnInit, OnDestroy {
+export class VideoplayerComponent implements OnInit, OnDestroy, OnChanges {
   @ViewChild('target', { static: true }) target: ElementRef;
 
   @Input() options: {
@@ -27,6 +27,16 @@ export class VideoplayerComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.player = videojs(this.target.nativeElement, this.options, function onPlayerReady() {
     });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (this.player) {
+      this.player.reset();
+    }
+    setTimeout(() => {
+      this.options = changes.options.currentValue;
+      this.player.src(changes.options.currentValue.sources[0]);
+    }, 100)
   }
 
   ngOnDestroy() {
