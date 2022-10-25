@@ -43,7 +43,7 @@ export class CameraService {
 
     return new Observable(result => {
       // Start the official upload
-      fileTransfer.upload(path, this.general.globalUrl + url, options).then((data) => {
+      fileTransfer.upload(path, this.general.globalVidUrl + url, options).then((data) => {
         let res = JSON.parse(data.response);
         result.next(res);
       }, err => {

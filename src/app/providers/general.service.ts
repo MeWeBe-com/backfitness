@@ -12,7 +12,7 @@ export class GeneralService {
 
   //globalUrl: string = 'https://mmalpha.mewebe.net/api/';
   globalUrl: string = 'https://alphaapi.mymotion.ai/api/';
-  
+  globalVidUrl: string = 'http://alphaconnect.mymotion.ai/api/'
 
 
   constructor(
