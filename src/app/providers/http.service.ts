@@ -50,6 +50,19 @@ export class HttpService {
     return this.http.get(this.general.globalUrl + link, { headers: headers })
   }
 
+  getforStickman(link, loader) {
+    if (loader == true) {
+      this.general.presentLoading();
+    }
+    let headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + GlobaldataService.loginToken,
+      'Accept': 'application/json'
+    };
+
+    return this.http.get(this.general.globalStickmanUrl + link, { headers: headers })
+  }
+
   get2(link, loader) {
     if (loader == true) {
       this.general.presentLoading();
