@@ -66,6 +66,7 @@
           <app-videoplayer [options]="{
             fluid: true,
             autoplay: false,
+            poster: vid?.video_poster,
             sources: [{ src: vid?.url, type: 'video/mp4' }]}">
           </app-videoplayer>
         </ng-container>
@@ -74,6 +75,7 @@
           <app-videoplayer [options]="{
             fluid: true,
             autoplay: false,
+            poster: vid?.video_poster,
             sources: [{ src: vid?.pose_video_link, type: 'video/mp4' }]}">
           </app-videoplayer>
         </ng-container>

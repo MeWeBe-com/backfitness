@@ -13,6 +13,7 @@ export class VideoplayerComponent implements OnInit, OnDestroy, OnChanges {
   @Input() options: {
     fluid: boolean,
     autoplay: boolean,
+    poster: string,
     sources: {
       src: string,
       type: string,

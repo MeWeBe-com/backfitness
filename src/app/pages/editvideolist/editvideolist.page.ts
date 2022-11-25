@@ -149,6 +149,7 @@ export class EditvideolistPage implements OnInit {
         this.videosList[i].label = res.data.label;
         this.relationId = res.data.relation_id;
         this.videosList[i].url = res.data.video_link;
+        this.videosList[i].video_poster = res.data.video_poster;
         this.videosList[i].video_detail_id = res.data.video_detail_id;
         this.videosList[i].recording_type = res.data.recording_type;
         this.showForm = true;

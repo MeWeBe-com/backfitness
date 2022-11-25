@@ -37,10 +37,10 @@
         </ion-item>
 
         <div *ngIf="a?.url != ''" class="ion-padding-vertical">
-          <!-- <app-videoplayer [plrOption]="{src: a?.url, type: 'video/mp4'}"></app-videoplayer> -->
           <app-videoplayer [options]="{
             fluid: true,
             autoplay: false,
+            poster: a?.video_poster,
             sources: [{ src: a?.url, type: 'video/mp4' }]}">
           </app-videoplayer>
         </div>
