@@ -46,9 +46,11 @@
             </ion-text>
           </div>
           <div>
-            <ion-button size="small" (click)="generateStickman(vid?.video_detail_id, i)" fill="outline" [disabled]="generating_video == true">
+            <ion-button size="small" (click)="generateStickman(vid?.video_detail_id, i)" mode="ios" fill="outline" [disabled]="generating_video == true">
+              <ion-spinner name="circles" *ngIf="generating_video"></ion-spinner>
               {{!generating_video ? 'Generate Stickman': 'Generating'}}
             </ion-button>
+            <ion-progress-bar type="indeterminate" *ngIf="vid?.generating_video == true"></ion-progress-bar>
           </div>
         </div>
 

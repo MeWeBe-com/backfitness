@@ -143,10 +143,12 @@ export class HistorydetailsPage implements OnInit {
 
   generateStickman(id, i) {
     this.generating_video = true;
+    this.userDetail.videoData[i].generating_video = true;
     this.http.getforStickman(`GenerateStickManVideo/${id + '/' + i}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.userDetail.videoData[parseInt(res.data.index)].pose_video_link = res.data.pose_video_link;
         this.generating_video = false;
+        this.userDetail.videoData[i].generating_video = false;
       }
     }, (e) => {
       console.log(e)
