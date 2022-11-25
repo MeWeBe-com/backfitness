@@ -60,8 +60,6 @@
           <ion-toggle slot="end" (ionChange)="showStickman($event, i)"></ion-toggle>
         </ion-item>
 
-        <!-- <app-videoplayer [plrOption]="{src: vid?.show_stickman ? vid?.pose_video_link : vid.url, type: 'video/mp4'}">
-        </app-videoplayer> -->
         <ng-container *ngIf="!vid?.show_stickman">
           <app-videoplayer [options]="{
             fluid: true,
