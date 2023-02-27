@@ -7,7 +7,7 @@ ext {
     androidxCoordinatorLayoutVersion = '1.2.0'
     androidxCoreVersion = '1.8.0'
     androidxFragmentVersion = '1.4.1'
-    androidxWorkVersion = '2.5.0'
+    androidxWorkVersion = '2.7.1'
     androidxLifecycleVersion = '2.3.1'
     junitVersion = '4.13.2'
     androidxJunitVersion = '1.1.3'

@@ -1,0 +1,199 @@
+<ion-content class="ion-padding">
+
+  <div class="logo">
+    <img src="assets/imgs/newlogo.png" />
+  </div>
+
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
+    <div class="ion-padding-horizontal">
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="person-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;First Name&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.first_name.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="First name" formControlName="first_name" enterkeyhint="next"></ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="person-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Last Name&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.last_name.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Last name" formControlName="last_name" enterkeyhint="next"></ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Busniess Name&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.business_name.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Busniess name" formControlName="business_name"
+          enterkeyhint="next"></ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Business Sector&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.business_sector.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Business sector" formControlName="business_sector"
+          enterkeyhint="next"></ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Business Address&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.business_address.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Busniess address" formControlName="business_address" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Business Number&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.business_number.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="tel" placeholder="Busniess number" formControlName="business_number" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="pin-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Street Name&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.street_name.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-textarea type="text" placeholder="Street" rows="3" formControlName="street_name" enterkeyhint="next">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Town / City&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.town_city.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Town / City" formControlName="town_city" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Zip / Postal Code&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.post_code.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Zip / Postal code" formControlName="post_code" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="location-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Country&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.country.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Country" formControlName="country" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="mail-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Email&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.email.errors?.required">is required*</span>
+              <span class="text-danger" *ngIf="(getControl.email.invalid && !getControl.email.errors?.required)">
+                invalid*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="email" placeholder="Email address" formControlName="email" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="lock-closed-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Password&nbsp;
+            <ng-container *ngIf="gsubmitted">
+              <span class="text-danger" *ngIf="getControl.password.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="password" placeholder="Password" formControlName="password" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label>Subscribe to promotions</ion-label>
+        <ion-checkbox slot="start" formControlName="subscribe"></ion-checkbox>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label>I accept Terms & Conditions</ion-label>
+        <ion-checkbox slot="start" formControlName="terms"></ion-checkbox>
+      </ion-item>
+
+      <ion-button expand="block" shape="round" color="primary" type="submit" [disabled]="signupForm.invalid"
+        *ngIf="!loading">
+        Submit
+      </ion-button>
+
+      <ion-button expand="block" shape="round" color="primary" *ngIf="loading">
+        <ion-spinner name="crescent" color="secondary"></ion-spinner>
+      </ion-button>
+
+    </div>
+  </form>
+
+</ion-content>

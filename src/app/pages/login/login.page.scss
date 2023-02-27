@@ -8,15 +8,11 @@
   height: 80%;
 
   .logo {
-    background-color: var(--ion-color-primary);
-    padding: 25px;
-    border-radius: 50%;
-    width: 180px;
-    height: 180px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    text-align: center;
+
+    img {
+      width: 200px;
+    }
   }
 
   .capitalize {

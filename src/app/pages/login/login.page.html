@@ -1,7 +1,7 @@
 <ion-content [fullscreen]="true" class="ion-padding">
   <div id="container">
     <div class="logo">
-      <img src="assets/imgs/logo.png" />
+      <img src="assets/imgs/newlogo.png" />
     </div>
     <p class="capitalize">Log into <br> your account</p>
     <form [formGroup]="loginForm" (ngSubmit)="onSubmitLogin()" (keyup.enter)="onSubmitLogin()" novalidate>
@@ -51,5 +51,17 @@
 
     </form>
 
+    <div class="ion-text-center">
+      <ion-button fill="clear" color="dark">Forget Password?</ion-button>
+    </div>
+
   </div>
 </ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar>
+    <div class="ion-text-center">
+      <ion-button fill="clear" color="dark" [routerLink]="['/signup']">Need an account? Sign Up</ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>
