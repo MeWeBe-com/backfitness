@@ -24,7 +24,7 @@
   form {
     ion-item {
       --padding-start: 0;
-      --highlight-color-invalid: var(--ion-color-yellow);
+      --highlight-color-invalid: var(--ion-color-danger);
       --highlight-color-valid: var(--ion-color-blue-light);
 
       .my-label {

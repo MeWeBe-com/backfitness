@@ -27,6 +27,10 @@ export class SignupPage implements OnInit {
     this.initForm();
   }
 
+  ionViewWillLeave() {
+    this.signupForm.reset();
+  }
+
   initForm() {
     this.signupForm = this.formBuilder.group({
       first_name: ['', Validators.required],
@@ -52,7 +56,6 @@ export class SignupPage implements OnInit {
 
   onSubmit() {
     this.submitted = true;
-    console.log(this.signupForm.value);
     if (this.signupForm.invalid) {
       return;
     }

@@ -5,6 +5,7 @@ import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-login',
@@ -21,15 +22,20 @@ export class LoginPage implements OnInit {
     public formBuilder: FormBuilder,
     private storage: StorageService,
     public http: HttpService,
-    public crash: CrashlyticsService
+    public crash: CrashlyticsService,
+    private alertController: AlertController
   ) { }
 
   ngOnInit() {
     this.initLoginForm();
   }
 
-  ionViewWillEnter(){
+  ionViewWillEnter() {
     this.crash.setContext('Login Page')
+  }
+
+  ionViewWillLeave() {
+    this.loginForm.reset();
   }
 
   initLoginForm() {
@@ -69,6 +75,39 @@ export class LoginPage implements OnInit {
       console.log(e)
     })
 
+  }
+
+  async presentAlertPrompt() {
+    const alert = await this.alertController.create({
+      header: 'Forgot Password?',
+      message: 'Enter Email associated to your Account to receive Password Reset Code.',
+      inputs: [
+        {
+          name: 'email',
+          type: 'email',
+          placeholder: 'Enter Email'
+        }
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          cssClass: 'secondary'
+        }, {
+          text: 'Submit',
+          handler: (data) => {
+            console.log(data);
+            if (!this.general.validateEmail(data.email)) {
+              this.general.presentToast('Enter Correct Email');
+            } else {
+              //this.sendEmail(data.email);
+            }
+          }
+        }
+      ]
+    });
+
+    await alert.present();
   }
 
 }
