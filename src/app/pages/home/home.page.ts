@@ -33,6 +33,7 @@ export class HomePage implements OnInit {
   result: any;
   Model: any;
   isLeaving: boolean = false;
+  showToggle: boolean = false
 
   private position: CanvasCameraCameraFacing = 'back';
   private options: CanvasCameraUserOptions = {
@@ -194,7 +195,16 @@ export class HomePage implements OnInit {
 
   radioChange(e) {
     this.type = e.target.value;
-    if (this.type != 'sensor') {
+    if (this.type == 'poseaugmentation') {
+      this.showToggle = true;
+    } else {
+      this.showToggle = false;
+      this.UnloadModel();
+    }
+  }
+
+  toggleChange(e) {
+    if (e.detail.checked) {
       this.LoadModel();
     } else {
       this.UnloadModel();
@@ -214,7 +224,7 @@ export class HomePage implements OnInit {
     } else {
       this.general.goToPage('tabs/patientdetail');
     }
-    setTimeout(()=>{
+    setTimeout(() => {
       this.UnloadModel();
     }, 1000);
   }

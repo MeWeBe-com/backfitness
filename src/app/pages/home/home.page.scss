@@ -121,7 +121,7 @@ ion-content {
             position: absolute;
             right: 15%;
             font-size: 30px;
-            bottom: 50%;
+            bottom: 60%;
             background: #8778788c;
             border-radius: 50%;
             display: flex;
@@ -132,6 +132,16 @@ ion-content {
             ion-icon{
                 font-size: 30px;
             }
+        }
+        .togg{
+            position: absolute;
+            right: 13%;
+            //font-size: 30px;
+            bottom: 40%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
         }
 
         #video{

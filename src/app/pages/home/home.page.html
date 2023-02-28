@@ -16,6 +16,12 @@
       </ion-button>
     </div>
 
+    <ng-container *ngIf="showToggle">
+      <div class="togg">
+        <ion-toggle (ionChange)="toggleChange($event)"></ion-toggle>
+      </div>
+    </ng-container>
+
     <video id="video" width="300" height="300" preload autoplay loop muted></video>
     <canvas id="canvas" class="raster" #fullsize></canvas>
   </div>
