@@ -5,7 +5,8 @@ import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
-import { AlertController } from '@ionic/angular';
+import { AlertController, ModalController } from '@ionic/angular';
+import { ForgetpasswordComponent } from 'src/app/components/forgetpassword/forgetpassword.component';
 
 @Component({
   selector: 'app-login',
@@ -23,7 +24,8 @@ export class LoginPage implements OnInit {
     private storage: StorageService,
     public http: HttpService,
     public crash: CrashlyticsService,
-    private alertController: AlertController
+    private alertController: AlertController,
+    public modalController: ModalController
   ) { }
 
   ngOnInit() {
@@ -96,11 +98,10 @@ export class LoginPage implements OnInit {
         }, {
           text: 'Submit',
           handler: (data) => {
-            console.log(data);
             if (!this.general.validateEmail(data.email)) {
               this.general.presentToast('Enter Correct Email');
             } else {
-              //this.sendEmail(data.email);
+              this.sendEmail(data.email);
             }
           }
         }
@@ -108,6 +109,30 @@ export class LoginPage implements OnInit {
     });
 
     await alert.present();
+  }
+
+
+  sendEmail(email: string) {
+    //this.presentModal();
+    this.http.post2('ForgetPassword', { email: email }, true).subscribe((res: any) => {
+      this.general.stopLoading()
+      if (res.status == true) {
+        this.general.presentToast(res.data.message);
+        this.presentModal();
+      } else {
+        this.general.presentToast(res.data.message);
+      }
+    }, (e) => {
+      this.general.stopLoading()
+      console.log(e)
+    })
+  }
+
+  async presentModal() {
+    const modal = await this.modalController.create({
+      component: ForgetpasswordComponent,
+    });
+    return await modal.present();
   }
 
 }

@@ -3,6 +3,7 @@ import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { HttpService } from 'src/app/providers/http.service';
 import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
+import { GlobaldataService } from 'src/app/providers/globaldata.service';
 
 @Component({
   selector: 'app-signup',
@@ -33,14 +34,13 @@ export class SignupPage implements OnInit {
 
   initForm() {
     this.signupForm = this.formBuilder.group({
-      first_name: ['', Validators.required],
-      last_name: ['', Validators.required],
+      fullname: ['', Validators.required],
       business_name: ['', Validators.required],
       business_sector: ['', Validators.required],
       business_address: ['', Validators.required],
       business_number: ['', Validators.required],
       street_name: ['', Validators.required],
-      town_city: ['', Validators.required],
+      city: ['', Validators.required],
       post_code: ['', Validators.required],
       country: ['', Validators.required],
       email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")]],
@@ -59,6 +59,29 @@ export class SignupPage implements OnInit {
     if (this.signupForm.invalid) {
       return;
     }
+    this.http.post2('Register', this.signupForm.value, true).subscribe(async (res: any) => {
+      this.general.stopLoading();
+      if (res.status == true) {
+        GlobaldataService.loginToken = res.access_token;
+        await this.storage.setObject('login_token', { token: res.access_token })
+        this.getUserDetails();
+      } else {
+        this.general.presentToast(res.message);
+      }
+    }, (e) => {
+      this.general.stopLoading()
+    })
+  }
+
+  getUserDetails() {
+    this.http.get('GetUserDetails', false).subscribe(async (res: any) => {
+      if (res.status == true) {
+        GlobaldataService.userObject = res.data;
+        this.general.goToPage('tabs');
+      }
+    }, (e) => {
+      console.log(e);
+    })
   }
 
 }

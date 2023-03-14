@@ -51,6 +51,84 @@ export class PatientdetailPage implements OnInit {
     },
   ];
 
+  workList = [
+    {
+      id: 1,
+      name: 'Workplace'
+    },
+    {
+      id: 2,
+      name: 'Healthcare'
+    },
+    {
+      id: 3,
+      name: 'Sport'
+    },
+    {
+      id: 4,
+      name: 'Fitness & wellbeing'
+    },
+    {
+      id: 5,
+      name: 'Forces'
+    },
+    {
+      id: 6,
+      name: 'Insurance'
+    },
+    {
+      id: 7,
+      name: 'Education'
+    },
+    {
+      id: 8,
+      name: 'Public'
+    },
+    {
+      id: 9,
+      name: 'Security'
+    },
+    {
+      id: 10,
+      name: 'other'
+    }
+  ];
+
+  challengeList = [
+    {
+      id: 1,
+      name: 'Fall'
+    },
+    {
+      id: 2,
+      name: 'Stroke'
+    },
+    {
+      id: 3,
+      name: 'Osteoarthritis'
+    },
+    {
+      id: 4,
+      name: "Parkinson's"
+    },
+    {
+      id: 5,
+      name: 'Performance'
+    },
+    {
+      id: 6,
+      name: 'Backpain'
+    },
+    {
+      id: 7,
+      name: 'Lower pain'
+    },
+    {
+      id: 8,
+      name: 'upper pain'
+    }
+  ];
+
   age: string = "";
   clientForm: FormGroup;
   submitted: boolean = false;
@@ -99,6 +177,8 @@ export class PatientdetailPage implements OnInit {
       gender: ['', Validators.required],
       age_range: ['', Validators.required],
       height: ['', Validators.required],
+      work_status: ['', Validators.required],
+      challenges: ['', Validators.required],
       company_id: [''],
       gdpr: [false, Validators.required]
     })
@@ -214,6 +294,7 @@ export class PatientdetailPage implements OnInit {
   }
 
   onSubmit() {
+    console.log(this.clientForm.value)
     this.submitted = true;
     if (this.clientForm.invalid || (this.clientForm.value.gdpr == false) || (this.user.role == 'Master User' && this.clientForm.value.company_id == '')) {
       this.general.presentToast('Please fill form correctly');

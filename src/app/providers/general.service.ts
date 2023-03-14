@@ -10,10 +10,13 @@ import { Location } from '@angular/common';
 export class GeneralService {
   loading: any;
 
-  //globalUrl: string = 'https://mmalpha.mewebe.net/api/';
-  globalUrl: string = 'https://alphaapi.mymotion.ai/api/';
-  globalStickmanUrl:string = 'http://alphaconnect.mymotion.ai/api/'
-  globalVidUrl: string = 'http://alphaconnect.mymotion.ai/api/'
+  // globalUrl: string = 'https://alphaapi.mymotion.ai/api/';
+  // globalStickmanUrl:string = 'http://alphaconnect.mymotion.ai/api/'
+  // globalVidUrl: string = 'http://alphaconnect.mymotion.ai/api/'
+
+  globalUrl: string = 'https://alphaapi2.mymotion.ai/api/';
+  globalStickmanUrl:string = 'http://alphaconnect2.mymotion.ai/api/'
+  globalVidUrl: string = 'http://alphaconnect2.mymotion.ai/api/'
 
 
   constructor(

@@ -10,26 +10,13 @@
         <ion-label position="floating">
           <div class="my-label">
             <ion-icon slot="start" name="person-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;First Name&nbsp;
+            &nbsp;Full Name&nbsp;
             <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.first_name.errors?.required">is required*</span>
+              <span class="text-danger" *ngIf="getControl.fullname.errors?.required">is required*</span>
             </ng-container>
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="First name" formControlName="first_name" enterkeyhint="next"></ion-input>
-      </ion-item>
-
-      <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="person-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Last Name&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.last_name.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-input type="text" placeholder="Last name" formControlName="last_name" enterkeyhint="next"></ion-input>
+        <ion-input type="text" placeholder="Full name" formControlName="fullname" enterkeyhint="next"></ion-input>
       </ion-item>
 
       <ion-item mode="md">
@@ -108,11 +95,11 @@
             <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Town / City&nbsp;
             <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.town_city.errors?.required">is required*</span>
+              <span class="text-danger" *ngIf="getControl.city.errors?.required">is required*</span>
             </ng-container>
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Town / City" formControlName="town_city" enterkeyhint="next">
+        <ion-input type="text" placeholder="Town / City" formControlName="city" enterkeyhint="next">
         </ion-input>
       </ion-item>
 

@@ -18,10 +18,13 @@ import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
 import { NgChartsModule } from 'ng2-charts';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CountdownModule } from 'ngx-countdown';
-
+import { ForgetpasswordComponent } from './components/forgetpassword/forgetpassword.component';
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [
+    AppComponent,
+    ForgetpasswordComponent
+  ],
   imports: [
     BrowserModule,
     IonicModule.forRoot(),
