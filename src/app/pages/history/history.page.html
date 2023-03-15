@@ -46,6 +46,7 @@
           <th nowrap="nowrap">Name</th>
           <th nowrap="nowrap">Company</th>
           <th nowrap="nowrap">User</th>
+          <th nowrap="nowrap">Type</th>
           <th nowrap="nowrap">Date</th>
           <th nowrap="nowrap">ID</th>
           <th nowrap="nowrap" >Delete</th>
@@ -65,6 +66,9 @@
           </td>
           <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.username}}
+          </td>
+          <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
+            {{u?.type_name}}
           </td>
           <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.date | dates }}
