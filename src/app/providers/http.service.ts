@@ -72,9 +72,10 @@ export class HttpService {
     return this.http.get(this.general.globalUrl + link, { headers: headers })
   }
 
-  uploadImages(fileToUpload: File, url) {
+  uploadImages(fileToUpload: File, url, data:any) {
     const formData = new FormData();
-    formData.append('images', fileToUpload);
+    formData.append('videos', fileToUpload);
+    formData.append('params', data);
     let headers = {
       'Authorization': 'Bearer ' + GlobaldataService.loginToken,
     };

@@ -22,16 +22,30 @@
             {{(i+1) +') '+ a?.name }}
             <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
           </ion-label>
-          <ng-container *ngIf="a?.url == ''">
-            <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
+
+          <ng-container *ngIf="typeId != '2'">
+            <ng-container *ngIf="a?.url == ''">
+              <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
+            </ng-container>
+  
+            <ng-container *ngIf="a?.url != ''">
+              <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
+            </ng-container>
+  
+            <ng-container *ngIf="a?.url != ''">
+              <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
+            </ng-container>
           </ng-container>
 
-          <ng-container *ngIf="a?.url != ''">
-            <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
-          </ng-container>
+          <ng-container *ngIf="typeId == '2'">
+            <ng-container>
+              <ion-button slot="end" size="small" fill="outline" (click)="uploadScreenVideo(i)">Upload Video</ion-button>
+            </ng-container>
+  
+            <ng-container *ngIf="a?.url != ''">
+              <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
+            </ng-container>
 
-          <ng-container *ngIf="a?.url != ''">
-            <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
           </ng-container>
 
         </ion-item>
@@ -114,4 +128,7 @@
     <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="true" [relationId]="null"></app-form>
   </ng-container>
 
+
+  <input type="file" #fileInput (change)="uploadFileWeb($event)" hidden="true" accept="video/mp4,video/x-m4v,video/*"
+    style="visibility: hidden;" />
 </ion-content>

@@ -41,6 +41,8 @@ export class CameraService {
       headers: { Authorization: 'Bearer ' + GlobaldataService.loginToken },
     };
 
+    console.log(options)
+
     return new Observable(result => {
       // Start the official upload
       fileTransfer.upload(path, this.general.globalVidUrl + url, options).then((data) => {

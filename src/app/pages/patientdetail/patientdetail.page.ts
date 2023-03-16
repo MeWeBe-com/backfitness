@@ -129,6 +129,8 @@ export class PatientdetailPage implements OnInit {
     }
   ];
 
+  screenTypeList: any = [];
+
   age: string = "";
   clientForm: FormGroup;
   submitted: boolean = false;
@@ -159,6 +161,7 @@ export class PatientdetailPage implements OnInit {
     this.user = GlobaldataService.userObject;
     this.pltfrm = Capacitor.getPlatform();
     this.getCompanies();
+    this.getScreeningTypeList();
     this.getClientList();
   }
 
@@ -168,6 +171,41 @@ export class PatientdetailPage implements OnInit {
 
   segmentChanged(e) {
     this.segmentValue = e.detail.value;
+  }
+
+  getScreeningTypeList(){
+    this.http.get('GetTypes', false).subscribe((res:any)=>{
+      if(res.status == true){
+        this.screenTypeList = res.data.options;
+      }
+    }, (e)=>{
+      console.log(e)
+    })
+  }
+
+  async selectScreeningType() {
+    const picker = await this.pickerCtrl.create({
+      columns: [
+        {
+          name: 'screeningType',
+          options: this.screenTypeList,
+        }
+      ],
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+        },
+        {
+          text: 'Confirm',
+          handler: (value) => {
+            this.general.goToPage(`tabs/videolist/${value.screeningType.value}`);
+          },
+        },
+      ],
+    });
+
+    await picker.present();
   }
 
   initClientForm() {
@@ -294,7 +332,6 @@ export class PatientdetailPage implements OnInit {
   }
 
   onSubmit() {
-    console.log(this.clientForm.value)
     this.submitted = true;
     if (this.clientForm.invalid || (this.clientForm.value.gdpr == false) || (this.user.role == 'Master User' && this.clientForm.value.company_id == '')) {
       this.general.presentToast('Please fill form correctly');
@@ -310,7 +347,8 @@ export class PatientdetailPage implements OnInit {
         if (res.data.users.email_exist == true) {
           this.allowExists();
         } else {
-          this.general.goToPage('tabs/videolist');
+          //this.general.goToPage('tabs/videolist');
+          this.selectScreeningType();
         }
       } else {
         this.general.presentAlert('Alert!', res.message)
@@ -336,7 +374,8 @@ export class PatientdetailPage implements OnInit {
           text: 'OK',
           role: 'confirm',
           handler: () => {
-            this.general.goToPage('tabs/videolist');
+            //this.general.goToPage('tabs/videolist');
+            this.selectScreeningType();
           }
         }
       ]
@@ -388,7 +427,8 @@ export class PatientdetailPage implements OnInit {
 
   selectClient(c) {
     GlobaldataService.patientData = c;
-    this.general.goToPage('tabs/videolist');
+    this.selectScreeningType();
+    //this.general.goToPage('tabs/videolist');
   }
 
   async deleteClient(id) {

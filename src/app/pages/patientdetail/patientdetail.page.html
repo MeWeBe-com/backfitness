@@ -104,11 +104,18 @@
           bindLabel="name" bindValue="id" [multiple]="true" [closeOnSelect]="false" placeholder="Challenge"
           [searchable]="false" formControlName="challenges">
 
-          <ng-template ng-multi-label-tmp let-item="item" let-index="index" let-item$="item$">
-            <span style="display:block;">{{item$.name}}</span>
+          <ng-template ng-multi-label-tmp let-items="items">
+            <div class="d-flex" *ngFor="let item of (items ? items.slice(0,4): [])">
+              <span>
+                {{ item.name }},&nbsp;
+              </span>
+            </div>
+            <div *ngIf="items.length > 4">
+              <span>{{items.length - 4}} more...</span>
+            </div>
           </ng-template>
-          <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
 
+          <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
             <div class="d-flex"
               [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
               <div style="width: 80%;">{{item.name}}</div>
@@ -116,7 +123,6 @@
                 <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
               </div>
             </div>
-
           </ng-template>
         </ng-select>
         <ion-note slot="error" [ngClass]="pltfrm == 'ios' ? 'error-note-ios' : 'error-note-md'" color="danger"
@@ -151,9 +157,11 @@
       </ng-container>
 
       <ion-item lines="none" style="margin-top: 10px;">
-        <ion-label class="ion-text-wrap" style="font-size: 11px;">By ticking this box you agree to our standard terms and conditions and GDPR compliance.</ion-label>
+        <ion-label class="ion-text-wrap" style="font-size: 11px;">By ticking this box you agree to our standard terms
+          and conditions and GDPR compliance.</ion-label>
         <ion-checkbox slot="start" formControlName="gdpr"></ion-checkbox>
-        <ion-note slot="error" style="display: block;" color="danger" *ngIf="submitted && clientForm.value.gdpr == false">GDPR terms are required*</ion-note>
+        <ion-note slot="error" style="display: block;" color="danger"
+          *ngIf="submitted && clientForm.value.gdpr == false">GDPR terms are required*</ion-note>
       </ion-item>
 
       <div class="ion-padding-vertical">

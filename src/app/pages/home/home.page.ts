@@ -65,6 +65,7 @@ export class HomePage implements OnInit {
 
   ngOnInit() {
     this.events.receiveLogin().subscribe((res: any) => {
+      console.log(res)
       GlobaldataService.userObject = res;
       this.user = res;
       this.getAppData();
@@ -89,11 +90,11 @@ export class HomePage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.getAppData();
     this.type = 'sensor';
     this.isLeaving = false;
     this.user = GlobaldataService.userObject;
     this.canvasCamInit();
-    this.getAppData();
     await this.crash.setContext('Home');
   }
 

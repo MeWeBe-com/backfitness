@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, NgZone, ElementRef } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 import { IonicNativePluginExample } from 'src/app/plugins/IonicNativePluginExample';
 import { CameraService } from 'src/app/providers/camera.service';
@@ -6,6 +6,7 @@ import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-videolist',
@@ -14,6 +15,8 @@ import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 })
 export class VideolistPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
+  @ViewChild('fileInput', { static: false }) fileInput: ElementRef;
+
   patientData: any;
   userData: any;
   videosList = [];
@@ -31,16 +34,24 @@ export class VideolistPage implements OnInit {
 
   sessionId: any = '';
   relationId: any = '';
+  typeId:any = '';
+  videoIndexForVirtual:any = null;
 
   constructor(
     public camera: CameraService,
     public general: GeneralService,
     public http: HttpService,
     public zone: NgZone,
+    private aRoute: ActivatedRoute,
     public crash: CrashlyticsService
   ) { }
 
   ngOnInit() {
+    this.aRoute.params.subscribe((params: any) => {
+      if (params.id) {
+        this.getVideoList(GlobaldataService.patientData.company_id, params.id);
+      }
+    });
   }
 
   async ionViewWillEnter() {
@@ -50,7 +61,7 @@ export class VideolistPage implements OnInit {
     this.userData = GlobaldataService.userObject;
     //this.sessionId = GlobaldataService.sessionId;
     this.patientData = GlobaldataService.patientData;
-    this.getVideoList(GlobaldataService.patientData.company_id);
+    //this.getVideoList(GlobaldataService.patientData.company_id);
     //this.getFormData();
     await this.connectionManager();
   }
@@ -76,11 +87,12 @@ export class VideolistPage implements OnInit {
     this.relationId = '';
   }
 
-  getVideoList(id) {
-    this.http.get(`GetSessionVideos/${id}`, false).subscribe((res: any) => {
+  getVideoList(id, typeId) {
+    this.http.get(`GetSessionVideos/${id}/${typeId}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.videosList = res.data.videos;
         this.sessionId = res.data.session_id;
+        this.typeId = res.data.type_id;
       }else{
         this.general.presentToast(res.data.message);
         this.general.goBack();
@@ -99,6 +111,42 @@ export class VideolistPage implements OnInit {
   async recVid(i) {
     this.isOpenIndex = i;
     this.isOpen = true;
+  }
+
+  uploadScreenVideo(i){
+    this.videoIndexForVirtual = i;
+    this.fileInput.nativeElement.click();
+  }
+
+  uploadFileWeb = async (e) => {
+    if (e.target.files.length > 0) {
+      await this.general.presentLoading();
+
+      let data = {
+        client_id: this.patientData.id,
+        screen_id: this.videosList[this.videoIndexForVirtual].id,
+        deviceData: JSON.stringify(this.videosList[this.videoIndexForVirtual].deviceData),
+        session_id: this.sessionId,
+        relation_id: this.relationId,
+        video_detail_id: this.videosList[this.videoIndexForVirtual].video_detail_id,
+        recording_type: GlobaldataService.detectionType
+      };
+
+
+      this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
+        await this.general.stopLoading();
+        console.log(res)
+        if (res.status == true) {
+          
+        } else {
+          this.general.presentToast(res.data.message);
+        }
+      },
+      async (e)=>{
+        await this.general.stopLoading();
+        console.log(e)
+      })
+    }
   }
 
   timesUp(event) {
