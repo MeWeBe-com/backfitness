@@ -1,12 +1,12 @@
-import { Component, OnInit, ViewChild, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, NgZone, ElementRef } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 import { IonicNativePluginExample } from 'src/app/plugins/IonicNativePluginExample';
 import { CameraService } from 'src/app/providers/camera.service';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
-import { ActivatedRoute } from '@angular/router';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-editvideolist',
@@ -14,14 +14,15 @@ import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
   styleUrls: ['./editvideolist.page.scss'],
 })
 export class EditvideolistPage implements OnInit {
-
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
+  @ViewChild('fileInput', { static: false }) fileInput: ElementRef;
+
   patientData: any;
   userData: any;
   videosList = [];
 
   isOpen: boolean = false;
-  isOpenIndex:number = 0;
+  isOpenIndex: number = 0;
 
   showForm: boolean = false;
   formData: any;
@@ -34,6 +35,9 @@ export class EditvideolistPage implements OnInit {
   sessionId: any = '';
   relationId: any = '';
   detectionType: any = '';
+  typeId: any = '';
+  videoIndexForVirtual: any = null;
+  bodyPainParts: any = [];
 
   constructor(
     private aRoute: ActivatedRoute,
@@ -81,6 +85,8 @@ export class EditvideolistPage implements OnInit {
         this.sessionId = res.data.session_id;
         this.relationId = res.data.relation_id;
         this.videosList = res.data.videos;
+        this.typeId = res.data.type_id;
+        this.bodyPainParts = res.data.pain_parts;
         this.detectionType = res.data.recording_type;
         this.formData = res.data.formData;
         this.showForm = true;
@@ -98,6 +104,48 @@ export class EditvideolistPage implements OnInit {
   async recVid(i) {
     this.isOpenIndex = i;
     this.isOpen = true;
+  }
+
+  uploadScreenVideo(i) {
+    this.videoIndexForVirtual = i;
+    this.fileInput.nativeElement.click();
+  }
+
+  uploadFileWeb = async (e) => {
+    if (e.target.files.length > 0) {
+      await this.general.presentLoading();
+      let data = {
+        client_id: this.patientData.id,
+        screen_id: this.videosList[this.videoIndexForVirtual].id,
+        deviceData: JSON.stringify(this.videosList[this.videoIndexForVirtual].deviceData),
+        session_id: this.sessionId,
+        relation_id: this.relationId,
+        video_detail_id: this.videosList[this.videoIndexForVirtual].video_detail_id,
+        recording_type: GlobaldataService.detectionType,
+        type_id: this.typeId
+      };
+      this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
+        await this.general.stopLoading();
+        console.log(res)
+        if (res.status == true) {
+          this.videosList[this.videoIndexForVirtual].filter_data = res.data.filter_data;
+          this.videosList[this.videoIndexForVirtual].pose_data = res.data.pose_data;
+          this.videosList[this.videoIndexForVirtual].label = res.data.label;
+          this.relationId = res.data.relation_id;
+          this.videosList[this.videoIndexForVirtual].url = res.data.video_link;
+          this.videosList[this.videoIndexForVirtual].video_poster = res.data.video_poster;
+          this.videosList[this.videoIndexForVirtual].video_detail_id = res.data.video_detail_id;
+          this.videosList[this.videoIndexForVirtual].recording_type = res.data.recording_type;
+          this.showForm = true;
+        } else {
+          this.general.presentToast(res.data.message);
+        }
+      },
+        async (e) => {
+          await this.general.stopLoading();
+          console.log(e)
+        })
+    }
   }
 
   timesUp(event) {
@@ -138,10 +186,10 @@ export class EditvideolistPage implements OnInit {
       session_id: this.sessionId,
       relation_id: this.relationId,
       video_detail_id: this.videosList[i].video_detail_id,
-      recording_type: this.detectionType
+      recording_type: GlobaldataService.detectionType,
+      type_id: this.typeId
     };
-
-    this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), data).subscribe(async (res: any) => {
+    this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), JSON.stringify(data)).subscribe(async (res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
         this.videosList[i].filter_data = res.data.filter_data;
@@ -172,7 +220,7 @@ export class EditvideolistPage implements OnInit {
   addListeners() {
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
       this.zone.run(() => {
-        if(GlobaldataService.listenerPage == 'editvideo'){
+        if (GlobaldataService.listenerPage == 'editvideo') {
           this.deviceData.push(message);
           this.videosList[this.isOpenIndex].deviceData.push(message);
         }
@@ -205,7 +253,8 @@ export class EditvideolistPage implements OnInit {
       formData: $event,
       client_id: this.patientData.id,
       session_id: this.sessionId,
-      relation_id: this.relationId
+      relation_id: this.relationId,
+      pain_parts: this.bodyPainParts
     };
 
     let v = this.videosList.filter(e => e.url == '')
@@ -265,5 +314,8 @@ export class EditvideolistPage implements OnInit {
     })
   }
 
+  onBodyPartSelection(e){
+    this.bodyPainParts = e;
+  }
 
 }

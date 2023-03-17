@@ -120,6 +120,10 @@
     </ng-template>
   </ion-popover>
 
+  <ng-container *ngIf="typeId != '2'">
+    <app-humanbody (onPartSelection)="onBodyPartSelection($event)"></app-humanbody>
+  </ng-container>
+
   <ng-container *ngIf="showForm && (userData?.role != 'Master User')">
     <ion-button expand="block" type="submit" (click)="SaveCompanyVideoData()">Submit</ion-button>
   </ng-container>
@@ -127,6 +131,9 @@
   <ng-container *ngIf="showForm && (userData?.role == 'Master User')">
     <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="true" [relationId]="null"></app-form>
   </ng-container>
+
+
+  
 
 
   <input type="file" #fileInput (change)="uploadFileWeb($event)" hidden="true" accept="video/mp4,video/x-m4v,video/*"

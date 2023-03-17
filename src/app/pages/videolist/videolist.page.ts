@@ -36,6 +36,7 @@ export class VideolistPage implements OnInit {
   relationId: any = '';
   typeId: any = '';
   videoIndexForVirtual: any = null;
+  bodyPainParts: any = [];
 
   constructor(
     public camera: CameraService,
@@ -128,7 +129,7 @@ export class VideolistPage implements OnInit {
         recording_type: GlobaldataService.detectionType,
         type_id: this.typeId
       };
-      this.http.uploadImages(e.target.files[0], 'UploadVideoWithPoseDummy', JSON.stringify(data)).subscribe(async (res: any) => {
+      this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
         await this.general.stopLoading();
         console.log(res)
         if (res.status == true) {
@@ -183,7 +184,6 @@ export class VideolistPage implements OnInit {
   }
 
   uploadVid(path, i) {
-
     let data = {
       client_id: this.patientData.id,
       screen_id: this.videosList[i].id,
@@ -194,8 +194,7 @@ export class VideolistPage implements OnInit {
       recording_type: GlobaldataService.detectionType,
       type_id: this.typeId
     };
-
-    this.camera.uploadVideo(path, 'UploadVideoWithPoseDummy', path.split('/').pop(), JSON.stringify(data)).subscribe(async (res: any) => {
+    this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), JSON.stringify(data)).subscribe(async (res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
         this.videosList[i].filter_data = res.data.filter_data;
@@ -259,7 +258,8 @@ export class VideolistPage implements OnInit {
       formData: $event,
       client_id: this.patientData.id,
       session_id: this.sessionId,
-      relation_id: this.relationId
+      relation_id: this.relationId,
+      pain_parts: this.bodyPainParts
     };
 
     let v = this.videosList.filter(e => e.url == '')
@@ -317,6 +317,10 @@ export class VideolistPage implements OnInit {
       responderSpeed: '',
       notes: ''
     })
+  }
+
+  onBodyPartSelection(e){
+    this.bodyPainParts = e;
   }
 
 }

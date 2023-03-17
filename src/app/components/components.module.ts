@@ -14,6 +14,7 @@ import { ChartComponent } from "./chart/chart.component";
 import { HistoryChartComponent } from "./history-chart/history-chart.component";
 
 import { PoseChartComponent } from "./pose-chart/pose-chart.component";
+import { HumanbodyComponent } from "./humanbody/humanbody.component";
 
 import { DatesPipe } from 'src/app/pipes/dates.pipe';
 import { TimesPipe } from 'src/app/pipes/times.pipe';
@@ -25,6 +26,7 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     ChartComponent,
     HistoryChartComponent,
     PoseChartComponent,
+    HumanbodyComponent,
     DatesPipe,
     TimesPipe
   ],
@@ -43,6 +45,7 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     ChartComponent,
     HistoryChartComponent,
     PoseChartComponent,
+    HumanbodyComponent,
     DatesPipe,
     TimesPipe
   ]
