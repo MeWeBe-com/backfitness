@@ -34,8 +34,8 @@ export class VideolistPage implements OnInit {
 
   sessionId: any = '';
   relationId: any = '';
-  typeId:any = '';
-  videoIndexForVirtual:any = null;
+  typeId: any = '';
+  videoIndexForVirtual: any = null;
 
   constructor(
     public camera: CameraService,
@@ -55,14 +55,11 @@ export class VideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.crash.setContext('Screening Page');
     GlobaldataService.listenerPage = 'videolist';
     this.clearVars();
     this.userData = GlobaldataService.userObject;
-    //this.sessionId = GlobaldataService.sessionId;
     this.patientData = GlobaldataService.patientData;
-    //this.getVideoList(GlobaldataService.patientData.company_id);
-    //this.getFormData();
+    await this.crash.setContext('Screening Page');
     await this.connectionManager();
   }
 
@@ -93,7 +90,7 @@ export class VideolistPage implements OnInit {
         this.videosList = res.data.videos;
         this.sessionId = res.data.session_id;
         this.typeId = res.data.type_id;
-      }else{
+      } else {
         this.general.presentToast(res.data.message);
         this.general.goBack();
       }
@@ -113,7 +110,7 @@ export class VideolistPage implements OnInit {
     this.isOpen = true;
   }
 
-  uploadScreenVideo(i){
+  uploadScreenVideo(i) {
     this.videoIndexForVirtual = i;
     this.fileInput.nativeElement.click();
   }
@@ -121,7 +118,6 @@ export class VideolistPage implements OnInit {
   uploadFileWeb = async (e) => {
     if (e.target.files.length > 0) {
       await this.general.presentLoading();
-
       let data = {
         client_id: this.patientData.id,
         screen_id: this.videosList[this.videoIndexForVirtual].id,
@@ -129,23 +125,30 @@ export class VideolistPage implements OnInit {
         session_id: this.sessionId,
         relation_id: this.relationId,
         video_detail_id: this.videosList[this.videoIndexForVirtual].video_detail_id,
-        recording_type: GlobaldataService.detectionType
+        recording_type: GlobaldataService.detectionType,
+        type_id: this.typeId
       };
-
-
-      this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
+      this.http.uploadImages(e.target.files[0], 'UploadVideoWithPoseDummy', JSON.stringify(data)).subscribe(async (res: any) => {
         await this.general.stopLoading();
         console.log(res)
         if (res.status == true) {
-          
+          this.videosList[this.videoIndexForVirtual].filter_data = res.data.filter_data;
+          this.videosList[this.videoIndexForVirtual].pose_data = res.data.pose_data;
+          this.videosList[this.videoIndexForVirtual].label = res.data.label;
+          this.relationId = res.data.relation_id;
+          this.videosList[this.videoIndexForVirtual].url = res.data.video_link;
+          this.videosList[this.videoIndexForVirtual].video_poster = res.data.video_poster;
+          this.videosList[this.videoIndexForVirtual].video_detail_id = res.data.video_detail_id;
+          this.videosList[this.videoIndexForVirtual].recording_type = res.data.recording_type;
+          this.showForm = true;
         } else {
           this.general.presentToast(res.data.message);
         }
       },
-      async (e)=>{
-        await this.general.stopLoading();
-        console.log(e)
-      })
+        async (e) => {
+          await this.general.stopLoading();
+          console.log(e)
+        })
     }
   }
 
@@ -188,11 +191,11 @@ export class VideolistPage implements OnInit {
       session_id: this.sessionId,
       relation_id: this.relationId,
       video_detail_id: this.videosList[i].video_detail_id,
-      recording_type: GlobaldataService.detectionType
+      recording_type: GlobaldataService.detectionType,
+      type_id: this.typeId
     };
 
-    //this.camera.uploadVideo(path, 'UploadVideo', path.split('/').pop(), data).subscribe(async (res: any) => {
-    this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), data).subscribe(async (res: any) => {
+    this.camera.uploadVideo(path, 'UploadVideoWithPoseDummy', path.split('/').pop(), JSON.stringify(data)).subscribe(async (res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
         this.videosList[i].filter_data = res.data.filter_data;
@@ -223,7 +226,7 @@ export class VideolistPage implements OnInit {
   addListeners() {
     IonicNativePluginExample.addListener('DEVICE_PLOT_DATA', ({ message }) => {
       this.zone.run(() => {
-        if(GlobaldataService.listenerPage == 'videolist'){
+        if (GlobaldataService.listenerPage == 'videolist') {
           this.deviceData.push(message);
           this.videosList[this.isOpenIndex].deviceData.push(message);
         }

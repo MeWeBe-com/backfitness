@@ -77,12 +77,13 @@ export class HistoryPage implements OnInit {
   sortList(type) {
     if (type == 'name') {
       this.list = this.list.sort((a, b) => (a.fullname > b.fullname) ? 1 : ((b.fullname > a.fullname) ? -1 : 0))
-    }
-    else if (type == 'date') {
+    } else if (type == 'date') {
       this.list = this.list.sort((a, b) => (new Date(a.date) > new Date(b.date)) ? 1 : ((new Date(b.date) > new Date(a.date)) ? -1 : 0))     
     } else if (type == 'ids') {
       this.list = this.list.sort((a, b) => parseInt(a.client_id) - parseInt(b.client_id));
-    }
+    } else if (type == 'type') {
+      this.list = this.list.sort((a, b) => (a.type_name > b.type_name) ? 1 : ((b.type_name > a.type_name) ? -1 : 0))
+    } 
   }
 
   async deleteClientHistory(id) {

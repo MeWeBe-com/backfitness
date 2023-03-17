@@ -37,11 +37,9 @@ export class CameraService {
       fileKey: "videos",
       fileName: fileType,
       chunkedMode: false,
-      params: data,
+      params: { user_data: data },
       headers: { Authorization: 'Bearer ' + GlobaldataService.loginToken },
     };
-
-    console.log(options)
 
     return new Observable(result => {
       // Start the official upload
