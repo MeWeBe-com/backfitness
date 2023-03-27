@@ -16,6 +16,8 @@ export class PatientdetailPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
 
   segmentValue: string = 'new';
+  isModalOpen: boolean = false;
+
   ageList = [
     {
       name: '5-15',
@@ -51,98 +53,57 @@ export class PatientdetailPage implements OnInit {
     },
   ];
 
-  workList = [
-    {
-      id: 1,
-      name: 'Workplace'
-    },
-    {
-      id: 2,
-      name: 'Healthcare'
-    },
-    {
-      id: 3,
-      name: 'Sport'
-    },
-    {
-      id: 4,
-      name: 'Fitness & wellbeing'
-    },
-    {
-      id: 5,
-      name: 'Forces'
-    },
-    {
-      id: 6,
-      name: 'Insurance'
-    },
-    {
-      id: 7,
-      name: 'Education'
-    },
-    {
-      id: 8,
-      name: 'Public'
-    },
-    {
-      id: 9,
-      name: 'Security'
-    },
-    {
-      id: 10,
-      name: 'other'
-    }
-  ];
-
-  challengeList = [
-    {
-      id: 1,
-      name: 'Fall'
-    },
-    {
-      id: 2,
-      name: 'Stroke'
-    },
-    {
-      id: 3,
-      name: 'Osteoarthritis'
-    },
-    {
-      id: 4,
-      name: "Parkinson's"
-    },
-    {
-      id: 5,
-      name: 'Performance'
-    },
-    {
-      id: 6,
-      name: 'Backpain'
-    },
-    {
-      id: 7,
-      name: 'Lower pain'
-    },
-    {
-      id: 8,
-      name: 'upper pain'
-    }
-  ];
-
+  workList: any = [];
+  challengeList: any = [];
   screenTypeList: any = [];
+
+  redFlag: any = [
+    {
+      name: 'Yes',
+      value: 'yes'
+    },
+    {
+      name: 'No',
+      value: 'no'
+    }
+  ];
+
+  yellowFlag: any = [
+    {
+      name: 'Yes',
+      value: 'yes'
+    },
+    {
+      name: 'No',
+      value: 'no'
+    }
+  ];
+
+  caudaEquina: any = [
+    {
+      name: 'Yes',
+      value: 'yes'
+    },
+    {
+      name: 'No',
+      value: 'no'
+    }
+  ];
 
   age: string = "";
   clientForm: FormGroup;
   submitted: boolean = false;
 
   companies = [];
-
   list = [];
   list2 = [];
 
   pltfrm: string;
-
   user: any;
+
+  selectedMotionScale: any;
+  selectedScreeningType: any;
+
   constructor(
     public general: GeneralService,
     private pickerCtrl: PickerController,
@@ -160,6 +121,7 @@ export class PatientdetailPage implements OnInit {
     this.crash.setContext('Add Patient Page')
     this.user = GlobaldataService.userObject;
     this.pltfrm = Capacitor.getPlatform();
+    this.getFormFields();
     this.getCompanies();
     this.getScreeningTypeList();
     this.getClientList();
@@ -173,39 +135,14 @@ export class PatientdetailPage implements OnInit {
     this.segmentValue = e.detail.value;
   }
 
-  getScreeningTypeList(){
-    this.http.get('GetTypes', false).subscribe((res:any)=>{
-      if(res.status == true){
+  getScreeningTypeList() {
+    this.http.get('GetTypes', false).subscribe((res: any) => {
+      if (res.status == true) {
         this.screenTypeList = res.data.options;
       }
-    }, (e)=>{
+    }, (e) => {
       console.log(e)
     })
-  }
-
-  async selectScreeningType() {
-    const picker = await this.pickerCtrl.create({
-      columns: [
-        {
-          name: 'screeningType',
-          options: this.screenTypeList,
-        }
-      ],
-      buttons: [
-        {
-          text: 'Cancel',
-          role: 'cancel',
-        },
-        {
-          text: 'Confirm',
-          handler: (value) => {
-            this.general.goToPage(`tabs/videolist/${value.screeningType.value}`);
-          },
-        },
-      ],
-    });
-
-    await picker.present();
   }
 
   initClientForm() {
@@ -217,6 +154,10 @@ export class PatientdetailPage implements OnInit {
       height: ['', Validators.required],
       work_status: ['', Validators.required],
       challenges: ['', Validators.required],
+      functional_challenge: ['', Validators.required],
+      client_red_flag: ['', Validators.required],
+      client_yellow_flag: ['', Validators.required],
+      client_cauda_flag: ['', Validators.required],
       company_id: [''],
       gdpr: [false, Validators.required]
     })
@@ -224,6 +165,21 @@ export class PatientdetailPage implements OnInit {
 
   get getControl() {
     return this.clientForm.controls;
+  }
+
+  getFormFields() {
+    this.http.get('GetFormFields', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.workList = res.data.worklist;
+        this.challengeList = res.data.challengeList;
+      }
+    }, (e) => {
+      console.log(e)
+    })
+  }
+
+  pinFormatter(value: number) {
+    return `${value}%`;
   }
 
   async openPicker() {
@@ -347,8 +303,7 @@ export class PatientdetailPage implements OnInit {
         if (res.data.users.email_exist == true) {
           this.allowExists();
         } else {
-          //this.general.goToPage('tabs/videolist');
-          this.selectScreeningType();
+          this.isModalOpen = true;
         }
       } else {
         this.general.presentAlert('Alert!', res.message)
@@ -365,17 +320,13 @@ export class PatientdetailPage implements OnInit {
       buttons: [
         {
           text: 'Cancel',
-          role: 'cancel',
-          handler: () => {
-
-          }
+          role: 'cancel'
         },
         {
           text: 'OK',
           role: 'confirm',
           handler: () => {
-            //this.general.goToPage('tabs/videolist');
-            this.selectScreeningType();
+            this.isModalOpen = true;
           }
         }
       ]
@@ -427,8 +378,26 @@ export class PatientdetailPage implements OnInit {
 
   selectClient(c) {
     GlobaldataService.patientData = c;
-    this.selectScreeningType();
-    //this.general.goToPage('tabs/videolist');
+    this.isModalOpen = true;
+  }
+
+  motionScaleChange(e) {
+    this.selectedMotionScale = e.detail.value;
+  }
+
+  selectScreenType(e){
+    this.selectedScreeningType = e.value;
+  }
+
+  submitScreenType() {    
+    if(this.selectedScreeningType == undefined || this.selectedMotionScale == undefined){
+      this.general.presentToast('Please select all options!')
+      return
+    }
+    this.isModalOpen = false;
+    setTimeout(()=>{
+      this.general.goToPage(`tabs/videolist/${this.selectedScreeningType}/${this.selectedMotionScale}`);
+    })
   }
 
   async deleteClient(id) {

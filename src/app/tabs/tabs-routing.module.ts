@@ -20,11 +20,15 @@ const routes: Routes = [
         loadChildren: () => import('../pages/history/history.module').then(m => m.HistoryPageModule)
       },
       {
+        path: 'profile',
+        loadChildren: () => import('../pages/profile/profile.module').then(m => m.ProfilePageModule)
+      },
+      {
         path: 'historydetails/:id',
         loadChildren: () => import('../pages/historydetails/historydetails.module').then(m => m.HistorydetailsPageModule)
       },
       {
-        path: 'videolist/:id',
+        path: 'videolist/:id/:motionScale',
         loadChildren: () => import('../pages/videolist/videolist.module').then(m => m.VideolistPageModule)
       },
       {

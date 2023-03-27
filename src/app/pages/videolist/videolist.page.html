@@ -13,94 +13,97 @@
     {{patientData?.name}}
   </p>
 
-  <ng-container>
-    <ng-container *ngFor="let a of videosList; let i = index;">
-      <ion-card mode="ios">
+  <ng-container *ngIf="typeId == '3'">
+    <app-humanbody (onPartSelection)="onBodyPartSelection($event)"></app-humanbody>
+  </ng-container>
 
-        <ion-item lines="none">
-          <ion-label color="primary" class="ion-text-wrap">
-            {{(i+1) +') '+ a?.name }}
-            <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
-          </ion-label>
 
-          <ng-container *ngIf="typeId != '2'">
-            <ng-container *ngIf="a?.url == ''">
-              <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
-            </ng-container>
-  
-            <ng-container *ngIf="a?.url != ''">
-              <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
-            </ng-container>
-  
-            <ng-container *ngIf="a?.url != ''">
-              <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
-            </ng-container>
+  <ng-container *ngFor="let a of videosList; let i = index;">
+    <ion-card mode="ios">
+
+      <ion-item lines="none">
+        <ion-label color="primary" class="ion-text-wrap">
+          {{(i+1) +') '+ a?.name }}
+          <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
+        </ion-label>
+
+        <ng-container *ngIf="typeId != '2'">
+          <ng-container *ngIf="a?.url == ''">
+            <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
           </ng-container>
 
-          <ng-container *ngIf="typeId == '2'">
-            <ng-container>
-              <ion-button slot="end" size="small" fill="outline" (click)="uploadScreenVideo(i)">Upload Video</ion-button>
-            </ng-container>
-  
-            <ng-container *ngIf="a?.url != ''">
-              <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
-            </ng-container>
-
+          <ng-container *ngIf="a?.url != ''">
+            <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
           </ng-container>
 
-        </ion-item>
+          <ng-container *ngIf="a?.url != ''">
+            <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
+          </ng-container>
+        </ng-container>
 
-        <div *ngIf="a?.url != ''" class="ion-padding-vertical">
-          <app-videoplayer [options]="{
+        <ng-container *ngIf="typeId == '2'">
+          <ng-container>
+            <ion-button slot="end" size="small" fill="outline" (click)="uploadScreenVideo(i)">Upload Video</ion-button>
+          </ng-container>
+
+          <ng-container *ngIf="a?.url != ''">
+            <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
+          </ng-container>
+
+        </ng-container>
+
+      </ion-item>
+
+      <div *ngIf="a?.url != ''" class="ion-padding-vertical">
+        <app-videoplayer [options]="{
             fluid: true,
             autoplay: false,
             poster: a?.video_poster,
             sources: [{ src: a?.url, type: 'video/mp4' }]}">
-          </app-videoplayer>
-        </div>
+        </app-videoplayer>
+      </div>
 
-        <div style="display: block;"
-          *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
-          <div><b>Pose Augmentation Chart</b></div>
-          <!-- <app-chart [chartData]="a?.pose_data"></app-chart> -->
-          <app-pose-chart [chartData]="a?.pose_data" ></app-pose-chart>
-        </div>
+      <div style="display: block;"
+        *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
+        <div><b>Pose Augmentation Chart</b></div>
+        <!-- <app-chart [chartData]="a?.pose_data"></app-chart> -->
+        <app-pose-chart [chartData]="a?.pose_data"></app-pose-chart>
+      </div>
 
-        <div style="display: block;"
-          *ngIf="a?.url != '' && (a?.recording_type == 'sensor' || a?.recording_type == 'both')">
-          <ng-container *ngIf="a?.filter_data.length == 0">
-            <ion-text class="ion-padding-start">No Chart Data</ion-text>
-          </ng-container>
-          <ng-container *ngIf="a?.filter_data.length != 0">
-            <div><b>Sensor Chart</b></div>
-            <app-chart [chartData]="a?.filter_data"></app-chart>
-          </ng-container>
-        </div>
+      <div style="display: block;"
+        *ngIf="a?.url != '' && (a?.recording_type == 'sensor' || a?.recording_type == 'both')">
+        <ng-container *ngIf="a?.filter_data.length == 0">
+          <ion-text class="ion-padding-start">No Chart Data</ion-text>
+        </ng-container>
+        <ng-container *ngIf="a?.filter_data.length != 0">
+          <div><b>Sensor Chart</b></div>
+          <app-chart [chartData]="a?.filter_data"></app-chart>
+        </ng-container>
+      </div>
 
-        <div *ngIf="a?.url != ''">
+      <div *ngIf="a?.url != ''">
 
-          <ion-list mode="ios">
-            <ion-radio-group (ionChange)="selectPain($event, i)">
-              <ion-list-header>
-                <ion-label>Is there any Pain / Discomfort / Restriction?</ion-label>
-              </ion-list-header>
+        <ion-list mode="ios">
+          <ion-radio-group (ionChange)="selectPain($event, i)">
+            <ion-list-header>
+              <ion-label>Is there any Pain / Discomfort / Restriction?</ion-label>
+            </ion-list-header>
 
-              <ion-item mode="md">
-                <ion-label>Yes</ion-label>
-                <ion-radio slot="end" value="true"></ion-radio>
-              </ion-item>
+            <ion-item mode="md">
+              <ion-label>Yes</ion-label>
+              <ion-radio slot="end" value="true"></ion-radio>
+            </ion-item>
 
-              <ion-item mode="md">
-                <ion-label>No</ion-label>
-                <ion-radio slot="end" value="false"></ion-radio>
-              </ion-item>
-            </ion-radio-group>
-          </ion-list>
+            <ion-item mode="md">
+              <ion-label>No</ion-label>
+              <ion-radio slot="end" value="false"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+        </ion-list>
 
-        </div>
+      </div>
 
-      </ion-card>
-    </ng-container>
+    </ion-card>
   </ng-container>
 
   <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" backdrop-dismiss="false">
@@ -120,8 +123,26 @@
     </ng-template>
   </ion-popover>
 
-  <ng-container *ngIf="typeId != '2'">
-    <app-humanbody (onPartSelection)="onBodyPartSelection($event)"></app-humanbody>
+  <ng-container *ngIf="showForm && typeId != '2'">
+    <div class="ion-padding">
+      <ion-item>
+        <ion-label position="stacked">Balance</ion-label>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
+          (ionChange)="balanceChange($event)"></ion-range>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Core</ion-label>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
+          (ionChange)="coreChange($event)"></ion-range>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Flexibility</ion-label>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
+          (ionChange)="flexChange($event)"></ion-range>
+      </ion-item>
+    </div>
   </ng-container>
 
   <ng-container *ngIf="showForm && (userData?.role != 'Master User')">
@@ -129,12 +150,9 @@
   </ng-container>
 
   <ng-container *ngIf="showForm && (userData?.role == 'Master User')">
-    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="true" [relationId]="null"></app-form>
+    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="true"
+      [relationId]="null"></app-form>
   </ng-container>
-
-
-  
-
 
   <input type="file" #fileInput (change)="uploadFileWeb($event)" hidden="true" accept="video/mp4,video/x-m4v,video/*"
     style="visibility: hidden;" />

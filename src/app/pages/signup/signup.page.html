@@ -33,7 +33,7 @@
           enterkeyhint="next"></ion-input>
       </ion-item>
 
-      <ion-item mode="md">
+      <!-- <ion-item mode="md">
         <ion-label position="floating">
           <div class="my-label">
             <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
@@ -45,6 +45,23 @@
         </ion-label>
         <ion-input type="text" placeholder="Business sector" formControlName="business_sector"
           enterkeyhint="next"></ion-input>
+      </ion-item> -->
+
+      <ion-item mode="md">
+        <ion-label position="floating">
+          <div class="my-label">
+            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Business Sector&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.business_sector.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-select interface="popover" placeholder="Business Sector" formControlName="business_sector">
+          <ng-container *ngFor="let bs of businessSectors">
+            <ion-select-option [value]="bs?.value">{{bs?.name}}</ion-select-option>
+          </ng-container>          
+        </ion-select>
       </ion-item>
 
       <ion-item mode="md">

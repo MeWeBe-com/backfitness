@@ -15,6 +15,56 @@ export class SignupPage implements OnInit {
   signupForm: FormGroup;
   submitted: boolean = false;
   loading: boolean = false;
+  businessSectors = [
+    {
+      name: 'Yoga instructor',
+      value: 'yoga_instructor'
+    },
+    {
+      name: 'Pilates instructor',
+      value: 'pilates_instructor'
+    },
+    {
+      name: 'Movement therapist',
+      value: 'movement_therapist'
+    },
+    {
+      name: 'Strength and conditioning specialist',
+      value: 'strength_and_conditioning_specialist'
+    },
+    {
+      name: 'Student',
+      value: 'student'
+    },
+    {
+      name: 'Data coordinator',
+      value: 'data_coordinator'
+    },
+    {
+      name: 'Physiotherapist / Physical Therapist',
+      value: 'physiotherapist_physical_therapist'
+    },
+    {
+      name: 'Physiotherapy Assistant / Physical Therapy Assistant',
+      value: 'physiotherapy_physical_therapy_assistant'
+    },
+    {
+      name: 'Carer',
+      value: 'carer'
+    },
+    {
+      name: 'Nurse',
+      value: 'nurse'
+    },
+    {
+      name: 'Wellness Coach',
+      value: 'wellness_coach'
+    },
+    {
+      name: 'Medical',
+      value: 'medical'
+    }
+  ];
 
   constructor(
     public general: GeneralService,

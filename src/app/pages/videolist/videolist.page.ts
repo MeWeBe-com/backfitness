@@ -35,8 +35,13 @@ export class VideolistPage implements OnInit {
   sessionId: any = '';
   relationId: any = '';
   typeId: any = '';
+  motionScale: any = '';
   videoIndexForVirtual: any = null;
   bodyPainParts: any = [];
+
+  balance: any = '';
+  core: any = '';
+  flex: any = ''
 
   constructor(
     public camera: CameraService,
@@ -50,6 +55,7 @@ export class VideolistPage implements OnInit {
   ngOnInit() {
     this.aRoute.params.subscribe((params: any) => {
       if (params.id) {
+        this.motionScale = params.motionScale;
         this.getVideoList(GlobaldataService.patientData.company_id, params.id);
       }
     });
@@ -120,6 +126,7 @@ export class VideolistPage implements OnInit {
     if (e.target.files.length > 0) {
       await this.general.presentLoading();
       let data = {
+        motion_scale: this.motionScale,
         client_id: this.patientData.id,
         screen_id: this.videosList[this.videoIndexForVirtual].id,
         deviceData: JSON.stringify(this.videosList[this.videoIndexForVirtual].deviceData),
@@ -131,7 +138,6 @@ export class VideolistPage implements OnInit {
       };
       this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
         await this.general.stopLoading();
-        console.log(res)
         if (res.status == true) {
           this.videosList[this.videoIndexForVirtual].filter_data = res.data.filter_data;
           this.videosList[this.videoIndexForVirtual].pose_data = res.data.pose_data;
@@ -185,6 +191,7 @@ export class VideolistPage implements OnInit {
 
   uploadVid(path, i) {
     let data = {
+      motion_scale: this.motionScale,
       client_id: this.patientData.id,
       screen_id: this.videosList[i].id,
       deviceData: JSON.stringify(this.videosList[i].deviceData),
@@ -319,7 +326,56 @@ export class VideolistPage implements OnInit {
     })
   }
 
-  onBodyPartSelection(e){
+  pinFormatter(value: number) {
+    return `${value}%`;
+  }
+
+  balanceChange(e) {
+    this.balance = e.detail.value;
+    let data = {
+      relation_id: this.relationId,
+      balance: e.detail.value,
+      core: this.core,
+      flexibility: this.flex,
+      pain_parts: this.bodyPainParts
+    }
+
+    this.http.post('UpdateBCFwithsession', data, false).subscribe((res: any) => {
+      console.log(res)
+    })
+  }
+
+  coreChange(e) {
+    this.core = e.detail.value;
+    let data = {
+      relation_id: this.relationId,
+      balance: this.balance,
+      core: e.detail.value,
+      flexibility: this.flex,
+      pain_parts: this.bodyPainParts
+    }
+
+    this.http.post('UpdateBCFwithsession', data, false).subscribe((res: any) => {
+      console.log(res)
+    })
+  }
+
+  flexChange(e) {
+    this.flex = e.detail.value
+    let data = {
+      relation_id: this.relationId,
+      balance: this.balance,
+      core: this.core,
+      flexibility: e.detail.value,
+      pain_parts: this.bodyPainParts
+    }
+
+    this.http.post('UpdateBCFwithsession', data, false).subscribe((res: any) => {
+      console.log(res)
+    })
+  }
+
+  onBodyPartSelection(e) {
     this.bodyPainParts = e;
   }
 
