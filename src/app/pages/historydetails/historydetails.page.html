@@ -25,12 +25,13 @@
         <ion-col size="8">Date: {{userDetail?.created_at | dates }}</ion-col>
         <ion-col size="4">Time: {{userDetail?.created_at | times }}</ion-col>
 
-        <ion-col size="8">Type: {{userDetail?.user?.type  }}</ion-col>
-        <ion-col size="4">Balance: {{userDetail?.user?.balance  }}</ion-col>
+        <ion-col size="8">Type: {{userDetail?.user?.type  }}</ion-col>        
+      </ion-row>
 
-        <ion-col size="8">Core: {{userDetail?.user?.core  }}</ion-col>
-        <ion-col size="4">Flexibility: {{userDetail?.user?.flexibility  }}</ion-col>
-        
+      <ion-row>
+        <ion-col size="4" *ngIf="userDetail?.user?.balance != null">Balance: {{userDetail?.user?.balance }}</ion-col>
+        <ion-col size="4" *ngIf="userDetail?.user?.core != null">Core: {{userDetail?.user?.core }}</ion-col>
+        <ion-col size="4" *ngIf="userDetail?.user?.flexibility != null">Flexibility: {{userDetail?.user?.flexibility}}</ion-col>
       </ion-row>
 
     </ion-grid>

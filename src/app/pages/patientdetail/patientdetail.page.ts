@@ -389,6 +389,10 @@ export class PatientdetailPage implements OnInit {
     this.selectedScreeningType = e.value;
   }
 
+  onBodyPartSelection($event){
+    console.log($event)
+  }
+
   submitScreenType() {    
     if(this.selectedScreeningType == undefined || this.selectedMotionScale == undefined){
       this.general.presentToast('Please select all options!')

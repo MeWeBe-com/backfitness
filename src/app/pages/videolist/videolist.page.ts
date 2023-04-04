@@ -286,6 +286,19 @@ export class VideolistPage implements OnInit {
       console.log(e);
       this.general.stopLoading();
     })
+
+    // updating BCF SLider data
+    let bcf = {
+      relation_id: this.relationId,
+      balance: this.balance,
+      core: this.core,
+      flexibility: this.flex,
+      pain_parts: this.bodyPainParts
+    }
+
+    this.http.post('UpdateExerciseData', bcf, false).subscribe((res: any) => {
+      console.log(res)
+    })
   }
 
   SaveCompanyVideoData() {
@@ -332,47 +345,14 @@ export class VideolistPage implements OnInit {
 
   balanceChange(e) {
     this.balance = e.detail.value;
-    let data = {
-      relation_id: this.relationId,
-      balance: e.detail.value,
-      core: this.core,
-      flexibility: this.flex,
-      pain_parts: this.bodyPainParts
-    }
-
-    this.http.post('UpdateBCFwithsession', data, false).subscribe((res: any) => {
-      console.log(res)
-    })
   }
 
   coreChange(e) {
     this.core = e.detail.value;
-    let data = {
-      relation_id: this.relationId,
-      balance: this.balance,
-      core: e.detail.value,
-      flexibility: this.flex,
-      pain_parts: this.bodyPainParts
-    }
-
-    this.http.post('UpdateBCFwithsession', data, false).subscribe((res: any) => {
-      console.log(res)
-    })
   }
 
   flexChange(e) {
     this.flex = e.detail.value
-    let data = {
-      relation_id: this.relationId,
-      balance: this.balance,
-      core: this.core,
-      flexibility: e.detail.value,
-      pain_parts: this.bodyPainParts
-    }
-
-    this.http.post('UpdateBCFwithsession', data, false).subscribe((res: any) => {
-      console.log(res)
-    })
   }
 
   onBodyPartSelection(e) {
