@@ -119,8 +119,26 @@
     </ng-template>
   </ion-popover>
 
-  <ng-container *ngIf="typeId != '2'">
-    <app-humanbody (onPartSelection)="onBodyPartSelection($event)"></app-humanbody>
+  <ng-container *ngIf="showForm && typeId != '2'">
+    <div class="ion-padding">
+      <ion-item>
+        <ion-label position="stacked">Balance</ion-label>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
+          (ionChange)="balanceChange($event)" [(ngModel)]="balance"></ion-range>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Core</ion-label>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
+          (ionChange)="coreChange($event)"  [(ngModel)]="core"></ion-range>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Flexibility</ion-label>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
+          (ionChange)="flexChange($event)" [(ngModel)]="flex"></ion-range>
+      </ion-item>
+    </div>
   </ng-container>
 
   <ng-container *ngIf="showForm && (userData?.role != 'Master User')">

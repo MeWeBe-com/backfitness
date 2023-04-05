@@ -41,7 +41,7 @@ export class VideolistPage implements OnInit {
 
   balance: any = '';
   core: any = '';
-  flex: any = ''
+  flex: any = '';
 
   constructor(
     public camera: CameraService,
