@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, NgZone } from '@angular/core';
 import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { App } from '@capacitor/app';
@@ -60,12 +60,12 @@ export class HomePage implements OnInit {
     public events: EventsService,
     private pickerCtrl: PickerController,
     private alertController: AlertController,
-    public crash: CrashlyticsService
+    public crash: CrashlyticsService,
+    public zone: NgZone
   ) { }
 
   ngOnInit() {
     this.events.receiveLogin().subscribe((res: any) => {
-      console.log(res)
       GlobaldataService.userObject = res;
       this.user = res;
       this.getAppData();
@@ -206,9 +206,13 @@ export class HomePage implements OnInit {
 
   toggleChange(e) {
     if (e.detail.checked) {
-      this.LoadModel();
+      this.zone.run(() => {
+        this.LoadModel();
+      })
     } else {
-      this.UnloadModel();
+      this.zone.run(() => {
+        this.UnloadModel();
+      })
     }
   }
 
@@ -254,6 +258,9 @@ export class HomePage implements OnInit {
   }
 
   async DetectVideo() {
+    if (this.Model == undefined) {
+      return
+    }
     this.context.translate((this.canvas.width + this.video.width) / 2, 0);
     this.context.scale(-1, 1);
     this.context.drawImage(this.video, 0, 0, this.video.width, this.video.height);

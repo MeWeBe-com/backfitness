@@ -90,7 +90,7 @@ export class PatientdetailPage implements OnInit {
     }
   ];
 
-  age: string = "";
+  height: string = "";
   clientForm: FormGroup;
   submitted: boolean = false;
 
@@ -103,6 +103,12 @@ export class PatientdetailPage implements OnInit {
 
   selectedMotionScale: any;
   selectedScreeningType: any;
+  bodyPainPart = [
+    {name: 'Upper', value:'upper'},
+    {name: 'Lower', value:'lower'},
+    {name: 'Both', value:'both'}
+  ];
+  selectedPainType:string = '';
 
   constructor(
     public general: GeneralService,
@@ -118,7 +124,8 @@ export class PatientdetailPage implements OnInit {
   }
 
   ionViewWillEnter() {
-    this.crash.setContext('Add Patient Page')
+    this.crash.setContext('Add Patient Page');
+    this.selectedMotionScale = undefined;
     this.user = GlobaldataService.userObject;
     this.pltfrm = Capacitor.getPlatform();
     this.getFormFields();
@@ -153,7 +160,7 @@ export class PatientdetailPage implements OnInit {
       age_range: ['', Validators.required],
       height: ['', Validators.required],
       work_status: ['', Validators.required],
-      challenges: ['', Validators.required],
+      challenges: [[], Validators.required],
       functional_challenge: ['', Validators.required],
       client_red_flag: ['', Validators.required],
       client_yellow_flag: ['', Validators.required],
@@ -268,7 +275,7 @@ export class PatientdetailPage implements OnInit {
         {
           text: 'Confirm',
           handler: (value) => {
-            this.age = value.Feets.value + '.' + value.Inches.value + '"';
+            this.height = value.Feets.value + '.' + value.Inches.value + '"';
           },
         },
       ],
@@ -386,18 +393,23 @@ export class PatientdetailPage implements OnInit {
   }
 
   selectScreenType(e){
-    this.selectedScreeningType = e.value;
+    this.selectedScreeningType = e.detail.value;
   }
 
   onBodyPartSelection($event){
     console.log($event)
   }
 
-  submitScreenType() {    
-    if(this.selectedScreeningType == undefined || this.selectedMotionScale == undefined){
+  submitScreenType() {
+    if(this.selectedScreeningType == undefined || this.selectedMotionScale == undefined || (this.selectedScreeningType == '3' && this.selectedPainType == '')){
       this.general.presentToast('Please select all options!')
       return
     }
+    if(this.selectedPainType == 'both'){
+      this.selectedScreeningType = 1;
+    }
+
+    debugger
     this.isModalOpen = false;
     setTimeout(()=>{
       this.general.goToPage(`tabs/videolist/${this.selectedScreeningType}/${this.selectedMotionScale}`);
