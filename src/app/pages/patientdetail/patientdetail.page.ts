@@ -18,6 +18,7 @@ export class PatientdetailPage implements OnInit {
   segmentValue: string = 'new';
   isModalOpen: boolean = false;
 
+  selectedUser:any;
   ageList = [
     {
       name: '5-15',
@@ -124,6 +125,7 @@ export class PatientdetailPage implements OnInit {
   }
 
   ionViewWillEnter() {
+    this.selectedUser = undefined;
     this.crash.setContext('Add Patient Page');
     this.selectedMotionScale = undefined;
     this.user = GlobaldataService.userObject;
@@ -305,6 +307,7 @@ export class PatientdetailPage implements OnInit {
       this.general.stopLoading();
       if (res.status == true) {
         GlobaldataService.patientData = res.data.users;
+        this.selectedUser = res.data.users;
         this.submitted = false;
         this.clientForm.reset();
         if (res.data.users.email_exist == true) {
@@ -384,6 +387,7 @@ export class PatientdetailPage implements OnInit {
   }
 
   selectClient(c) {
+    this.selectedUser = c;
     GlobaldataService.patientData = c;
     this.isModalOpen = true;
   }
