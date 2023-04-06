@@ -94,6 +94,11 @@
     right: 15px;
 }
 
+/* Hide cross icon */
+::ng-deep .ng-select .ng-clear-wrapper {
+    display: none;
+}
+
 ion-label {
     font-weight: bold;
 }

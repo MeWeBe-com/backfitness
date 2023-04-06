@@ -412,8 +412,6 @@ export class PatientdetailPage implements OnInit {
     if(this.selectedPainType == 'both'){
       this.selectedScreeningType = 1;
     }
-
-    debugger
     this.isModalOpen = false;
     setTimeout(()=>{
       this.general.goToPage(`tabs/videolist/${this.selectedScreeningType}/${this.selectedMotionScale}`);

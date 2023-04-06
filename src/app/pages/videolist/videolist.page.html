@@ -13,9 +13,8 @@
     {{patientData?.name}}
   </p>
 
-  <ng-container *ngIf="typeId == '3'">
+  <!-- <ng-container *ngIf="typeId == '3'">
     <app-humanbody (onPartSelection)="onBodyPartSelection($event)"></app-humanbody>
-  </ng-container>
 
 
   <ng-container *ngFor="let a of videosList; let i = index;">
@@ -156,4 +155,46 @@
 
   <input type="file" #fileInput (change)="uploadFileWeb($event)" hidden="true" accept="video/mp4,video/x-m4v,video/*"
     style="visibility: hidden;" />
+
+  <ion-modal class="video-modal" [isOpen]="isVideoUploadModalOpen" (willDismiss)="isVideoUploadModalOpen = false;">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div class="content">
+          <div class="ion-text-center">
+            <ion-icon name="checkmark-done-outline" color="success"></ion-icon>
+
+            <h3>Processed</h3>
+          </div>
+        </div>
+
+      </ion-content>
+      <ion-footer [translucent]="true">
+        <ion-toolbar mode="ios">
+          <ion-button expand="block" fill="outline" color="primary"
+            (click)="isVideoUploadModalOpen = false">Next</ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal class="video-modal" [isOpen]="isVideoUploadErrorModalOpen"
+    (willDismiss)="isVideoUploadErrorModalOpen = false;">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div class="content">
+          <div class="ion-text-center">
+            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+            <h3>Not Processed</h3>
+          </div>
+        </div>
+
+      </ion-content>
+      <ion-footer [translucent]="true">
+        <ion-toolbar mode="ios">
+          <ion-button expand="block" fill="outline" color="primary"
+            (click)="isVideoUploadErrorModalOpen = false">Next</ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
 </ion-content>

@@ -16,6 +16,8 @@ import { ActivatedRoute } from '@angular/router';
 export class VideolistPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
   @ViewChild('fileInput', { static: false }) fileInput: ElementRef;
+  isVideoUploadModalOpen: boolean = false;
+  isVideoUploadErrorModalOpen: boolean = false;
 
   patientData: any;
   userData: any;
@@ -147,13 +149,17 @@ export class VideolistPage implements OnInit {
           this.videosList[this.videoIndexForVirtual].video_poster = res.data.video_poster;
           this.videosList[this.videoIndexForVirtual].video_detail_id = res.data.video_detail_id;
           this.videosList[this.videoIndexForVirtual].recording_type = res.data.recording_type;
-          this.showForm = true;
+          setTimeout(()=>{
+            this.isVideoUploadModalOpen = true;
+            this.showForm = true;
+          }, 500)
         } else {
           this.general.presentToast(res.data.message);
         }
       },
         async (e) => {
           await this.general.stopLoading();
+          this.isVideoUploadErrorModalOpen = true;
           console.log(e)
         })
     }
@@ -212,11 +218,15 @@ export class VideolistPage implements OnInit {
         this.videosList[i].video_poster = res.data.video_poster;
         this.videosList[i].video_detail_id = res.data.video_detail_id;
         this.videosList[i].recording_type = res.data.recording_type;
-        this.showForm = true;
+        setTimeout(()=>{
+          this.isVideoUploadModalOpen = true;
+          this.showForm = true;
+        }, 500)
       }
     }, async (e) => {
-      console.log(e)
       await this.general.stopLoading();
+      this.isVideoUploadErrorModalOpen = true;
+      console.log(e)
     })
   }
 
@@ -355,8 +365,8 @@ export class VideolistPage implements OnInit {
     this.flex = e.detail.value
   }
 
-  onBodyPartSelection(e) {
-    this.bodyPainParts = e;
-  }
+  // onBodyPartSelection(e) {
+  //   this.bodyPainParts = e;
+  // }
 
 }
