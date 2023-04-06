@@ -8,6 +8,7 @@ import { PatientdetailPageRoutingModule } from './patientdetail-routing.module';
 
 import { PatientdetailPage } from './patientdetail.page';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { ComponentsModule } from 'src/app/components/components.module';
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
     ReactiveFormsModule,
     IonicModule,
     NgSelectModule,
+    ComponentsModule,
     PatientdetailPageRoutingModule
   ],
   declarations: [PatientdetailPage]

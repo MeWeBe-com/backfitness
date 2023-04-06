@@ -36,8 +36,13 @@ export class EditvideolistPage implements OnInit {
   relationId: any = '';
   detectionType: any = '';
   typeId: any = '';
+  motionScale: any = '';
   videoIndexForVirtual: any = null;
   bodyPainParts: any = [];
+
+  balance: any = '';
+  core: any = '';
+  flex: any = ''
 
   constructor(
     private aRoute: ActivatedRoute,
@@ -89,6 +94,9 @@ export class EditvideolistPage implements OnInit {
         this.bodyPainParts = res.data.pain_parts;
         this.detectionType = res.data.recording_type;
         this.formData = res.data.formData;
+        this.balance = res.data.balance;
+        this.core = res.data.core;
+        this.flex = res.data.flexibility;
         this.showForm = true;
         this.connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
         if (this.detectionType == 'sensor' || this.detectionType == 'both') {
@@ -274,6 +282,19 @@ export class EditvideolistPage implements OnInit {
       console.log(e);
       this.general.stopLoading();
     })
+
+    // updating BCF SLider data
+    let bcf = {
+      relation_id: this.relationId,
+      balance: this.balance,
+      core: this.core,
+      flexibility: this.flex,
+      pain_parts: this.bodyPainParts
+    }
+
+    this.http.post('UpdateExerciseData', bcf, false).subscribe((res: any) => {
+      console.log(res)
+    })
   }
 
   SaveCompanyVideoData() {
@@ -314,8 +335,20 @@ export class EditvideolistPage implements OnInit {
     })
   }
 
-  onBodyPartSelection(e){
-    this.bodyPainParts = e;
+  pinFormatter(value: number) {
+    return `${value}%`;
+  }
+
+  balanceChange(e) {
+    this.balance = e.detail.value;
+  }
+
+  coreChange(e) {
+    this.core = e.detail.value;
+  }
+
+  flexChange(e) {
+    this.flex = e.detail.value
   }
 
 }
