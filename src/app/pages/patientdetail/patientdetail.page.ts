@@ -110,7 +110,7 @@ export class PatientdetailPage implements OnInit {
     {name: 'Lower', value:'lower'},
     {name: 'Both', value:'both'}
   ];
-  selectedPainType:string = '';
+  selectedPainType:string = 'none';
 
   constructor(
     public general: GeneralService,
@@ -129,6 +129,7 @@ export class PatientdetailPage implements OnInit {
   async ionViewWillEnter() {
     await this.analytic.setCurrentScreen('Add Client', 'AddClientPage');
     await this.crash.setContext('Add Client Page');
+    this.selectedPainType = 'none';
     this.selectedUser = undefined;
     this.selectedMotionScale = undefined;
     this.user = GlobaldataService.userObject;
@@ -415,7 +416,7 @@ export class PatientdetailPage implements OnInit {
   }
 
   submitScreenType() {
-    if(this.selectedScreeningType == undefined || this.selectedMotionScale == undefined || (this.selectedScreeningType == '3' && this.selectedPainType == '')){
+    if(this.selectedScreeningType == undefined || this.selectedMotionScale == undefined || (this.selectedScreeningType == '3' && this.selectedPainType == 'none')){
       this.general.presentToast('Please select all options!')
       return
     }
@@ -424,7 +425,7 @@ export class PatientdetailPage implements OnInit {
     }
     this.isModalOpen = false;
     setTimeout(()=>{
-      this.general.goToPage(`tabs/videolist/${this.selectedScreeningType}/${this.selectedMotionScale}`);
+      this.general.goToPage(`tabs/videolist/${this.selectedScreeningType}/${this.selectedMotionScale}/${this.selectedPainType}`);
     })
   }
 

@@ -28,7 +28,7 @@ const routes: Routes = [
         loadChildren: () => import('../pages/historydetails/historydetails.module').then(m => m.HistorydetailsPageModule)
       },
       {
-        path: 'videolist/:id/:motionScale',
+        path: 'videolist/:id/:motionScale/:quickType',
         loadChildren: () => import('../pages/videolist/videolist.module').then(m => m.VideolistPageModule)
       },
       {

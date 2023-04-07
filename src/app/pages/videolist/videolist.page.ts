@@ -60,7 +60,7 @@ export class VideolistPage implements OnInit {
     this.aRoute.params.subscribe((params: any) => {
       if (params.id) {
         this.motionScale = params.motionScale;
-        this.getVideoList(GlobaldataService.patientData.company_id, params.id);
+        this.getVideoList(GlobaldataService.patientData.company_id, params.id, params.quickType);
       }
     });
   }
@@ -96,8 +96,8 @@ export class VideolistPage implements OnInit {
     this.relationId = '';
   }
 
-  getVideoList(id, typeId) {
-    this.http.get(`GetSessionVideos/${id}/${typeId}`, false).subscribe((res: any) => {
+  getVideoList(id, typeId, qt) {
+    this.http.get(`GetSessionVideos/${id}/${typeId}/${qt}`, false).subscribe((res: any) => {
       if (res.status == true) {
         this.videosList = res.data.videos;
         this.sessionId = res.data.session_id;
