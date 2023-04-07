@@ -75,7 +75,18 @@
           required*</ion-note>
       </ion-item>
 
-      <div [ngClass]="pltfrm == 'ios' ? 'ng-padding-ios' : 'ng-padding-md'">
+      <ion-item mode="md">
+        <ion-label position="stacked">Challenges</ion-label>
+        <ion-select interface="popover" [multiple]="true" formControlName="challenges" mode="md" (ionChange)="challengeChange($event)">
+          <ng-container *ngFor="let ch of challengeList">
+            <ion-select-option [value]="ch?.id">{{ch?.name}}</ion-select-option>
+          </ng-container>
+        </ion-select>
+        <ion-note slot="error" color="danger"
+          *ngIf="submitted && getControl.challenges.errors?.required">Challenges are required*</ion-note>
+      </ion-item>
+
+      <!-- <div [ngClass]="pltfrm == 'ios' ? 'ng-padding-ios' : 'ng-padding-md'">
         <ng-select [ngClass]="pltfrm == 'ios' ? 'custom-ng-select-ios' : 'custom-ng-select-md'" [items]="challengeList"
           bindLabel="name" bindValue="id" [dropdownPosition]="'top'" [multiple]="true" [closeOnSelect]="false"
           placeholder="Challenge" [searchable]="false" formControlName="challenges">
@@ -103,7 +114,7 @@
         </ng-select>
         <ion-note slot="error" [ngClass]="pltfrm == 'ios' ? 'error-note-ios' : 'error-note-md'" color="danger"
           *ngIf="submitted && getControl.challenges.errors?.required">Challenges are required*</ion-note>
-      </div>
+      </div> -->
 
       <ion-item mode="md">
         <ion-label position="stacked">Client is a Red flag</ion-label>

@@ -327,6 +327,12 @@ export class PatientdetailPage implements OnInit {
     })
   }
 
+  challengeChange($event){
+    this.clientForm.patchValue({
+      challenges: $event.detail.value
+    })
+  }
+
   async allowExists() {
     const alert = await this.alertController.create({
       header: 'Warning!',
