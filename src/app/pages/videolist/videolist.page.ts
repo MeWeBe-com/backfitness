@@ -97,7 +97,10 @@ export class VideolistPage implements OnInit {
   }
 
   getVideoList(id, typeId, qt) {
-    this.http.get(`GetSessionVideos/${id}/${typeId}/${qt}`, false).subscribe((res: any) => {
+    let data = {
+      body_part: qt
+    }
+    this.http.post(`GetSessionVideos/${id}/${typeId}`, data, false).subscribe((res: any) => {
       if (res.status == true) {
         this.videosList = res.data.videos;
         this.sessionId = res.data.session_id;
