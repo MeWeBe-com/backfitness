@@ -4,6 +4,8 @@ import { HttpService } from 'src/app/providers/http.service';
 import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
+import { AnalyticsService } from 'src/app/providers/analytics.service';
 
 @Component({
   selector: 'app-signup',
@@ -71,11 +73,17 @@ export class SignupPage implements OnInit {
     public formBuilder: FormBuilder,
     private storage: StorageService,
     public http: HttpService,
-
+    public crash: CrashlyticsService,
+    public analytic: AnalyticsService
   ) { }
 
   ngOnInit() {
     this.initForm();
+  }
+
+  async ionViewWillEnter() {
+    await this.analytic.setCurrentScreen('Signup', 'SignupPage');
+    await this.crash.setContext('Signup Page');
   }
 
   ionViewWillLeave() {
@@ -127,6 +135,7 @@ export class SignupPage implements OnInit {
     this.http.get('GetUserDetails', false).subscribe(async (res: any) => {
       if (res.status == true) {
         GlobaldataService.userObject = res.data;
+        await this.analytic.logEvent('sign_up', { user_object: res.data });
         this.general.goToPage('tabs');
       }
     }, (e) => {

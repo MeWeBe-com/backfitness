@@ -7,7 +7,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AlertController, ModalController } from '@ionic/angular';
 import { ForgetpasswordComponent } from 'src/app/components/forgetpassword/forgetpassword.component';
-
+import { AnalyticsService } from 'src/app/providers/analytics.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
@@ -25,15 +25,17 @@ export class LoginPage implements OnInit {
     public http: HttpService,
     public crash: CrashlyticsService,
     private alertController: AlertController,
-    public modalController: ModalController
+    public modalController: ModalController,
+    public analytic: AnalyticsService
   ) { }
 
   ngOnInit() {
     this.initLoginForm();
   }
 
-  ionViewWillEnter() {
-    this.crash.setContext('Login Page')
+  async ionViewWillEnter() {
+    await this.analytic.setCurrentScreen('Login', 'LoginPage');
+    await this.crash.setContext('Login Page');
   }
 
   ionViewWillLeave() {
@@ -62,11 +64,12 @@ export class LoginPage implements OnInit {
       return
     };
     this.loading = true;
-    this.http.post2('Login', this.loginForm.value, false).subscribe((res: any) => {
+    this.http.post2('Login', this.loginForm.value, false).subscribe(async (res: any) => {
       if (res.status == true) {
         this.loading = false;
         GlobaldataService.loginToken = res.access_token;
-        this.storage.setObject('login_token', { token: res.access_token })
+        await this.storage.setObject('login_token', { token: res.access_token });
+        await this.analytic.logEvent('sign_up', { user_emaiil: this.loginForm.value.email });
         this.general.goToPage('tabs');
       } else {
         this.loading = false;

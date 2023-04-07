@@ -8,6 +8,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import SwiperCore, { Pagination } from "swiper";
 import { SwiperComponent } from "swiper/angular";
+import { AnalyticsService } from 'src/app/providers/analytics.service';
 SwiperCore.use([Pagination]);
 
 
@@ -35,7 +36,8 @@ export class HistorydetailsPage implements OnInit {
     public http: HttpService,
     private alertController: AlertController,
     public zone: NgZone,
-    public crash: CrashlyticsService
+    public crash: CrashlyticsService,
+    public analytic: AnalyticsService
   ) { }
 
   ngOnInit() {
@@ -45,8 +47,9 @@ export class HistorydetailsPage implements OnInit {
     });
   }
 
-  ionViewWillEnter() {
-    this.crash.setContext('History Detail Page')
+  async ionViewWillEnter() {
+    await this.analytic.setCurrentScreen('History Details', 'HistoryDetailsPage');
+    await this.crash.setContext('History Detail Page');
     this.userDetail = null;
     this.userData = GlobaldataService.userObject;
   }

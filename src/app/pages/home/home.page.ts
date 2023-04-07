@@ -7,6 +7,7 @@ import { StorageService } from 'src/app/providers/storage.service';
 import { PickerController, AlertController } from '@ionic/angular';
 import { EventsService } from 'src/app/providers/events.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
+import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { CanvasCameraCameraFacing, CanvasCameraUserOptions, CanvasCameraData } from 'com.virtuoworks.cordova-plugin-canvascamera';
 import { Capacitor } from '@capacitor/core';
 declare var posenet;
@@ -61,6 +62,7 @@ export class HomePage implements OnInit {
     private pickerCtrl: PickerController,
     private alertController: AlertController,
     public crash: CrashlyticsService,
+    public analytic: AnalyticsService,
     public zone: NgZone
   ) { }
 
@@ -96,6 +98,7 @@ export class HomePage implements OnInit {
     this.user = GlobaldataService.userObject;
     if(Capacitor.isNativePlatform()){
       this.canvasCamInit();
+      await this.analytic.setCurrentScreen('Home', 'HomePage');
       await this.crash.setContext('Home');
     }
   }
@@ -185,7 +188,8 @@ export class HomePage implements OnInit {
         {
           text: 'Okay',
           role: 'confirm',
-          handler: () => {
+          handler: async () => {
+            await this.analytic.logEvent('logout', { user: GlobaldataService.userObject });
             GlobaldataService.clearGobal();
             this.user = undefined;
             this.storage.clear();
@@ -220,7 +224,7 @@ export class HomePage implements OnInit {
     }
   }
 
-  startSession() {
+  async startSession() {
     GlobaldataService.detectionType = this.type;
     let connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
     if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
@@ -228,9 +232,11 @@ export class HomePage implements OnInit {
         this.general.presentToast('Please connect a Sensor!');
         return
       } else {
+        await this.analytic.logEvent('start_session', { sessionType: GlobaldataService.detectionType });
         this.general.goToPage('tabs/patientdetail');
       }
     } else {
+      await this.analytic.logEvent('start_session', { sessionType: GlobaldataService.detectionType });
       this.general.goToPage('tabs/patientdetail');
     }
     setTimeout(() => {

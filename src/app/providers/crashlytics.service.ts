@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FirebaseCrashlytics } from '@capacitor-community/firebase-crashlytics';
+import { FirebaseCrashlytics } from '@capacitor-firebase/crashlytics';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +13,7 @@ export class CrashlyticsService {
   };
 
   setContext = async (val) => {
-    await FirebaseCrashlytics.setContext({
+    await FirebaseCrashlytics.setCustomKey({
       key: 'page',
       value: val,
       type: 'string'
@@ -27,7 +27,7 @@ export class CrashlyticsService {
   };
 
   addLogMessage = async () => {
-    await FirebaseCrashlytics.addLogMessage({
+    await FirebaseCrashlytics.log({
       message: 'Test'
     });
   };
@@ -44,7 +44,7 @@ export class CrashlyticsService {
   };
 
   didCrashDuringPreviousExecution = async () => {
-    const result = await FirebaseCrashlytics.didCrashDuringPreviousExecution();
+    const result = await FirebaseCrashlytics.didCrashOnPreviousExecution();
     return result.crashed;
   };
 

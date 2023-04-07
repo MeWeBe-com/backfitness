@@ -6,6 +6,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { Capacitor } from '@capacitor/core';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
+import { AnalyticsService } from 'src/app/providers/analytics.service';
 
 @Component({
   selector: 'app-patientdetail',
@@ -117,16 +118,18 @@ export class PatientdetailPage implements OnInit {
     private alertController: AlertController,
     public formBuilder: FormBuilder,
     public http: HttpService,
-    public crash: CrashlyticsService
+    public crash: CrashlyticsService,
+    public analytic: AnalyticsService
   ) { }
 
   ngOnInit() {
     this.initClientForm();
   }
 
-  ionViewWillEnter() {
+  async ionViewWillEnter() {
+    await this.analytic.setCurrentScreen('Add Client', 'AddClientPage');
+    await this.crash.setContext('Add Client Page');
     this.selectedUser = undefined;
-    this.crash.setContext('Add Patient Page');
     this.selectedMotionScale = undefined;
     this.user = GlobaldataService.userObject;
     this.pltfrm = Capacitor.getPlatform();
@@ -303,9 +306,10 @@ export class PatientdetailPage implements OnInit {
       return
     }
 
-    this.http.post('AddNewClient', this.clientForm.value, true).subscribe((res: any) => {
+    this.http.post('AddNewClient', this.clientForm.value, true).subscribe(async (res: any) => {
       this.general.stopLoading();
       if (res.status == true) {
+        await this.analytic.logEvent('add_new_client', { added_by: GlobaldataService.userObject.email, added_user: this.clientForm.value });
         GlobaldataService.patientData = res.data.users;
         this.selectedUser = res.data.users;
         this.submitted = false;

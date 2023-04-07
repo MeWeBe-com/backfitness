@@ -7,6 +7,7 @@ import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { ActivatedRoute } from '@angular/router';
+import { AnalyticsService } from 'src/app/providers/analytics.service';
 
 @Component({
   selector: 'app-videolist',
@@ -51,7 +52,8 @@ export class VideolistPage implements OnInit {
     public http: HttpService,
     public zone: NgZone,
     private aRoute: ActivatedRoute,
-    public crash: CrashlyticsService
+    public crash: CrashlyticsService,
+    public analytic: AnalyticsService
   ) { }
 
   ngOnInit() {
@@ -68,6 +70,7 @@ export class VideolistPage implements OnInit {
     this.clearVars();
     this.userData = GlobaldataService.userObject;
     this.patientData = GlobaldataService.patientData;
+    await this.analytic.setCurrentScreen('Screening', 'ScreeningPage');
     await this.crash.setContext('Screening Page');
     await this.connectionManager();
   }
@@ -141,6 +144,7 @@ export class VideolistPage implements OnInit {
       this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
         await this.general.stopLoading();
         if (res.status == true) {
+          await this.analytic.logEvent('video_upload', { uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data });
           this.videosList[this.videoIndexForVirtual].filter_data = res.data.filter_data;
           this.videosList[this.videoIndexForVirtual].pose_data = res.data.pose_data;
           this.videosList[this.videoIndexForVirtual].label = res.data.label;
@@ -158,6 +162,7 @@ export class VideolistPage implements OnInit {
         }
       },
         async (e) => {
+          await this.analytic.logEvent('video_upload_failed', { uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e });
           await this.general.stopLoading();
           this.isVideoUploadErrorModalOpen = true;
           console.log(e)
@@ -210,6 +215,7 @@ export class VideolistPage implements OnInit {
     this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), JSON.stringify(data)).subscribe(async (res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
+        await this.analytic.logEvent('video_upload', { uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data });
         this.videosList[i].filter_data = res.data.filter_data;
         this.videosList[i].pose_data = res.data.pose_data;
         this.videosList[i].label = res.data.label;
@@ -225,6 +231,7 @@ export class VideolistPage implements OnInit {
       }
     }, async (e) => {
       await this.general.stopLoading();
+      await this.analytic.logEvent('video_upload_failed', { uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e });
       this.isVideoUploadErrorModalOpen = true;
       console.log(e)
     })

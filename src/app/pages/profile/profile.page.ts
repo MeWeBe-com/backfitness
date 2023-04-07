@@ -4,6 +4,8 @@ import { HttpService } from 'src/app/providers/http.service';
 import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
+import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
+import { AnalyticsService } from 'src/app/providers/analytics.service';
 
 @Component({
   selector: 'app-profile',
@@ -70,17 +72,23 @@ export class ProfilePage implements OnInit {
     public general: GeneralService,
     public formBuilder: FormBuilder,
     private storage: StorageService,
-    public http: HttpService
+    public http: HttpService,
+    public crash: CrashlyticsService,
+    public analytic: AnalyticsService
   ) { }
 
   ngOnInit() {
     this.initForm();
   }
 
+  async ionViewWillEnter() {
+    await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
+    await this.crash.setContext('Profile Page');
+  }
+
   ionViewDidEnter() {
     this.profileForm.patchValue(GlobaldataService.userObject)
   }
-
 
   ionViewWillLeave() {
     this.profileForm.reset();

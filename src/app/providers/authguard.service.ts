@@ -8,6 +8,7 @@ import { EventsService } from './events.service';
 import { HttpService } from './http.service';
 import { CrashlyticsService } from './crashlytics.service';
 import { Capacitor } from '@capacitor/core';
+import { AnalyticsService } from './analytics.service';
 
 @Injectable({
   providedIn: 'root'
@@ -20,7 +21,8 @@ export class AuthguardService {
     public general: GeneralService,
     public http: HttpService,
     public events: EventsService,
-    public crash: CrashlyticsService
+    public crash: CrashlyticsService,
+    public analytic: AnalyticsService
   ) { }
 
   canActivate(
@@ -40,6 +42,7 @@ export class AuthguardService {
               GlobaldataService.userObject = res2.data;
               this.storage.setObject('userObject', res2.data);
               if(Capacitor.isNativePlatform()){
+                await this.analytic.setUserId((res2.data.user_id).toString())
                 await this.crash.setUserId((res2.data.user_id).toString())
               }
               resolve(true);
