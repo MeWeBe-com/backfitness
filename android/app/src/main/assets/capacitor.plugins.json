@@ -32,7 +32,7 @@
 		"classpath": "com.capacitorjs.plugins.statusbar.StatusBarPlugin"
 	},
 	{
-		"pkg": "@robingenz/capacitor-screen-orientation",
-		"classpath": "dev.robingenz.capacitor.screenorientation.ScreenOrientationPlugin"
+		"pkg": "@capawesome/capacitor-screen-orientation",
+		"classpath": "io.capawesome.capacitorjs.plugins.screenorientation.ScreenOrientationPlugin"
 	}
 ]

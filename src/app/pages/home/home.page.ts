@@ -8,7 +8,7 @@ import { PickerController, AlertController } from '@ionic/angular';
 import { EventsService } from 'src/app/providers/events.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { CanvasCameraCameraFacing, CanvasCameraUserOptions, CanvasCameraData } from 'com.virtuoworks.cordova-plugin-canvascamera';
-
+import { Capacitor } from '@capacitor/core';
 declare var posenet;
 
 
@@ -94,13 +94,17 @@ export class HomePage implements OnInit {
     this.type = 'sensor';
     this.isLeaving = false;
     this.user = GlobaldataService.userObject;
-    this.canvasCamInit();
-    await this.crash.setContext('Home');
+    if(Capacitor.isNativePlatform()){
+      this.canvasCamInit();
+      await this.crash.setContext('Home');
+    }
   }
 
   ionViewDidEnter() {
     this.getAppInfo();
-    this.startCamera();
+    if(Capacitor.isNativePlatform()){
+      this.startCamera();
+    }
     this.setVars();
   }
 

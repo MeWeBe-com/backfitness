@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Platform } from '@ionic/angular';
-import { ScreenOrientation, OrientationType } from '@robingenz/capacitor-screen-orientation';
+import { ScreenOrientation, OrientationType } from '@capawesome/capacitor-screen-orientation';
 import { CrashlyticsService } from './providers/crashlytics.service';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-root',
@@ -22,8 +23,10 @@ export class AppComponent {
     this.platform.ready().then(() => {
       setTimeout(async() => {
         SplashScreen.hide();
-        this.lockOrientation();
-        await this.crash.setEnabled()
+        if(Capacitor.isNativePlatform()){
+          this.lockOrientation();
+          await this.crash.setEnabled()
+        }
       }, 500)
     });
   }

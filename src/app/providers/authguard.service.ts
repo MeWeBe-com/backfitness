@@ -7,6 +7,7 @@ import { StorageService } from './storage.service';
 import { EventsService } from './events.service';
 import { HttpService } from './http.service';
 import { CrashlyticsService } from './crashlytics.service';
+import { Capacitor } from '@capacitor/core';
 
 @Injectable({
   providedIn: 'root'
@@ -38,7 +39,9 @@ export class AuthguardService {
               this.events.publishLogin(res2.data);
               GlobaldataService.userObject = res2.data;
               this.storage.setObject('userObject', res2.data);
-              //await this.crash.setUserId((res2.data.user_id).toString())
+              if(Capacitor.isNativePlatform()){
+                await this.crash.setUserId((res2.data.user_id).toString())
+              }
               resolve(true);
             } else {
               this.general.goToPage('login');
