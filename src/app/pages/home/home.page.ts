@@ -96,7 +96,7 @@ export class HomePage implements OnInit {
     this.type = 'sensor';
     this.isLeaving = false;
     this.user = GlobaldataService.userObject;
-    if(Capacitor.isNativePlatform()){
+    if (Capacitor.isNativePlatform()) {
       this.canvasCamInit();
       await this.analytic.setCurrentScreen('Home', 'HomePage');
       await this.crash.setContext('Home');
@@ -105,7 +105,7 @@ export class HomePage implements OnInit {
 
   ionViewDidEnter() {
     this.getAppInfo();
-    if(Capacitor.isNativePlatform()){
+    if (Capacitor.isNativePlatform()) {
       this.startCamera();
     }
     this.setVars();
@@ -189,7 +189,7 @@ export class HomePage implements OnInit {
           text: 'Okay',
           role: 'confirm',
           handler: async () => {
-            await this.analytic.logEvent('logout', { user: GlobaldataService.userObject });
+            await this.analytic.logEvent('logout', JSON.stringify({ user: GlobaldataService.userObject }));
             GlobaldataService.clearGobal();
             this.user = undefined;
             this.storage.clear();
@@ -232,11 +232,11 @@ export class HomePage implements OnInit {
         this.general.presentToast('Please connect a Sensor!');
         return
       } else {
-        await this.analytic.logEvent('start_session', { sessionType: GlobaldataService.detectionType });
+        await this.analytic.logEvent('start_session', JSON.stringify({ sessionType: GlobaldataService.detectionType }));
         this.general.goToPage('tabs/patientdetail');
       }
     } else {
-      await this.analytic.logEvent('start_session', { sessionType: GlobaldataService.detectionType });
+      await this.analytic.logEvent('start_session', JSON.stringify({ sessionType: GlobaldataService.detectionType }));
       this.general.goToPage('tabs/patientdetail');
     }
     setTimeout(() => {

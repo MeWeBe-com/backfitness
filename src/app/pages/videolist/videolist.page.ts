@@ -6,8 +6,8 @@ import { GeneralService } from 'src/app/providers/general.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
-import { ActivatedRoute } from '@angular/router';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-videolist',
@@ -66,12 +66,12 @@ export class VideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    await this.analytic.setCurrentScreen('Screening', 'ScreeningPage');
+    await this.crash.setContext('Screening Page');
     GlobaldataService.listenerPage = 'videolist';
     this.clearVars();
     this.userData = GlobaldataService.userObject;
     this.patientData = GlobaldataService.patientData;
-    await this.analytic.setCurrentScreen('Screening', 'ScreeningPage');
-    await this.crash.setContext('Screening Page');
     await this.connectionManager();
   }
 
@@ -144,7 +144,7 @@ export class VideolistPage implements OnInit {
       this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
         await this.general.stopLoading();
         if (res.status == true) {
-          await this.analytic.logEvent('video_upload', { uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data });
+          await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
           this.videosList[this.videoIndexForVirtual].filter_data = res.data.filter_data;
           this.videosList[this.videoIndexForVirtual].pose_data = res.data.pose_data;
           this.videosList[this.videoIndexForVirtual].label = res.data.label;
@@ -153,7 +153,7 @@ export class VideolistPage implements OnInit {
           this.videosList[this.videoIndexForVirtual].video_poster = res.data.video_poster;
           this.videosList[this.videoIndexForVirtual].video_detail_id = res.data.video_detail_id;
           this.videosList[this.videoIndexForVirtual].recording_type = res.data.recording_type;
-          setTimeout(()=>{
+          setTimeout(() => {
             this.isVideoUploadModalOpen = true;
             this.showForm = true;
           }, 500)
@@ -162,7 +162,7 @@ export class VideolistPage implements OnInit {
         }
       },
         async (e) => {
-          await this.analytic.logEvent('video_upload_failed', { uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e });
+          await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
           await this.general.stopLoading();
           this.isVideoUploadErrorModalOpen = true;
           console.log(e)
@@ -215,7 +215,7 @@ export class VideolistPage implements OnInit {
     this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), JSON.stringify(data)).subscribe(async (res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
-        await this.analytic.logEvent('video_upload', { uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data });
+        await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
         this.videosList[i].filter_data = res.data.filter_data;
         this.videosList[i].pose_data = res.data.pose_data;
         this.videosList[i].label = res.data.label;
@@ -224,14 +224,14 @@ export class VideolistPage implements OnInit {
         this.videosList[i].video_poster = res.data.video_poster;
         this.videosList[i].video_detail_id = res.data.video_detail_id;
         this.videosList[i].recording_type = res.data.recording_type;
-        setTimeout(()=>{
+        setTimeout(() => {
           this.isVideoUploadModalOpen = true;
           this.showForm = true;
         }, 500)
       }
     }, async (e) => {
       await this.general.stopLoading();
-      await this.analytic.logEvent('video_upload_failed', { uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e });
+      await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
       this.isVideoUploadErrorModalOpen = true;
       console.log(e)
     })
@@ -371,9 +371,5 @@ export class VideolistPage implements OnInit {
   flexChange(e) {
     this.flex = e.detail.value
   }
-
-  // onBodyPartSelection(e) {
-  //   this.bodyPainParts = e;
-  // }
 
 }

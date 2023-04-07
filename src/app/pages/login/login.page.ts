@@ -69,7 +69,7 @@ export class LoginPage implements OnInit {
         this.loading = false;
         GlobaldataService.loginToken = res.access_token;
         await this.storage.setObject('login_token', { token: res.access_token });
-        await this.analytic.logEvent('sign_up', { user_emaiil: this.loginForm.value.email });
+        await this.analytic.logEvent('login',  JSON.stringify({ user_emaiil: this.loginForm.value.email }));
         this.general.goToPage('tabs');
       } else {
         this.loading = false;

@@ -26,11 +26,11 @@
             <ng-container *ngIf="a?.url == ''">
               <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Start Recording</ion-button>
             </ng-container>
-  
+
             <ng-container *ngIf="a?.url != ''">
               <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
             </ng-container>
-  
+
             <ng-container *ngIf="a?.url != ''">
               <ion-button slot="end" size="small" fill="outline" (click)="recVid(i)">Retake</ion-button>
             </ng-container>
@@ -38,9 +38,10 @@
 
           <ng-container *ngIf="typeId == '2'">
             <ng-container>
-              <ion-button slot="end" size="small" fill="outline" (click)="uploadScreenVideo(i)">Upload Video</ion-button>
+              <ion-button slot="end" size="small" fill="outline" (click)="uploadScreenVideo(i)">Upload
+                Video</ion-button>
             </ng-container>
-  
+
             <ng-container *ngIf="a?.url != ''">
               <ion-icon name="checkmark-done-outline" color="secondary"></ion-icon>
             </ng-container>
@@ -62,7 +63,7 @@
           *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
           <div><b>Pose Augmentation Chart</b></div>
           <!-- <app-chart [chartData]="a?.pose_data"></app-chart> -->
-          <app-pose-chart [chartData]="a?.pose_data" ></app-pose-chart>
+          <app-pose-chart [chartData]="a?.pose_data"></app-pose-chart>
         </div>
 
         <div style="display: block;"
@@ -130,7 +131,7 @@
       <ion-item>
         <ion-label position="stacked">Core</ion-label>
         <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
-          (ionChange)="coreChange($event)"  [(ngModel)]="core"></ion-range>
+          (ionChange)="coreChange($event)" [(ngModel)]="core"></ion-range>
       </ion-item>
 
       <ion-item>
@@ -146,10 +147,53 @@
   </ng-container>
 
   <ng-container *ngIf="showForm && (userData?.role == 'Master User')">
-    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="false" [relationId]="null"></app-form>
+    <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="false"
+      [relationId]="null"></app-form>
   </ng-container>
 
   <input type="file" #fileInput (change)="uploadFileWeb($event)" hidden="true" accept="video/mp4,video/x-m4v,video/*"
     style="visibility: hidden;" />
+
+  <ion-modal class="video-modal" [isOpen]="isVideoUploadModalOpen" (willDismiss)="isVideoUploadModalOpen = false;">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div class="content">
+          <div class="ion-text-center">
+            <ion-icon name="checkmark-done-outline" color="success"></ion-icon>
+
+            <h3>Processed</h3>
+          </div>
+        </div>
+
+      </ion-content>
+      <ion-footer [translucent]="true">
+        <ion-toolbar mode="ios">
+          <ion-button expand="block" fill="outline" color="primary"
+            (click)="isVideoUploadModalOpen = false">Next</ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal class="video-modal" [isOpen]="isVideoUploadErrorModalOpen"
+    (willDismiss)="isVideoUploadErrorModalOpen = false;">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div class="content">
+          <div class="ion-text-center">
+            <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+            <h3>Not Processed</h3>
+          </div>
+        </div>
+
+      </ion-content>
+      <ion-footer [translucent]="true">
+        <ion-toolbar mode="ios">
+          <ion-button expand="block" fill="outline" color="primary"
+            (click)="isVideoUploadErrorModalOpen = false">Next</ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
 
 </ion-content>

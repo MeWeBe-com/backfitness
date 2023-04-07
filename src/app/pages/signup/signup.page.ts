@@ -135,7 +135,7 @@ export class SignupPage implements OnInit {
     this.http.get('GetUserDetails', false).subscribe(async (res: any) => {
       if (res.status == true) {
         GlobaldataService.userObject = res.data;
-        await this.analytic.logEvent('sign_up', { user_object: res.data });
+        await this.analytic.logEvent('sign_up',  JSON.stringify({ user_object: res.data }));
         this.general.goToPage('tabs');
       }
     }, (e) => {
