@@ -36,7 +36,6 @@
     "@capacitor/status-bar": "^4.0.0",
     "@capawesome/capacitor-screen-orientation": "^2.0.2",
     "@ionic/angular": "^6.1.9",
-    "@ng-select/ng-select": "^9.1.0",
     "@videojs/themes": "^1.0.1",
     "chart.js": "^3.8.2",
     "com.virtuoworks.cordova-plugin-canvascamera": "^1.2.2",

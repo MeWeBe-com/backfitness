@@ -86,36 +86,6 @@
           *ngIf="submitted && getControl.challenges.errors?.required">Challenges are required*</ion-note>
       </ion-item>
 
-      <!-- <div [ngClass]="pltfrm == 'ios' ? 'ng-padding-ios' : 'ng-padding-md'">
-        <ng-select [ngClass]="pltfrm == 'ios' ? 'custom-ng-select-ios' : 'custom-ng-select-md'" [items]="challengeList"
-          bindLabel="name" bindValue="id" [dropdownPosition]="'top'" [multiple]="true" [closeOnSelect]="false"
-          placeholder="Challenge" [searchable]="false" formControlName="challenges">
-
-          <ng-template ng-multi-label-tmp let-items="items">
-            <div class="d-flex" *ngFor="let item of (items ? items.slice(0,3): [])">
-              <span>
-                &nbsp;{{ item.name }},&nbsp;
-              </span>
-            </div>
-            <ng-container *ngIf="items.length > 3">
-              <span>{{items.length - 3}} more...</span>
-            </ng-container>
-          </ng-template>
-
-          <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
-            <div class="d-flex"
-              [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
-              <div style="width: 80%;">{{item.name}}</div>
-              <div style="text-align: center; width: 20%;">
-                <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
-              </div>
-            </div>
-          </ng-template>
-        </ng-select>
-        <ion-note slot="error" [ngClass]="pltfrm == 'ios' ? 'error-note-ios' : 'error-note-md'" color="danger"
-          *ngIf="submitted && getControl.challenges.errors?.required">Challenges are required*</ion-note>
-      </div> -->
-
       <ion-item mode="md">
         <ion-label position="stacked">Client is a Red flag</ion-label>
         <ion-select interface="popover" formControlName="client_red_flag" mode="md">

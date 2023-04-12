@@ -17,56 +17,8 @@ export class SignupPage implements OnInit {
   signupForm: FormGroup;
   submitted: boolean = false;
   loading: boolean = false;
-  businessSectors = [
-    {
-      name: 'Yoga instructor',
-      value: 'yoga_instructor'
-    },
-    {
-      name: 'Pilates instructor',
-      value: 'pilates_instructor'
-    },
-    {
-      name: 'Movement therapist',
-      value: 'movement_therapist'
-    },
-    {
-      name: 'Strength and conditioning specialist',
-      value: 'strength_and_conditioning_specialist'
-    },
-    {
-      name: 'Student',
-      value: 'student'
-    },
-    {
-      name: 'Data coordinator',
-      value: 'data_coordinator'
-    },
-    {
-      name: 'Physiotherapist / Physical Therapist',
-      value: 'physiotherapist_physical_therapist'
-    },
-    {
-      name: 'Physiotherapy Assistant / Physical Therapy Assistant',
-      value: 'physiotherapy_physical_therapy_assistant'
-    },
-    {
-      name: 'Carer',
-      value: 'carer'
-    },
-    {
-      name: 'Nurse',
-      value: 'nurse'
-    },
-    {
-      name: 'Wellness Coach',
-      value: 'wellness_coach'
-    },
-    {
-      name: 'Medical',
-      value: 'medical'
-    }
-  ];
+
+  companies: any = [];
 
   constructor(
     public general: GeneralService,
@@ -84,6 +36,7 @@ export class SignupPage implements OnInit {
   async ionViewWillEnter() {
     await this.analytic.setCurrentScreen('Signup', 'SignupPage');
     await this.crash.setContext('Signup Page');
+    this.getAllCompanies();
   }
 
   ionViewWillLeave() {
@@ -93,14 +46,7 @@ export class SignupPage implements OnInit {
   initForm() {
     this.signupForm = this.formBuilder.group({
       fullname: ['', Validators.required],
-      business_name: ['', Validators.required],
-      business_sector: ['', Validators.required],
-      business_address: ['', Validators.required],
-      business_number: ['', Validators.required],
-      street_name: ['', Validators.required],
-      city: ['', Validators.required],
-      post_code: ['', Validators.required],
-      country: ['', Validators.required],
+      company_id: ['', Validators.required],
       email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")]],
       password: ['', [Validators.required]],
       subscribe: [false],
@@ -110,6 +56,16 @@ export class SignupPage implements OnInit {
 
   get getControl() {
     return this.signupForm.controls;
+  }
+
+  getAllCompanies() {
+    this.http.get2('GetAllCompanies', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.companies = res.data;
+      }
+    }, (e) => {
+      console.log(e)
+    })
   }
 
   onSubmit() {
@@ -135,7 +91,7 @@ export class SignupPage implements OnInit {
     this.http.get('GetUserDetails', false).subscribe(async (res: any) => {
       if (res.status == true) {
         GlobaldataService.userObject = res.data;
-        await this.analytic.logEvent('sign_up',  JSON.stringify({ user_object: res.data }));
+        await this.analytic.logEvent('sign_up', JSON.stringify({ user_object: res.data }));
         this.general.goToPage('tabs');
       }
     }, (e) => {

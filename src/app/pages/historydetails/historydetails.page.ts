@@ -69,7 +69,8 @@ export class HistorydetailsPage implements OnInit {
           formData: res.data.formData,
           videoData: res.data.videos,
           created_at: res.data.created_at,
-          username: res.data.fullname
+          username: res.data.fullname,
+          exercises: res.data.exercises
         }
       }
     }, async (e) => {

@@ -59,7 +59,7 @@
       </ion-text>
     </h3>
 
-    <ion-list mode="ios">
+    <ion-list mode="md">
       <ion-radio-group formControlName="fallRisk">
         <ion-list-header>
           <ion-label color="primary">Fall Risk</ion-label>
@@ -76,7 +76,7 @@
       </ion-radio-group>
     </ion-list>
 
-    <ion-list mode="ios">
+    <ion-list mode="md">
       <ion-radio-group formControlName="bcf">
         <ion-list-header>
           <ion-label color="primary">BCF</ion-label>
@@ -92,7 +92,7 @@
         Select 1 option*</ion-note>
     </ion-list>
 
-    <ion-list mode="ios">
+    <ion-list mode="md">
       <ion-list-header>
         <ion-label color="primary">PVLA DSS</ion-label>
       </ion-list-header>
@@ -105,7 +105,7 @@
 
     </ion-list>
 
-    <ion-list mode="ios">
+    <ion-list mode="md">
       <ion-list-header>
         <ion-label color="primary">Choose Excerise</ion-label>
       </ion-list-header>
@@ -146,36 +146,25 @@
       </ion-chip>
     </div>
 
-    <ion-list mode="ios">
+    <ion-list mode="md">
       <ion-list-header>
         <ion-label color="primary">Has Client improved?
           <p>1 Least - Most 10</p>
         </ion-label>
       </ion-list-header>
     </ion-list>
-    <div class="ion-padding-horizontal">
-      <ng-select class="custom-ng-select" [items]="improved" bindLabel="name" bindValue="value" [multiple]="false"
-        [closeOnSelect]="false" dropdownPosition="top" placeholder="Client improved?" [searchable]="false"
-        formControlName="clientImproved">
+    
+    <ion-item mode="md">
+      <ion-label position="stacked">Client improved?</ion-label>
+      <ion-select interface="popover" formControlName="clientImproved" mode="md">
+        <ng-container *ngFor="let ci of improved">
+          <ion-select-option [value]="ci?.value">{{ci?.name}}</ion-select-option>
+        </ng-container>
+      </ion-select>
+    </ion-item>
+    
 
-        <ng-template ng-multi-label-tmp>
-          <span style="display:block;">Client improved</span>
-        </ng-template>
-        <ng-template ng-option-tmp let-item="item" let-index="index" let-item$="item$">
-
-          <div class="d-flex"
-            [ngStyle]="{'color': item$.selected ? 'var(--ion-color-primary)': 'var(--ion-color-dark)'}">
-            <div style="width: 80%;">{{item.name}}</div>
-            <div style="text-align: center; width: 20%;">
-              <ion-icon name="checkmark-outline" *ngIf="item$.selected"></ion-icon>
-            </div>
-          </div>
-
-        </ng-template>
-      </ng-select>
-    </div>
-
-    <ion-list mode="ios">
+    <ion-list mode="md">
       <ion-radio-group formControlName="responderSpeed">
         <ion-list-header>
           <ion-label color="primary">Responder Speed</ion-label>
@@ -198,7 +187,7 @@
       </ion-radio-group>
     </ion-list>
 
-    <ion-item mode="ios">
+    <ion-item mode="md">
       <ion-label position="floating">Notes</ion-label>
       <ion-textarea rows="4" formControlName="notes"></ion-textarea>
     </ion-item>

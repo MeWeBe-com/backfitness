@@ -5,7 +5,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
-import { NgSelectModule } from '@ng-select/ng-select';
 import { NgChartsModule } from "ng2-charts";
 
 import { VideoplayerComponent } from "./videoplayer/videoplayer.component";
@@ -36,7 +35,6 @@ import { TimesPipe } from 'src/app/pipes/times.pipe';
     IonicModule,
     RouterModule,
     ReactiveFormsModule,
-    NgSelectModule,
     NgChartsModule
   ],
   exports: [

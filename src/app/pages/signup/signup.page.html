@@ -7,7 +7,7 @@
   <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
     <div class="ion-padding-horizontal">
       <ion-item mode="md">
-        <ion-label position="floating">
+        <ion-label position="stacked">
           <div class="my-label">
             <ion-icon slot="start" name="person-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Full Name&nbsp;
@@ -20,136 +20,24 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="floating">
+        <ion-label position="stacked">
           <div class="my-label">
             <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Busniess Name&nbsp;
+            &nbsp;Company&nbsp;
             <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.business_name.errors?.required">is required*</span>
+              <span class="text-danger" *ngIf="getControl.company_id.errors?.required">is required*</span>
             </ng-container>
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Busniess name" formControlName="business_name"
-          enterkeyhint="next"></ion-input>
-      </ion-item>
-
-      <!-- <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Business Sector&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.business_sector.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-input type="text" placeholder="Business sector" formControlName="business_sector"
-          enterkeyhint="next"></ion-input>
-      </ion-item> -->
-
-      <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Business Sector&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.business_sector.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-select interface="popover" placeholder="Business Sector" formControlName="business_sector">
-          <ng-container *ngFor="let bs of businessSectors">
-            <ion-select-option [value]="bs?.value">{{bs?.name}}</ion-select-option>
-          </ng-container>          
+        <ion-select interface="popover" formControlName="company_id">
+          <ng-container *ngFor="let co of companies">
+            <ion-select-option [value]="co?.id">{{co?.company_name}}</ion-select-option>
+          </ng-container>
         </ion-select>
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Business Address&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.business_address.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-input type="text" placeholder="Busniess address" formControlName="business_address" enterkeyhint="next">
-        </ion-input>
-      </ion-item>
-
-      <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Business Number&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.business_number.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-input type="tel" placeholder="Busniess number" formControlName="business_number" enterkeyhint="next">
-        </ion-input>
-      </ion-item>
-
-      <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="pin-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Street Name&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.street_name.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-textarea type="text" placeholder="Street" rows="3" formControlName="street_name" enterkeyhint="next">
-        </ion-textarea>
-      </ion-item>
-
-      <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Town / City&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.city.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-input type="text" placeholder="Town / City" formControlName="city" enterkeyhint="next">
-        </ion-input>
-      </ion-item>
-
-      <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Zip / Postal Code&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.post_code.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-input type="text" placeholder="Zip / Postal code" formControlName="post_code" enterkeyhint="next">
-        </ion-input>
-      </ion-item>
-
-      <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="location-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Country&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.country.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-input type="text" placeholder="Country" formControlName="country" enterkeyhint="next">
-        </ion-input>
-      </ion-item>
-
-      <ion-item mode="md">
-        <ion-label position="floating">
+        <ion-label position="stacked">
           <div class="my-label">
             <ion-icon slot="start" name="mail-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Email&nbsp;
@@ -165,7 +53,7 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="floating">
+        <ion-label position="stacked">
           <div class="my-label">
             <ion-icon slot="start" name="lock-closed-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Password&nbsp;

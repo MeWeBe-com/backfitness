@@ -16,7 +16,6 @@ import { File } from '@awesome-cordova-plugins/file/ngx';
 import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
 
 import { NgChartsModule } from 'ng2-charts';
-import { NgSelectModule } from '@ng-select/ng-select';
 import { CountdownModule } from 'ngx-countdown';
 import { ForgetpasswordComponent } from './components/forgetpassword/forgetpassword.component';
 
@@ -33,7 +32,6 @@ import { ForgetpasswordComponent } from './components/forgetpassword/forgetpassw
     HttpClientModule,
     ReactiveFormsModule,
     NgChartsModule,
-    NgSelectModule,
     CountdownModule
   ],
   providers: [   

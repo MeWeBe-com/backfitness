@@ -7,7 +7,6 @@ import { IonicModule } from '@ionic/angular';
 import { PatientdetailPageRoutingModule } from './patientdetail-routing.module';
 
 import { PatientdetailPage } from './patientdetail.page';
-import { NgSelectModule } from '@ng-select/ng-select';
 import { ComponentsModule } from 'src/app/components/components.module';
 
 @NgModule({
@@ -16,7 +15,6 @@ import { ComponentsModule } from 'src/app/components/components.module';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    NgSelectModule,
     ComponentsModule,
     PatientdetailPageRoutingModule
   ],
