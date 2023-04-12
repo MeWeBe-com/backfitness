@@ -127,20 +127,20 @@
     <div class="ion-padding">
       <ion-item>
         <ion-label position="stacked">Balance</ion-label>
-        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
-          (ionChange)="balanceChange($event)"></ion-range>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" class="rangeSlide" [debounce]="500"
+          (ionChange)="balanceChange($event)" mode="ios"></ion-range>
       </ion-item>
 
       <ion-item>
         <ion-label position="stacked">Core</ion-label>
-        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
-          (ionChange)="coreChange($event)"></ion-range>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" class="rangeSlide" [debounce]="500"
+          (ionChange)="coreChange($event)" mode="ios"></ion-range>
       </ion-item>
 
       <ion-item>
         <ion-label position="stacked">Flexibility</ion-label>
-        <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
-          (ionChange)="flexChange($event)"></ion-range>
+        <ion-range [pin]="true" [pinFormatter]="pinFormatter" class="rangeSlide" [debounce]="500"
+          (ionChange)="flexChange($event)" mode="ios"></ion-range>
       </ion-item>
     </div>
   </ng-container>

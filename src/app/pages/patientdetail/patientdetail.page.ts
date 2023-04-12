@@ -103,7 +103,7 @@ export class PatientdetailPage implements OnInit {
   pltfrm: string;
   user: any;
 
-  selectedMotionScale: any;
+  selectedMotionScale: number = 0;
   selectedScreeningType: any;
   bodyPainPart = [
     {name: 'Upper', value:'upper'},
@@ -129,15 +129,18 @@ export class PatientdetailPage implements OnInit {
   async ionViewWillEnter() {
     await this.analytic.setCurrentScreen('Add Client', 'AddClientPage');
     await this.crash.setContext('Add Client Page');
-    this.selectedPainType = 'none';
-    this.selectedUser = undefined;
-    this.selectedMotionScale = undefined;
     this.user = GlobaldataService.userObject;
     this.pltfrm = Capacitor.getPlatform();
     this.getFormFields();
     this.getCompanies();
     this.getScreeningTypeList();
     this.getClientList();
+  }
+
+  ionViewDidLeave(){
+    this.selectedPainType = 'none';
+    this.selectedUser = undefined;
+    this.selectedMotionScale = 0;
   }
 
   ionViewDidEnter() {

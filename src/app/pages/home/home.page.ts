@@ -189,11 +189,11 @@ export class HomePage implements OnInit {
           text: 'Okay',
           role: 'confirm',
           handler: async () => {
-            await this.analytic.logEvent('logout', JSON.stringify({ user: GlobaldataService.userObject }));
             GlobaldataService.clearGobal();
             this.user = undefined;
             this.storage.clear();
             this.general.goToPage('login');
+            await this.analytic.logEvent('logout', JSON.stringify({ user: GlobaldataService.userObject }));
           },
         },
       ],

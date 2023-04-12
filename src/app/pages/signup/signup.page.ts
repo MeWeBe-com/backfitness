@@ -76,26 +76,12 @@ export class SignupPage implements OnInit {
     this.http.post2('Register', this.signupForm.value, true).subscribe(async (res: any) => {
       this.general.stopLoading();
       if (res.status == true) {
-        GlobaldataService.loginToken = res.access_token;
-        await this.storage.setObject('login_token', { token: res.access_token })
-        this.getUserDetails();
+        this.general.presentAlert('Success', res.data.message);
       } else {
         this.general.presentToast(res.message);
       }
     }, (e) => {
       this.general.stopLoading()
-    })
-  }
-
-  getUserDetails() {
-    this.http.get('GetUserDetails', false).subscribe(async (res: any) => {
-      if (res.status == true) {
-        GlobaldataService.userObject = res.data;
-        await this.analytic.logEvent('sign_up', JSON.stringify({ user_object: res.data }));
-        this.general.goToPage('tabs');
-      }
-    }, (e) => {
-      console.log(e);
     })
   }
 

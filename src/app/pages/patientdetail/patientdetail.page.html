@@ -21,21 +21,21 @@
   <ng-container *ngIf="segmentValue == 'new'">
     <form [formGroup]="clientForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
       <ion-item mode="md">
-        <ion-label position="stacked">Full Name</ion-label>
+        <ion-label position="stacked" class="my-label">Full Name</ion-label>
         <ion-input type="text" formControlName="full_name"></ion-input>
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.full_name.errors?.required">Full Name is
           required*</ion-note>
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">Email</ion-label>
+        <ion-label position="stacked" class="my-label">Email</ion-label>
         <ion-input type="email" formControlName="email_address"></ion-input>
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.email_address.errors?.required">Email is
           required*</ion-note>
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">Gender</ion-label>
+        <ion-label position="stacked" class="my-label">Gender</ion-label>
         <ion-select interface="popover" formControlName="gender">
           <ion-select-option value="female">Female</ion-select-option>
           <ion-select-option value="male">Male</ion-select-option>
@@ -45,7 +45,7 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">Age Range</ion-label>
+        <ion-label position="stacked" class="my-label">Age Range</ion-label>
         <ion-select interface="popover" formControlName="age_range" mode="md">
           <ng-container *ngFor="let ag of ageList">
             <ion-select-option [value]="ag?.value">{{ag?.name}}</ion-select-option>
@@ -57,14 +57,14 @@
       </ion-item>
 
       <ion-item mode="md" (click)="openPicker()">
-        <ion-label position="stacked">Select Height</ion-label>
+        <ion-label position="stacked" class="my-label">Select Height</ion-label>
         <ion-input [value]="height" readonly formControlName="height"></ion-input>
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.height.errors?.required">Height is
           required*</ion-note>
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">Work Status</ion-label>
+        <ion-label position="stacked" class="my-label">Work Status</ion-label>
         <ion-select interface="popover" formControlName="work_status" mode="md">
           <ng-container *ngFor="let ws of workList">
             <ion-select-option [value]="ws?.id">{{ws?.name}}</ion-select-option>
@@ -76,8 +76,8 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">Challenges</ion-label>
-        <ion-select interface="popover" [multiple]="true" formControlName="challenges" mode="md" (ionChange)="challengeChange($event)">
+        <ion-label position="stacked" class="my-label">Challenges</ion-label>
+        <ion-select interface="popover" [multiple]="true" formControlName="challenges" mode="ios" (ionChange)="challengeChange($event)">
           <ng-container *ngFor="let ch of challengeList">
             <ion-select-option [value]="ch?.id">{{ch?.name}}</ion-select-option>
           </ng-container>
@@ -87,7 +87,7 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">Client is a Red flag</ion-label>
+        <ion-label position="stacked" class="my-label">Client is a Red flag</ion-label>
         <ion-select interface="popover" formControlName="client_red_flag" mode="md">
           <ng-container *ngFor="let rf of redFlag">
             <ion-select-option [value]="rf?.value">{{rf?.name}}</ion-select-option>
@@ -99,7 +99,7 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">Client is a Yellow flag</ion-label>
+        <ion-label position="stacked" class="my-label">Client is a Yellow flag</ion-label>
         <ion-select interface="popover" formControlName="client_yellow_flag" mode="md">
           <ng-container *ngFor="let yf of yellowFlag">
             <ion-select-option [value]="yf?.value">{{yf?.name}}</ion-select-option>
@@ -111,7 +111,7 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">Client is a Cauda equina</ion-label>
+        <ion-label position="stacked" class="my-label">Client is a Cauda equina</ion-label>
         <ion-select interface="popover" formControlName="client_cauda_flag" mode="md">
           <ng-container *ngFor="let ce of caudaEquina">
             <ion-select-option [value]="ce?.value">{{ce?.name}}</ion-select-option>
@@ -122,7 +122,7 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked">What is your Function Challenge?</ion-label>
+        <ion-label position="stacked" class="my-label">What is your Function Challenge?</ion-label>
         <ion-textarea type="text" formControlName="functional_challenge"></ion-textarea>
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.functional_challenge.errors?.required">
           Function challenge is required*
@@ -131,7 +131,7 @@
 
       <ng-container *ngIf="user?.role == 'Master User'">
         <ion-item mode="md">
-          <ion-label position="stacked">Select Company</ion-label>
+          <ion-label position="stacked" class="my-label">Select Company</ion-label>
           <ion-select interface="popover" formControlName="company_id" mode="md">
             <ng-container *ngFor="let co of companies">
               <ion-select-option [value]="co?.id">{{co?.company_name}}</ion-select-option>
@@ -145,7 +145,7 @@
       </ng-container>
 
       <ion-item lines="none" style="margin-top: 10px;">
-        <ion-label class="ion-text-wrap" style="font-size: 11px;">By ticking this box you agree to our standard terms
+        <ion-label class="ion-text-wrap my-label" style="font-size: 11px;">By ticking this box you agree to our standard terms
           and conditions and GDPR compliance.</ion-label>
         <ion-checkbox slot="start" formControlName="gdpr"></ion-checkbox>
         <ion-note slot="error" style="display: block;" color="danger"
@@ -241,8 +241,8 @@
           <ion-label position="stacked" style="padding-bottom: 5px;">Motion Scale</ion-label>
           <div style="font-size: 12px;margin: 10px 0;">How much are you affected by the functional challenge this week ?
           </div>
-          <ion-range [pin]="true" [pinFormatter]="pinFormatter" (ionChange)="motionScaleChange($event)"
-            style="padding: 0px; margin-top: 5px;">
+          <ion-range [pin]="true" [pinFormatter]="pinFormatter" [(ngModel)]="selectedMotionScale" (ionChange)="motionScaleChange($event)"
+            style="padding: 0px; margin-top: 5px;" mode="ios">
             <div slot="start">Not Able</div>
             <div slot="end">Able</div>
           </ion-range>
@@ -261,7 +261,7 @@
         <ng-container *ngIf="selectedScreeningType == '3'">
           <!-- <app-humanbody (onPartSelection)="onBodyPartSelection($event)"></app-humanbody> -->
           <ion-item mode="md" class="ion-margin-top">
-            <ion-label class="ion-text-wrap" style="font-size: 14px;" position="stacked">Do you have pain or discomfort
+            <ion-label class="ion-text-wrap" position="stacked">Do you have pain or discomfort
               in the Upper body or lower body or both?</ion-label>
             <ion-select interface="popover" [(ngModel)]="selectedPainType">
               <ng-container *ngFor="let bp of bodyPainPart">

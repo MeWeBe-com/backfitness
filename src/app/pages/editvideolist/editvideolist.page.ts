@@ -151,7 +151,7 @@ export class EditvideolistPage implements OnInit {
           this.videosList[this.videoIndexForVirtual].video_detail_id = res.data.video_detail_id;
           this.videosList[this.videoIndexForVirtual].recording_type = res.data.recording_type;
           setTimeout(() => {
-            this.isVideoUploadModalOpen = true;
+            //this.isVideoUploadModalOpen = true;
             this.showForm = true;
           }, 500)
         } else {
@@ -161,7 +161,7 @@ export class EditvideolistPage implements OnInit {
         async (e) => {
           await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
           await this.general.stopLoading();
-          this.isVideoUploadErrorModalOpen = true;
+          //this.isVideoUploadErrorModalOpen = true;
           console.log(e)
         })
     }
@@ -221,14 +221,14 @@ export class EditvideolistPage implements OnInit {
         this.videosList[i].video_detail_id = res.data.video_detail_id;
         this.videosList[i].recording_type = res.data.recording_type;
         setTimeout(() => {
-          this.isVideoUploadModalOpen = true;
+          //this.isVideoUploadModalOpen = true;
           this.showForm = true;
         }, 500)
       }
     }, async (e) => {
       await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
       await this.general.stopLoading();
-      this.isVideoUploadErrorModalOpen = true;
+      //this.isVideoUploadErrorModalOpen = true;
       console.log(e)
     })
   }
