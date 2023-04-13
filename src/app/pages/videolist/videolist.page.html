@@ -106,7 +106,7 @@
     </ion-card>
   </ng-container>
 
-  <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" backdrop-dismiss="false">
+  <ion-popover #popover class="timerPopover" [isOpen]="isOpen" (didDismiss)="isOpen = false" backdrop-dismiss="false">
     <ng-template>
       <ion-content class="ion-padding">
         <div>
@@ -117,7 +117,7 @@
             <ion-text color="danger">(Press Record Immediately)</ion-text>
           </p>
         </div>
-        <countdown #countdown [config]="{leftTime: 4, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!
+        <countdown #countdown [config]="{leftTime: 1, demand: false}" (event)="timesUp($event)">$!h!:$!m!:$!s!
         </countdown>
       </ion-content>
     </ng-template>
