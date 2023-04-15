@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, NgZone } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { HttpService } from 'src/app/providers/http.service';
 import { StorageService } from '../../providers/storage.service';
@@ -6,6 +6,8 @@ import { GeneralService } from '../../providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
+import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-profile',
@@ -17,56 +19,9 @@ export class ProfilePage implements OnInit {
   profileForm: FormGroup;
   submitted: boolean = false;
   loading: boolean = false;
-  businessSectors = [
-    {
-      name: 'Yoga instructor',
-      value: 'yoga_instructor'
-    },
-    {
-      name: 'Pilates instructor',
-      value: 'pilates_instructor'
-    },
-    {
-      name: 'Movement therapist',
-      value: 'movement_therapist'
-    },
-    {
-      name: 'Strength and conditioning specialist',
-      value: 'strength_and_conditioning_specialist'
-    },
-    {
-      name: 'Student',
-      value: 'student'
-    },
-    {
-      name: 'Data coordinator',
-      value: 'data_coordinator'
-    },
-    {
-      name: 'Physiotherapist / Physical Therapist',
-      value: 'physiotherapist_physical_therapist'
-    },
-    {
-      name: 'Physiotherapy Assistant / Physical Therapy Assistant',
-      value: 'physiotherapy_physical_therapy_assistant'
-    },
-    {
-      name: 'Carer',
-      value: 'carer'
-    },
-    {
-      name: 'Nurse',
-      value: 'nurse'
-    },
-    {
-      name: 'Wellness Coach',
-      value: 'wellness_coach'
-    },
-    {
-      name: 'Medical',
-      value: 'medical'
-    }
-  ];
+  companies: any = [];
+  isModalOpen: boolean = false;
+  subscription: any;
 
   constructor(
     public general: GeneralService,
@@ -74,7 +29,10 @@ export class ProfilePage implements OnInit {
     private storage: StorageService,
     public http: HttpService,
     public crash: CrashlyticsService,
-    public analytic: AnalyticsService
+    public analytic: AnalyticsService,
+    private iab: InAppBrowser,
+    private alertController: AlertController,
+    private zone: NgZone
   ) { }
 
   ngOnInit() {
@@ -82,8 +40,10 @@ export class ProfilePage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
-    await this.crash.setContext('Profile Page');
+    //await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
+    //await this.crash.setContext('Profile Page');
+    this.getAllCompanies();
+    this.getSubscriptionDetail();
   }
 
   ionViewDidEnter() {
@@ -97,18 +57,23 @@ export class ProfilePage implements OnInit {
   initForm() {
     this.profileForm = this.formBuilder.group({
       user_id: [''],
-      company_id: [''],
       fullname: ['', Validators.required],
-      business_name: ['', Validators.required],
-      business_sector: ['', Validators.required],
-      business_address: ['', Validators.required],
-      business_number: ['', Validators.required],
-      street_name: ['', Validators.required],
-      city: ['', Validators.required],
-      post_code: ['', Validators.required],
-      country: ['', Validators.required],
+      company_id: [''],
       email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")]],
-      password: [''],
+      password: ['']
+    })
+  }
+
+  getAllCompanies() {
+    this.http.get2('GetAllCompanies', false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.companies = res.data;
+        setTimeout(() => {
+          this.profileForm.patchValue({ company_id: GlobaldataService.userObject.company_id })
+        }, 500)
+      }
+    }, (e) => {
+      console.log(e)
     })
   }
 
@@ -134,6 +99,64 @@ export class ProfilePage implements OnInit {
     }, (e) => {
       this.general.stopLoading()
     })
+  }
+
+  getSubscriptionDetail() {
+    this.http.get('Subscriptions/' + 50, false).subscribe((res: any) => {
+      if (res.status == true) {
+        this.subscription = res.data.subscription;
+      }
+    }, (e) => {
+      console.log(e)
+    })
+  }
+
+  async cancelSubsription(url) {
+    const alert = await this.alertController.create({
+      header: 'Warning!',
+      message: 'Are you sure you want to cancel subscription?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+        }, {
+          text: 'Confirm',
+          handler: () => {
+            this.openBrowser(url)
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  openBrowser(url: string) {
+    const options: InAppBrowserOptions = {
+      zoom: 'no',
+      location: 'no',
+      toolbar: 'no',
+      fullscreen: 'yes',
+      clearcache: 'no',
+      clearsessioncache: 'no',
+      cleardata: 'no',
+      hardwareback: 'no',
+      useWideViewPort: 'no',
+      enableViewportScale: 'yes',
+      presentationstyle: 'fullscreen'
+    };
+    const browser = this.iab.create(url, '_blank', options);
+
+    browser.on('loadstart').subscribe((res) => {
+      if (res.url == 'https://alphacms2.mymotion.ai/login') {
+        browser.close();
+        this.zone.run(() => {
+          this.getSubscriptionDetail();
+        })
+      }
+    }, err => {
+      console.error(err);
+    });
   }
 
 }

@@ -14,6 +14,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { MediaCapture } from '@awesome-cordova-plugins/media-capture/ngx';
 import { File } from '@awesome-cordova-plugins/file/ngx';
 import { FileTransfer } from '@awesome-cordova-plugins/file-transfer/ngx';
+import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 import { NgChartsModule } from 'ng2-charts';
 import { CountdownModule } from 'ngx-countdown';
@@ -38,6 +39,7 @@ import { ForgetpasswordComponent } from './components/forgetpassword/forgetpassw
     MediaCapture,
     FileTransfer,
     File,
+    InAppBrowser,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }
   ],
   bootstrap: [AppComponent],
