@@ -40,8 +40,8 @@ export class ProfilePage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    //await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
-    //await this.crash.setContext('Profile Page');
+    await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
+    await this.crash.setContext('Profile Page');
     this.getAllCompanies();
     this.getSubscriptionDetail();
   }
@@ -88,11 +88,10 @@ export class ProfilePage implements OnInit {
     }
     this.http.post('UpdateProfile', this.profileForm.value, true).subscribe(async (res: any) => {
       this.general.stopLoading();
-      console.log(res)
       if (res.status == true) {
-        //GlobaldataService.loginToken = res.access_token;
-        //await this.storage.setObject('login_token', { token: res.access_token })
-
+        GlobaldataService.userObject = res.data;
+        this.storage.setObject('userObject', res.data);
+        this.general.presentToast('Profile update successfull')
       } else {
         this.general.presentToast(res.message);
       }
@@ -111,10 +110,10 @@ export class ProfilePage implements OnInit {
     })
   }
 
-  async cancelSubsription(url) {
+  async cancelSubsription(url, status) {
     const alert = await this.alertController.create({
       header: 'Warning!',
-      message: 'Are you sure you want to cancel subscription?',
+      message: status == 'active' ? 'Are you sure you want to cancel subscription?': 'Are you sure you want to Re-subscribe?',
       buttons: [
         {
           text: 'Cancel',
@@ -146,17 +145,11 @@ export class ProfilePage implements OnInit {
       presentationstyle: 'fullscreen'
     };
     const browser = this.iab.create(url, '_blank', options);
-
-    browser.on('loadstart').subscribe((res) => {
-      if (res.url == 'https://alphacms2.mymotion.ai/login') {
-        browser.close();
-        this.zone.run(() => {
-          this.getSubscriptionDetail();
-        })
-      }
-    }, err => {
-      console.error(err);
-    });
+    browser.on('exit').subscribe((res) => {
+      this.zone.run(() => {
+        this.getSubscriptionDetail();
+      })
+    })
   }
 
 }

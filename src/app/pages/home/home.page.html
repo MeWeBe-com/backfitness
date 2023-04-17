@@ -19,6 +19,7 @@
     <ng-container *ngIf="showToggle">
       <div class="togg">
        <ion-toggle (ionChange)="toggleChange($event)" mode="md"></ion-toggle>
+       Show Pose
       </div>
     </ng-container>
 
@@ -30,9 +31,9 @@
 
   <div class="data ion-padding">
     <ion-card mode="ios" class="ion-no-margin ion-padding">
-      <h3>
-        <ion-text color="primary">MyMotion bunisess app v{{appInfo?.version}}</ion-text>
-      </h3>
+      <h5>
+        <ion-text color="primary">MyMotion business app v{{appInfo?.version}}</ion-text>
+      </h5>
       <ng-container>
         <div>
           <p>Name: {{user?.fullname}}</p>

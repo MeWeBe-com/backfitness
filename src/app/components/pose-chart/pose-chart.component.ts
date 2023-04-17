@@ -16,6 +16,12 @@ export class PoseChartComponent implements OnInit {
 
   public lineChartOptions: ChartOptions<'line'> = {
     responsive: true,
+    scales: {
+      y: {
+          suggestedMin: -2,
+          suggestedMax: 2
+      }
+    },
     plugins: {
       tooltip: {
         enabled: false

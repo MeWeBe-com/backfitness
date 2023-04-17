@@ -92,6 +92,7 @@ export class HomePage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    console.log(GlobaldataService.userObject);
     this.getAppData();
     this.type = 'sensor';
     this.isLeaving = false;

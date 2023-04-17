@@ -120,10 +120,16 @@
                 <p>Status: {{(sub?.status).toUpperCase()}}</p>
                 <p>Id: {{sub?.subscription_id}}</p>
 
+                <ng-container *ngIf="sub.status != 'active'">
+                  <h4><ion-text color="primary">Note: </ion-text></h4>
+                  <p>
+                    Your subscription will stay active for your subscribed period - Contact us for more information
+                  </p>
+                </ng-container>
               </div>
               <div>
-                <ion-button fill="outline" color="primary" shape="round" expand="block" (click)="cancelSubsription(sub.url)">
-                  {{sub?.status == 'active' ? 'Cancel Subscription' : 'Activate Subscription'}}
+                <ion-button fill="outline" color="primary" shape="round" expand="block" (click)="cancelSubsription(sub.url, sub.status)">
+                  {{sub?.status == 'active' ? 'Suspend Subscription' : 'Activate Subscription'}}
                 </ion-button>
               </div>
             </ion-card-content>

@@ -16,6 +16,12 @@ export class HistoryChartComponent implements OnInit {
 
   public lineChartOptions: ChartOptions<'line'> = {
     responsive: true,
+    scales: {
+        y: {
+            suggestedMin: -3,
+            suggestedMax: 3
+        }
+    },
     plugins: {
       tooltip: {
         enabled: false

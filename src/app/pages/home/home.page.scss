@@ -7,7 +7,7 @@ ion-content {
         overflow-y: scroll;
 
         ion-card {
-            h3 {
+            h5 {
                 margin: 0 0 20px 0;
             }
 
@@ -135,13 +135,13 @@ ion-content {
         }
         .togg{
             position: absolute;
-            right: 13%;
-            //font-size: 30px;
+            right: 11%;
             bottom: 40%;
             display: flex;
             justify-content: center;
             align-items: center;
-            
+            flex-direction: column;
+            color: var(--ion-color-primary);            
         }
 
         #video{
