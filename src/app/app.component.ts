@@ -4,6 +4,7 @@ import { Platform } from '@ionic/angular';
 import { ScreenOrientation, OrientationType } from '@capawesome/capacitor-screen-orientation';
 import { CrashlyticsService } from './providers/crashlytics.service';
 import { Capacitor } from '@capacitor/core';
+import { EventsService } from './providers/events.service';
 
 @Component({
   selector: 'app-root',
@@ -11,12 +12,24 @@ import { Capacitor } from '@capacitor/core';
   styleUrls: ['app.component.scss'],
 })
 export class AppComponent {
-  
+  isTrailModalOpen: boolean = false;
+  subscription_link: any;
+
   constructor(
     private platform: Platform,
-    public crash: CrashlyticsService
+    public crash: CrashlyticsService,
+    public events: EventsService
   ) {
     this.initializeApp();
+
+    this.events.receiveLogin().subscribe((res: any)=>{
+      console.log(res);
+
+      if(res.user_subscription ==false){
+        this.isTrailModalOpen = true;
+        this.subscription_link = res.subscription_link;
+      }
+    })
   }
 
   initializeApp(){
@@ -34,5 +47,9 @@ export class AppComponent {
   lockOrientation = async () => {
     await ScreenOrientation.lock({ type: OrientationType.PORTRAIT });
   };
+
+  openBrowser(){
+    open(this.subscription_link, '_blank')
+  }
 
 }

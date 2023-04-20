@@ -1,3 +1,28 @@
 <ion-app>
   <ion-router-outlet></ion-router-outlet>
+
+  <ion-modal #freeModal [isOpen]="isTrailModalOpen" backdrop-dismiss="false" (ionModalDidDismiss)="isTrailModalOpen = false">
+    <ng-template>
+      <ion-content>
+        <div class="container">
+          <h4 class="ion-text-center">
+            <ion-text color="primary">Subscription Alert!</ion-text>
+          </h4>
+
+          <div class="details ion-margin ion-padding">
+            <div class="head ion-text-center">
+              You do not have a subscription, <br/> click SETUP PAYMENT to go to the website and Subscribe for this account.
+            </div>
+          </div>
+        </div>
+
+        <div class="share">
+          <ion-button class="my-btn" expand="block" shape="round" (click)="openBrowser()">
+            SETUP PAYMENT
+          </ion-button>
+        </div>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-app>
