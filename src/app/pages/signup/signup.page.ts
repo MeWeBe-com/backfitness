@@ -6,6 +6,7 @@ import { GeneralService } from '../../providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-signup',
@@ -34,8 +35,10 @@ export class SignupPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Signup', 'SignupPage');
-    await this.crash.setContext('Signup Page');
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('Signup', 'SignupPage');
+      await this.crash.setContext('Signup Page');
+    }
     this.getAllCompanies();
   }
 

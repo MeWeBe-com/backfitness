@@ -8,6 +8,7 @@ import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { AlertController } from '@ionic/angular';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-profile',
@@ -22,6 +23,58 @@ export class ProfilePage implements OnInit {
   companies: any = [];
   isModalOpen: boolean = false;
   subscription: any;
+  isOwner:boolean = false;
+
+  businessSectors = [
+    {
+      name: 'Yoga instructor',
+      value: 'yoga_instuctor'
+    },
+    {
+      name: 'Pilates instructor',
+      value: 'pilates_instructor'
+    },
+    {
+      name: 'Movement therapist',
+      value: 'movement_therapist'
+    },
+    {
+      name: 'Strength and conditioning specialist',
+      value: 'strength_and_conditioning_specialist'
+    },
+    {
+      name: 'Student',
+      value: 'student'
+    },
+    {
+      name: 'Data coordinator',
+      value: 'data_coordinator'
+    },
+    {
+      name: 'Physiotherapist / Physical Therapist',
+      value: 'physiotherapist_physical'
+    },
+    {
+      name: 'Physiotherapy Assistant / Physical Therapy Assistant',
+      value: 'physiotherapy_assistant'
+    },
+    {
+      name: 'Carer',
+      value: 'carer'
+    },
+    {
+      name: 'Nurse',
+      value: 'nurse'
+    },
+    {
+      name: 'Wellness Coach',
+      value: 'wellness_coach'
+    },
+    {
+      name: 'Medical',
+      value: 'medical'
+    }
+  ];
 
   constructor(
     public general: GeneralService,
@@ -40,13 +93,16 @@ export class ProfilePage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
-    await this.crash.setContext('Profile Page');
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
+      await this.crash.setContext('Profile Page');
+    }
     this.getAllCompanies();
     this.getSubscriptionDetail();
   }
 
   ionViewDidEnter() {
+    this.isOwner = !GlobaldataService.userObject.company_owner;
     this.profileForm.patchValue(GlobaldataService.userObject)
   }
 
@@ -57,10 +113,18 @@ export class ProfilePage implements OnInit {
   initForm() {
     this.profileForm = this.formBuilder.group({
       user_id: [''],
-      fullname: ['', Validators.required],
       company_id: [''],
+      fullname: ['', Validators.required],
+      business_name: ['', Validators.required],
+      business_sector: ['', Validators.required],
+      business_address: ['', Validators.required],
+      business_number: ['', Validators.required],
+      company_owner: [false],
+      street_name: [''],
+      city: [''],
+      post_code: [''],
       email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")]],
-      password: ['']
+      password: [''],
     })
   }
 
