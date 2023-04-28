@@ -8,6 +8,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { ActivatedRoute } from '@angular/router';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-videolist',
@@ -45,6 +46,7 @@ export class VideolistPage implements OnInit {
   balance: any = '';
   core: any = '';
   flex: any = '';
+  screenType: any = undefined;
 
   constructor(
     public camera: CameraService,
@@ -59,6 +61,7 @@ export class VideolistPage implements OnInit {
   ngOnInit() {
     this.aRoute.params.subscribe((params: any) => {
       if (params.id) {
+        this.screenType = parseInt(params.id);
         this.motionScale = params.motionScale;
         this.getVideoList(GlobaldataService.patientData.company_id, params.id, params.quickType);
       }
@@ -66,23 +69,29 @@ export class VideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Screening', 'ScreeningPage');
-    await this.crash.setContext('Screening Page');
+    if (Capacitor.isNativePlatform()) {
+      await this.analytic.setCurrentScreen('Screening', 'ScreeningPage');
+      await this.crash.setContext('Screening Page');
+    }
     GlobaldataService.listenerPage = 'videolist';
     this.clearVars();
     this.userData = GlobaldataService.userObject;
     this.patientData = GlobaldataService.patientData;
-    await this.connectionManager();
+    if (Capacitor.isNativePlatform()) {
+      await this.connectionManager();
+    }
   }
 
   ionViewDidEnter() {
     this.myContent.scrollToPoint(0, 0);
     this.addListeners();
-    this.connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
-    if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
-      if (this.connectedDevices.length <= 0) {
-        this.general.presentToast('Please connect atleast 1 sensor!');
-        this.general.goToPage('tabs/sensors');
+    if (this.screenType && this.screenType != 2) {
+      this.connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
+      if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
+        if (this.connectedDevices.length <= 0) {
+          this.general.presentToast('Please connect atleast 1 sensor!');
+          this.general.goToPage('tabs/sensors');
+        }
       }
     }
   }
