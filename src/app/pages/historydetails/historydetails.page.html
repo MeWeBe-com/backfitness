@@ -25,24 +25,30 @@
         <ion-col size="8">Date: {{userDetail?.created_at | dates }}</ion-col>
         <ion-col size="4">Time: {{userDetail?.created_at | times }}</ion-col>
 
-        <ion-col size="8">Type: {{userDetail?.user?.type  }}</ion-col>
-        <ion-col size="12">Assigned Exercises: <br/>
+        <ion-col size="8">Type: {{userDetail?.user?.type }}</ion-col>
+        <ion-col size="9">Assigned Exercises: <br />
           <ng-container *ngFor="let ex of userDetail?.exercises">
             {{ex?.name}},
           </ng-container>
-          </ion-col>
+        </ion-col>
+
+        <ion-col size="3">
+          <ion-button fill="clear" size="small" (click)="isExerciseModalOpen = true">View More</ion-button>
+        </ion-col>
       </ion-row>
 
       <ion-row>
         <ion-col size="4" *ngIf="userDetail?.user?.balance != null">Balance: {{userDetail?.user?.balance }}</ion-col>
         <ion-col size="4" *ngIf="userDetail?.user?.core != null">Core: {{userDetail?.user?.core }}</ion-col>
-        <ion-col size="4" *ngIf="userDetail?.user?.flexibility != null">Flexibility: {{userDetail?.user?.flexibility}}</ion-col>
+        <ion-col size="4" *ngIf="userDetail?.user?.flexibility != null">Flexibility:
+          {{userDetail?.user?.flexibility}}</ion-col>
       </ion-row>
 
     </ion-grid>
     <div *ngIf="userData?.role != 'Master User'">
       <ion-button expand="block" fill="outline" (click)="toEdit()">Edit Session</ion-button>
-      <ion-button expand="block" fill="outline" color="danger" (click)="deletesSession($event)">Delete Session</ion-button>
+      <ion-button expand="block" fill="outline" color="danger" (click)="deletesSession($event)">Delete
+        Session</ion-button>
     </div>
   </ion-card>
 
@@ -59,7 +65,8 @@
             </ion-text>
           </div>
           <div>
-            <ion-button size="small" (click)="generateStickman(vid?.video_detail_id, i)" mode="ios" fill="outline" [disabled]="generating_video == true">
+            <ion-button size="small" (click)="generateStickman(vid?.video_detail_id, i)" mode="ios" fill="outline"
+              [disabled]="generating_video == true">
               <ion-spinner name="circles" *ngIf="generating_video"></ion-spinner>
               {{!generating_video ? 'Generate Stickman': 'Generating'}}
             </ion-button>
@@ -126,4 +133,34 @@
     <app-form [data]="userDetail?.formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="true"
       [showAutoFill]="false" (deleteSession)="deletesSession($event)" [relationId]="relationId"></app-form>
   </div>
+
+
+  <ion-modal [isOpen]="isExerciseModalOpen" (didDismiss)="isExerciseModalOpen = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Assigned Exercises</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isExerciseModalOpen = false">
+              <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+
+        <ng-container *ngFor="let ex of userDetail?.exercises; let i = index;">
+          <div class="ion-margin-vertical">
+            <h4>{{(i+1) +"). " + ex?.name}}</h4>
+            <app-videoplayer [options]="{
+              fluid: true,
+              autoplay: false,
+              poster: ex?.video_poster,
+              sources: [{ src: ex?.video_link, type: 'video/mp4' }]}">
+            </app-videoplayer>
+          </div>
+        </ng-container>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

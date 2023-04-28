@@ -9,6 +9,7 @@ import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import SwiperCore, { Pagination } from "swiper";
 import { SwiperComponent } from "swiper/angular";
 import { AnalyticsService } from 'src/app/providers/analytics.service';
+import { Capacitor } from '@capacitor/core';
 SwiperCore.use([Pagination]);
 
 
@@ -29,6 +30,7 @@ export class HistorydetailsPage implements OnInit {
   chartData = [];
 
   generating_video: boolean = false;
+  isExerciseModalOpen: boolean = false;
 
   constructor(
     private aRoute: ActivatedRoute,
@@ -48,8 +50,10 @@ export class HistorydetailsPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('History Details', 'HistoryDetailsPage');
-    await this.crash.setContext('History Detail Page');
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('History Details', 'HistoryDetailsPage');
+      await this.crash.setContext('History Detail Page');
+    }
     this.userDetail = null;
     this.userData = GlobaldataService.userObject;
   }

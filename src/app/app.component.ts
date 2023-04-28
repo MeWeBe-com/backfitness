@@ -23,8 +23,6 @@ export class AppComponent {
     this.initializeApp();
 
     this.events.receiveLogin().subscribe((res: any)=>{
-      console.log(res);
-
       if(res.user_subscription ==false){
         this.isTrailModalOpen = true;
         this.subscription_link = res.subscription_link;

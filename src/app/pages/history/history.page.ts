@@ -5,6 +5,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { HttpService } from 'src/app/providers/http.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-history',
@@ -32,8 +33,10 @@ export class HistoryPage implements OnInit {
   }
   
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('History', 'HistoryPage');
-    await this.crash.setContext('History Page')
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('History', 'HistoryPage');
+      await this.crash.setContext('History Page')
+    }
     this.list = [];
     this.list2 = [];
     this.userData = GlobaldataService.userObject;
