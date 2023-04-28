@@ -231,25 +231,25 @@
       <ion-content class="ion-padding">
 
         <ion-item mode="md" lines="none">
-          <ion-label position="stacked">Functional Challenge</ion-label>
-          <div style="font-size: 12px;margin-top: 12px;">
+          <ion-label position="stacked" class="my-label">Functional Challenge</ion-label>
+          <div style="font-size: 12px;margin-top: 10px;">
             {{selectedUser?.functional_challenge}}
           </div>
         </ion-item>
 
         <ion-item mode="md">
-          <ion-label position="stacked" style="padding-bottom: 5px;">Motion Scale</ion-label>
+          <ion-label position="stacked" style="padding-bottom: 5px;" class="my-label">Motion Scale</ion-label>
           <div style="font-size: 12px;margin: 10px 0;">How much are you affected by the functional challenge this week ?
           </div>
           <ion-range [pin]="true" [pinFormatter]="pinFormatter" [(ngModel)]="selectedMotionScale" (ionChange)="motionScaleChange($event)"
             style="padding: 0px; margin-top: 5px;" mode="ios">
-            <div slot="start">Not Able</div>
-            <div slot="end">Able</div>
+            <div slot="start" style="font-size: 12px;">Not Able</div>
+            <div slot="end"  style="font-size: 12px;">Able</div>
           </ion-range>
         </ion-item>
 
         <ion-item mode="md">
-          <ion-label position="stacked">Select Screening Type</ion-label>
+          <ion-label position="stacked" class="my-label">Select Screening Type</ion-label>
           <ion-select interface="popover" (ionChange)="selectScreenType($event)">
             <ng-container *ngFor="let st of screenTypeList">
               <ion-select-option [value]="st?.value">{{st?.text}}</ion-select-option>
@@ -261,7 +261,7 @@
         <ng-container *ngIf="selectedScreeningType == '3'">
           <!-- <app-humanbody (onPartSelection)="onBodyPartSelection($event)"></app-humanbody> -->
           <ion-item mode="md" class="ion-margin-top">
-            <ion-label class="ion-text-wrap" position="stacked">Do you have pain or discomfort
+            <ion-label class="ion-text-wrap my-label" position="stacked" style="margin-bottom: 6px;">Do you have pain or discomfort
               in the Upper body or lower body or both?</ion-label>
             <ion-select interface="popover" [(ngModel)]="selectedPainType">
               <ng-container *ngFor="let bp of bodyPainPart">

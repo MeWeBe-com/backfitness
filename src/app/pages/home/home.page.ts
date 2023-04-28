@@ -232,11 +232,15 @@ export class HomePage implements OnInit {
         this.general.presentToast('Please connect a Sensor!');
         return
       } else {
-        await this.analytic.logEvent('start_session', JSON.stringify({ sessionType: GlobaldataService.detectionType }));
+        if(Capacitor.isNativePlatform()){
+          await this.analytic.logEvent('start_session', JSON.stringify({ sessionType: GlobaldataService.detectionType }));
+        }
         this.general.goToPage('tabs/patientdetail');
       }
     } else {
-      await this.analytic.logEvent('start_session', JSON.stringify({ sessionType: GlobaldataService.detectionType }));
+      if(Capacitor.isNativePlatform()){
+        await this.analytic.logEvent('start_session', JSON.stringify({ sessionType: GlobaldataService.detectionType }));
+      }
       this.general.goToPage('tabs/patientdetail');
     }
     setTimeout(() => {

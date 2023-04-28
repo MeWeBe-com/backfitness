@@ -127,8 +127,10 @@ export class PatientdetailPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Add Client', 'AddClientPage');
-    await this.crash.setContext('Add Client Page');
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('Add Client', 'AddClientPage');
+      await this.crash.setContext('Add Client Page');
+    }
     this.user = GlobaldataService.userObject;
     this.pltfrm = Capacitor.getPlatform();
     this.getFormFields();
