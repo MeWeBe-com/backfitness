@@ -19,7 +19,7 @@ export class PatientdetailPage implements OnInit {
   segmentValue: string = 'new';
   isModalOpen: boolean = false;
 
-  selectedUser:any;
+  selectedUser: any;
   ageList = [
     {
       name: '5-15',
@@ -106,11 +106,11 @@ export class PatientdetailPage implements OnInit {
   selectedMotionScale: number = 0;
   selectedScreeningType: any;
   bodyPainPart = [
-    {name: 'Upper', value:'upper'},
-    {name: 'Lower', value:'lower'},
-    {name: 'Both', value:'both'}
+    { name: 'Upper', value: 'upper' },
+    { name: 'Lower', value: 'lower' },
+    { name: 'Both', value: 'both' }
   ];
-  selectedPainType:string = 'none';
+  selectedPainType: string = 'none';
 
   constructor(
     public general: GeneralService,
@@ -127,7 +127,7 @@ export class PatientdetailPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    if(Capacitor.isNativePlatform()){
+    if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('Add Client', 'AddClientPage');
       await this.crash.setContext('Add Client Page');
     }
@@ -139,7 +139,7 @@ export class PatientdetailPage implements OnInit {
     this.getClientList();
   }
 
-  ionViewDidLeave(){
+  ionViewDidLeave() {
     this.selectedPainType = 'none';
     this.selectedUser = undefined;
     this.selectedMotionScale = 0;
@@ -177,7 +177,8 @@ export class PatientdetailPage implements OnInit {
       client_yellow_flag: ['', Validators.required],
       client_cauda_flag: ['', Validators.required],
       company_id: [''],
-      gdpr: [false, Validators.required]
+      gdpr: [false, Validators.required],
+      terms: [false, [Validators.requiredTrue]]
     })
   }
 
@@ -305,9 +306,20 @@ export class PatientdetailPage implements OnInit {
     })
   }
 
+  redFlagCheck(e) {
+    if (e.detail.value == 'yes') {
+      //this.showRedFlagAlert();
+    }
+  }
+
+  showRedFlagAlert() {
+    this.general.presentAlert('Alert', 'We can not accept this screening, please refer to a Doctor');
+    this.general.goBack();
+  }
+
   onSubmit() {
     this.submitted = true;
-    if (this.clientForm.invalid || (this.clientForm.value.gdpr == false) || (this.user.role == 'Master User' && this.clientForm.value.company_id == '')) {
+    if (this.clientForm.invalid || (this.clientForm.value.gdpr == false) || (this.clientForm.value.terms == false)|| (this.user.role == 'Master User' && this.clientForm.value.company_id == '')) {
       this.general.presentToast('Please fill form correctly');
       return
     }
@@ -315,7 +327,7 @@ export class PatientdetailPage implements OnInit {
     this.http.post('AddNewClient', this.clientForm.value, true).subscribe(async (res: any) => {
       this.general.stopLoading();
       if (res.status == true) {
-        await this.analytic.logEvent('add_new_client',  JSON.stringify({ added_by: GlobaldataService.userObject.email, added_user: this.clientForm.value }));
+        await this.analytic.logEvent('add_new_client', JSON.stringify({ added_by: GlobaldataService.userObject.email, added_user: this.clientForm.value }));
         GlobaldataService.patientData = res.data.users;
         this.selectedUser = res.data.users;
         this.submitted = false;
@@ -333,7 +345,7 @@ export class PatientdetailPage implements OnInit {
     })
   }
 
-  challengeChange($event){
+  challengeChange($event) {
     this.clientForm.patchValue({
       challenges: $event.detail.value
     })
@@ -412,24 +424,24 @@ export class PatientdetailPage implements OnInit {
     this.selectedMotionScale = e.detail.value;
   }
 
-  selectScreenType(e){
+  selectScreenType(e) {
     this.selectedScreeningType = e.detail.value;
   }
 
-  onBodyPartSelection($event){
+  onBodyPartSelection($event) {
     console.log($event)
   }
 
   submitScreenType() {
-    if(this.selectedScreeningType == undefined || this.selectedMotionScale == undefined || (this.selectedScreeningType == '3' && this.selectedPainType == 'none')){
+    if (this.selectedScreeningType == undefined || this.selectedMotionScale == undefined || (this.selectedScreeningType == '3' && this.selectedPainType == 'none')) {
       this.general.presentToast('Please select all options!')
       return
     }
-    if(this.selectedPainType == 'both'){
+    if (this.selectedPainType == 'both') {
       this.selectedScreeningType = 1;
     }
     this.isModalOpen = false;
-    setTimeout(()=>{
+    setTimeout(() => {
       this.general.goToPage(`tabs/videolist/${this.selectedScreeningType}/${this.selectedMotionScale}/${this.selectedPainType}`);
     })
   }
@@ -467,6 +479,10 @@ export class PatientdetailPage implements OnInit {
 
     await alert.present();
 
+  }
+
+  openUrl(url) {
+    open(url, '_blank');
   }
 
 }

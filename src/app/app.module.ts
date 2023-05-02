@@ -19,6 +19,7 @@ import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { NgChartsModule } from 'ng2-charts';
 import { CountdownModule } from 'ngx-countdown';
 import { ForgetpasswordComponent } from './components/forgetpassword/forgetpassword.component';
+import { DatePipe } from '@angular/common';
 
 @NgModule({
   declarations: [
@@ -39,6 +40,7 @@ import { ForgetpasswordComponent } from './components/forgetpassword/forgetpassw
     MediaCapture,
     FileTransfer,
     File,
+    DatePipe,
     InAppBrowser,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }
   ],

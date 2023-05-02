@@ -35,7 +35,7 @@ export class SignupPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    if(Capacitor.isNativePlatform()){
+    if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('Signup', 'SignupPage');
       await this.crash.setContext('Signup Page');
     }
@@ -54,6 +54,7 @@ export class SignupPage implements OnInit {
       password: ['', [Validators.required]],
       subscribe: [false],
       terms: [false, [Validators.requiredTrue]],
+      privacy: [false, [Validators.requiredTrue]]
     })
   }
 
@@ -80,12 +81,17 @@ export class SignupPage implements OnInit {
       this.general.stopLoading();
       if (res.status == true) {
         this.general.presentAlert('Success', res.data.message);
+        this.general.goToPage('login');
       } else {
         this.general.presentToast(res.message);
       }
     }, (e) => {
       this.general.stopLoading()
     })
+  }
+
+  openUrl(url: string) {
+    open(url, '_blank');
   }
 
 }

@@ -23,7 +23,8 @@ export class ProfilePage implements OnInit {
   companies: any = [];
   isModalOpen: boolean = false;
   subscription: any;
-  isOwner:boolean = false;
+  isOwner: boolean = false;
+  userType: any;
 
   businessSectors = [
     {
@@ -93,10 +94,11 @@ export class ProfilePage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    if(Capacitor.isNativePlatform()){
+    if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
       await this.crash.setContext('Profile Page');
     }
+    this.userType = GlobaldataService.userObject;
     this.getAllCompanies();
     this.getSubscriptionDetail();
   }
@@ -177,7 +179,7 @@ export class ProfilePage implements OnInit {
   async cancelSubsription(url, status) {
     const alert = await this.alertController.create({
       header: 'Warning!',
-      message: status == 'active' ? 'Are you sure you want to cancel subscription?': 'Are you sure you want to Re-subscribe?',
+      message: status == 'active' ? 'Are you sure you want to cancel subscription?' : 'Are you sure you want to Re-subscribe?',
       buttons: [
         {
           text: 'Cancel',

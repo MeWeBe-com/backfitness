@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, NgZone, Inject, LOCALE_ID  } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
@@ -11,6 +11,7 @@ import { SwiperComponent } from "swiper/angular";
 import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { Capacitor } from '@capacitor/core';
 SwiperCore.use([Pagination]);
+import { DatePipe } from '@angular/common';
 
 
 @Component({
@@ -31,6 +32,7 @@ export class HistorydetailsPage implements OnInit {
 
   generating_video: boolean = false;
   isExerciseModalOpen: boolean = false;
+  date = new Date();
 
   constructor(
     private aRoute: ActivatedRoute,
@@ -39,7 +41,9 @@ export class HistorydetailsPage implements OnInit {
     private alertController: AlertController,
     public zone: NgZone,
     public crash: CrashlyticsService,
-    public analytic: AnalyticsService
+    public analytic: AnalyticsService,
+    @Inject(LOCALE_ID) private locale: string,
+    public datePipe: DatePipe
   ) { }
 
   ngOnInit() {

@@ -22,18 +22,18 @@
         <ion-col size="8">Company: {{userDetail?.user?.company_name}}</ion-col>
         <ion-col size="4">Height: {{userDetail?.user?.height}}</ion-col>
 
-        <ion-col size="8">Date: {{userDetail?.created_at | dates }}</ion-col>
+        <ion-col size="8">Date: {{datePipe.transform(userDetail?.created_at, 'mediumDate', this.locale)}}</ion-col>
         <ion-col size="4">Time: {{userDetail?.created_at | times }}</ion-col>
 
         <ion-col size="8">Type: {{userDetail?.user?.type }}</ion-col>
-        <ion-col size="9">Assigned Exercises: <br />
+        <ion-col size="8">Assigned Exercises: <br />
           <ng-container *ngFor="let ex of userDetail?.exercises">
             {{ex?.name}},
           </ng-container>
         </ion-col>
 
         <ion-col size="3">
-          <ion-button fill="clear" size="small" (click)="isExerciseModalOpen = true">View More</ion-button>
+          <ion-text color="primary" (click)="isExerciseModalOpen = true">View More</ion-text>
         </ion-col>
       </ion-row>
 

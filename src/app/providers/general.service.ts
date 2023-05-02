@@ -57,7 +57,7 @@ export class GeneralService {
     toast.present();
   }
 
-  async presentLoading(m = 'Please Wait') {
+  async presentLoading(m = 'Processing') {
     this.loading = await this.loadingController.create({
       message: m,
       showBackdrop: true

@@ -82,6 +82,17 @@
       <ion-item lines="none">
         <ion-label>I accept Terms & Conditions</ion-label>
         <ion-checkbox slot="start" formControlName="terms"></ion-checkbox>
+        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://www.google.com')">
+          <ion-icon slot="icon-only" name="open-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label>I have read Privacy Policy</ion-label>
+        <ion-checkbox slot="start" formControlName="privacy"></ion-checkbox>
+        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://www.google.com')">
+          <ion-icon slot="icon-only" name="open-outline"></ion-icon>
+        </ion-button>
       </ion-item>
 
       <ion-button expand="block" shape="round" color="primary" type="submit" [disabled]="signupForm.invalid"

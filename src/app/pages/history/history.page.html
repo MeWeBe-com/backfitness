@@ -23,6 +23,9 @@
         Sort by
       </div>
       <ion-list>
+        <ion-item button (click)="initializeItems()">
+          All 
+        </ion-item>
         <ion-item button (click)="sortList('date')">
           Date
         </ion-item>
@@ -34,8 +37,14 @@
         <ion-item button (click)="sortList('name')">
           Name
         </ion-item>
-        <ion-item button (click)="sortList('type')">
-          Type
+        <ion-item button (click)="filterList('full')">
+          Full Screening
+        </ion-item>
+        <ion-item button (click)="filterList('virtual')">
+          Virtual Screening
+        </ion-item>
+        <ion-item button (click)="filterList('quick')">
+          Quick Screening
         </ion-item>
       </ion-list>
     </ng-template>
@@ -74,7 +83,7 @@
             {{u?.type_name}}
           </td>
           <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
-            {{u?.date | dates }}
+            {{datePipe.transform(u?.date, 'mediumDate', this.locale) }}
           </td>
           <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.show_client_id}}

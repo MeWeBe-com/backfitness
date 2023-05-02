@@ -35,11 +35,12 @@
       </ion-item>
 
       <ion-item mode="md">
-        <ion-label position="stacked" class="my-label">Gender</ion-label>
-        <ion-select interface="popover" formControlName="gender">
+        <ion-label position="stacked" class="my-label">How do you identify?</ion-label>
+        <ion-input type="email" formControlName="gender" placeholder="He/Her"></ion-input>
+        <!-- <ion-select interface="popover" formControlName="gender">
           <ion-select-option value="female">Female</ion-select-option>
           <ion-select-option value="male">Male</ion-select-option>
-        </ion-select>
+        </ion-select> -->
         <ion-note slot="error" color="danger" *ngIf="submitted && getControl.gender.errors?.required">Gender is
           required*</ion-note>
       </ion-item>
@@ -88,7 +89,7 @@
 
       <ion-item mode="md">
         <ion-label position="stacked" class="my-label">Client is a Red flag</ion-label>
-        <ion-select interface="popover" formControlName="client_red_flag" mode="md">
+        <ion-select interface="popover" formControlName="client_red_flag" mode="md" (ionChange)="redFlagCheck($event)">
           <ng-container *ngFor="let rf of redFlag">
             <ion-select-option [value]="rf?.value">{{rf?.name}}</ion-select-option>
           </ng-container>
@@ -150,6 +151,16 @@
         <ion-checkbox slot="start" formControlName="gdpr"></ion-checkbox>
         <ion-note slot="error" style="display: block;" color="danger"
           *ngIf="submitted && clientForm.value.gdpr == false">GDPR terms are required*</ion-note>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label class="my-label" style="font-size: 11px;">I accept Terms & Conditions</ion-label>
+        <ion-checkbox slot="start" formControlName="terms"></ion-checkbox>
+        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://www.google.com')">
+          <ion-icon slot="icon-only" name="open-outline"></ion-icon>
+        </ion-button>
+        <ion-note slot="error" style="display: block;" color="danger"
+        *ngIf="submitted && clientForm.value.terms == false">Please accept terms & conditions*</ion-note>
       </ion-item>
 
       <div class="ion-padding-vertical">
@@ -243,8 +254,8 @@
           </div>
           <ion-range [pin]="true" [pinFormatter]="pinFormatter" [(ngModel)]="selectedMotionScale" (ionChange)="motionScaleChange($event)"
             style="padding: 0px; margin-top: 5px;" mode="ios">
-            <div slot="start" style="font-size: 12px;">Not Able</div>
-            <div slot="end"  style="font-size: 12px;">Able</div>
+            <div slot="start" style="font-size: 12px; padding-right: 10px;">Not Able</div>
+            <div slot="end"  style="font-size: 12px; padding-left: 10px">Able</div>
           </ion-range>
         </ion-item>
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, Inject, LOCALE_ID } from '@angular/core';
 import { IonContent, AlertController } from '@ionic/angular';
 import { GeneralService } from 'src/app/providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
@@ -6,6 +6,7 @@ import { HttpService } from 'src/app/providers/http.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { Capacitor } from '@capacitor/core';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-history',
@@ -18,22 +19,26 @@ export class HistoryPage implements OnInit {
   appData: any;
   list = []
   list2 = [];
-  searchItem:string = '';
-  userData:any;
+  searchItem: string = '';
+  userData: any;
+
+  dateSortOrder = 'asc';
 
   constructor(
     public general: GeneralService,
     public http: HttpService,
     private alertController: AlertController,
     public crash: CrashlyticsService,
-    public analytic: AnalyticsService
+    public analytic: AnalyticsService,
+    @Inject(LOCALE_ID) private locale: string,
+    public datePipe: DatePipe
   ) { }
 
   ngOnInit() {
   }
-  
+
   async ionViewWillEnter() {
-    if(Capacitor.isNativePlatform()){
+    if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('History', 'HistoryPage');
       await this.crash.setContext('History Page')
     }
@@ -43,11 +48,11 @@ export class HistoryPage implements OnInit {
     this.getClientList();
   }
 
-  ionViewDidEnter(){
+  ionViewDidEnter() {
     this.myContent.scrollToPoint(0, 0);
   }
 
-  ionViewWillLeave(){
+  ionViewWillLeave() {
     this.searchItem = '';
   }
 
@@ -84,12 +89,36 @@ export class HistoryPage implements OnInit {
     if (type == 'name') {
       this.list = this.list.sort((a, b) => (a.fullname > b.fullname) ? 1 : ((b.fullname > a.fullname) ? -1 : 0))
     } else if (type == 'date') {
-      this.list = this.list.sort((a, b) => (new Date(a.date) > new Date(b.date)) ? 1 : ((new Date(b.date) > new Date(a.date)) ? -1 : 0))     
+      this.list = this.list.sort((a, b) => {
+        const dateA = new Date(a.date);
+        const dateB = new Date(b.date);
+
+        if (this.dateSortOrder === 'asc') {
+          return dateA > dateB ? 1 : dateB > dateA ? -1 : 0;
+        } else {
+          return dateA < dateB ? 1 : dateB < dateA ? -1 : 0;
+        }
+      });
+
+      // toggle sort order for next click
+      this.dateSortOrder = this.dateSortOrder === 'asc' ? 'desc' : 'asc';
+
     } else if (type == 'ids') {
       this.list = this.list.sort((a, b) => parseInt(a.client_id) - parseInt(b.client_id));
     } else if (type == 'type') {
       this.list = this.list.sort((a, b) => (a.type_name > b.type_name) ? 1 : ((b.type_name > a.type_name) ? -1 : 0))
-    } 
+    }
+  }
+
+  filterList(type) {
+    this.initializeItems();
+    if (type == 'full') {
+      this.list = this.list2.filter(e => { return e.type_name === "Full Screening" })
+    } else if (type == "virtual") {
+      this.list = this.list2.filter(e => { return e.type_name === "Virtual Screening" });
+    } else if (type == "quick") {
+      this.list = this.list2.filter(e => { return e.type_name === "Quick Screening" })
+    }
   }
 
   async deleteClientHistory(id) {
@@ -111,7 +140,7 @@ export class HistoryPage implements OnInit {
             this.http.get2(`DeleteSessionData/${id}`, true).subscribe(async (res: any) => {
               this.general.stopLoading();
               if (res.status == true) {
-                await this.analytic.logEvent('delete_session',  JSON.stringify({delete_by: GlobaldataService.userObject.email, delete_session_id: id}));
+                await this.analytic.logEvent('delete_session', JSON.stringify({ delete_by: GlobaldataService.userObject.email, delete_session_id: id }));
                 this.getClientList();
                 this.general.presentToast(res.data.message);
               }
