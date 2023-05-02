@@ -83,7 +83,7 @@
             {{u?.type_name}}
           </td>
           <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
-            {{datePipe.transform(u?.date, 'mediumDate', this.locale) }}
+            {{datePipe.transform(u?.date, 'mediumDate', locale) }}
           </td>
           <td nowrap="nowrap" [routerLink]="['/tabs/historydetails/'+ u?.relation_id]">
             {{u?.show_client_id}}

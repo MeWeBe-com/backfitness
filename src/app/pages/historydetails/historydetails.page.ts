@@ -42,7 +42,7 @@ export class HistorydetailsPage implements OnInit {
     public zone: NgZone,
     public crash: CrashlyticsService,
     public analytic: AnalyticsService,
-    @Inject(LOCALE_ID) private locale: string,
+    @Inject(LOCALE_ID) public locale: string,
     public datePipe: DatePipe
   ) { }
 

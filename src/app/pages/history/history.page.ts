@@ -30,7 +30,7 @@ export class HistoryPage implements OnInit {
     private alertController: AlertController,
     public crash: CrashlyticsService,
     public analytic: AnalyticsService,
-    @Inject(LOCALE_ID) private locale: string,
+    @Inject(LOCALE_ID) public locale: string,
     public datePipe: DatePipe
   ) { }
 
