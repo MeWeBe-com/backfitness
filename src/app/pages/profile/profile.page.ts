@@ -218,4 +218,47 @@ export class ProfilePage implements OnInit {
     })
   }
 
+  async showDeleteAccount() {
+    const alert = await this.alertController.create({
+      header: 'Warning',
+      subHeader: 'This action is Irreversible!',
+      message: 'Are you sure you want to Delete account?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          cssClass: 'secondary'
+        }, {
+          text: 'Confirm',
+          handler: () => {
+            this.deleteAccount()
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  deleteAccount() {
+    this.http.get('DeleteUser', true).subscribe(async (res: any) => {
+      console.log(res);
+      this.general.stopLoading();
+      if(res.status == true){
+        if(Capacitor.isNativePlatform()){
+          await this.analytic.logEvent('AccountDelete', JSON.stringify({ user: GlobaldataService.userObject }));
+        }        
+        GlobaldataService.clearGobal();
+        this.storage.clear();
+        this.general.goToPage('login');        
+        this.general.presentAlert('Alert', res.data.message);
+      }
+    }, (e) => {
+      this.general.stopLoading();
+      console.log(e)
+    })
+  }
+
+
+
 }
