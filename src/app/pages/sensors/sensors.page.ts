@@ -4,6 +4,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { GeneralService } from 'src/app/providers/general.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-sensors',
@@ -32,7 +33,10 @@ export class SensorsPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Sensor', 'SensorPage');
+
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('Sensor', 'SensorPage');
+    }
     await this.crash.setContext('Sensor Page')
     this.devices = [];
     await this.connectionManager();

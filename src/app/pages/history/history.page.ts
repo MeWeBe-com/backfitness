@@ -140,7 +140,10 @@ export class HistoryPage implements OnInit {
             this.http.get2(`DeleteSessionData/${id}`, true).subscribe(async (res: any) => {
               this.general.stopLoading();
               if (res.status == true) {
-                await this.analytic.logEvent('delete_session', JSON.stringify({ delete_by: GlobaldataService.userObject.email, delete_session_id: id }));
+
+                if(Capacitor.isNativePlatform()){
+                  await this.analytic.logEvent('delete_session', JSON.stringify({ delete_by: GlobaldataService.userObject.email, delete_session_id: id }));
+                }
                 this.getClientList();
                 this.general.presentToast(res.data.message);
               }

@@ -8,6 +8,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { ActivatedRoute } from '@angular/router';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-editvideolist',
@@ -67,7 +68,11 @@ export class EditvideolistPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Edit Screening', 'EditScreeningPage');
+
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('Edit Screening', 'EditScreeningPage');
+    }
+
     await this.crash.setContext('Edit Screening Page');
     GlobaldataService.listenerPage = 'editvideo';
     this.clearVars();
@@ -141,7 +146,10 @@ export class EditvideolistPage implements OnInit {
       this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
         await this.general.stopLoading();
         if (res.status == true) {
-          await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
+
+          if(Capacitor.isNativePlatform()){
+            await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
+          }
           this.videosList[this.videoIndexForVirtual].filter_data = res.data.filter_data;
           this.videosList[this.videoIndexForVirtual].pose_data = res.data.pose_data;
           this.videosList[this.videoIndexForVirtual].label = res.data.label;
@@ -159,7 +167,10 @@ export class EditvideolistPage implements OnInit {
         }
       },
         async (e) => {
-          await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
+          if(Capacitor.isNativePlatform()){
+            await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
+
+          }
           await this.general.stopLoading();
           //this.isVideoUploadErrorModalOpen = true;
           console.log(e)
@@ -211,7 +222,10 @@ export class EditvideolistPage implements OnInit {
     this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), JSON.stringify(data)).subscribe(async (res: any) => {
       await this.general.stopLoading();
       if (res.status == true) {
-        await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
+
+        if(Capacitor.isNativePlatform()){
+          await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
+        }
         this.videosList[i].filter_data = res.data.filter_data;
         this.videosList[i].pose_data = res.data.pose_data;
         this.videosList[i].label = res.data.label;
@@ -226,7 +240,10 @@ export class EditvideolistPage implements OnInit {
         }, 500)
       }
     }, async (e) => {
-      await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
+
+      if(Capacitor.isNativePlatform()){
+        await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
+      }
       await this.general.stopLoading();
       //this.isVideoUploadErrorModalOpen = true;
       console.log(e)

@@ -327,7 +327,10 @@ export class PatientdetailPage implements OnInit {
     this.http.post('AddNewClient', this.clientForm.value, true).subscribe(async (res: any) => {
       this.general.stopLoading();
       if (res.status == true) {
-        await this.analytic.logEvent('add_new_client', JSON.stringify({ added_by: GlobaldataService.userObject.email, added_user: this.clientForm.value }));
+
+        if(Capacitor.isNativePlatform()){
+          await this.analytic.logEvent('add_new_client', JSON.stringify({ added_by: GlobaldataService.userObject.email, added_user: this.clientForm.value }));
+        }
         GlobaldataService.patientData = res.data.users;
         this.selectedUser = res.data.users;
         this.submitted = false;

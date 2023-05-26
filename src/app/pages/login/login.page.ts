@@ -8,6 +8,9 @@ import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AlertController, ModalController } from '@ionic/angular';
 import { ForgetpasswordComponent } from 'src/app/components/forgetpassword/forgetpassword.component';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
+
+import { Capacitor } from '@capacitor/core';
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
@@ -34,8 +37,11 @@ export class LoginPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Login', 'LoginPage');
-    await this.crash.setContext('Login Page');
+
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('Login', 'LoginPage');
+      await this.crash.setContext('Login Page');
+    }
   }
 
   ionViewWillLeave() {
@@ -69,7 +75,10 @@ export class LoginPage implements OnInit {
         this.loading = false;
         GlobaldataService.loginToken = res.access_token;
         await this.storage.setObject('login_token', { token: res.access_token });
-        await this.analytic.logEvent('login',  JSON.stringify({ user_emaiil: this.loginForm.value.email }));
+
+        if(Capacitor.isNativePlatform()){
+          await this.analytic.logEvent('login',  JSON.stringify({ user_emaiil: this.loginForm.value.email }));
+        }
         this.general.goToPage('tabs');
       } else {
         this.loading = false;

@@ -193,7 +193,10 @@ export class HomePage implements OnInit {
             this.user = undefined;
             this.storage.clear();
             this.general.goToPage('login');
-            await this.analytic.logEvent('logout', JSON.stringify({ user: GlobaldataService.userObject }));
+
+            if(Capacitor.isNativePlatform()){
+              await this.analytic.logEvent('logout', JSON.stringify({ user: GlobaldataService.userObject }));
+            }
           },
         },
       ],

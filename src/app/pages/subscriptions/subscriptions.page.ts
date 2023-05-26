@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-subscriptions',
@@ -18,8 +19,11 @@ export class SubscriptionsPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-    await this.analytic.setCurrentScreen('Subscription', 'SubscriptionsPage');
-    await this.crash.setContext('Subscriptions Page');
+
+    if(Capacitor.isNativePlatform()){
+      await this.analytic.setCurrentScreen('Subscription', 'SubscriptionsPage');
+      await this.crash.setContext('Subscriptions Page');
+    }
   }
 
 }

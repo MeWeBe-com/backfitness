@@ -168,14 +168,22 @@ export class VideolistPage implements OnInit {
             //this.isVideoUploadModalOpen = true;
             this.showForm = true;
           }, 500)
-          await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
+
+          if(Capacitor.isNativePlatform()){
+            await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
+          }
+
         } else {
           this.general.presentToast(res.data.message);
         }
       },
         async (e) => {
-          await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
-          await this.general.stopLoading();
+
+          if(Capacitor.isNativePlatform()){
+            await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
+            await this.general.stopLoading();
+          }
+          
           //this.isVideoUploadErrorModalOpen = true;
           console.log(e)
         })
@@ -239,11 +247,17 @@ export class VideolistPage implements OnInit {
           //this.isVideoUploadModalOpen = true;
           this.showForm = true;
         }, 500)
-        await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
+
+        if(Capacitor.isNativePlatform()){
+          await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
+        }
       }
     }, async (e) => {
       await this.general.stopLoading();
-      await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
+
+      if(Capacitor.isNativePlatform()){
+        await this.analytic.logEvent('video_upload_failed', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_error: e }));
+      }
       //this.isVideoUploadErrorModalOpen = true;
       console.log(e)
     })
