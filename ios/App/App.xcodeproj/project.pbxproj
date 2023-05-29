@@ -18,6 +18,7 @@
 		7414600C288BF7910004BE19 /* IonicNativePluginExample.m in Sources */ = {isa = PBXBuildFile; fileRef = 74146007288BF7910004BE19 /* IonicNativePluginExample.m */; };
 		7414600D288BF7910004BE19 /* IonicNativePluginExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74146008288BF7910004BE19 /* IonicNativePluginExample.swift */; };
 		741ACA8D28CF5CBE002DECC7 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 741ACA8C28CF5CBE002DECC7 /* GoogleService-Info.plist */; };
+		746D6D162A20A0A800A71716 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 746D6D152A20A0A800A71716 /* StoreKit.framework */; };
 		7478A64A288BFB12002866CD /* XsensDotSdk.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74146009288BF7910004BE19 /* XsensDotSdk.framework */; };
 		7478A64B288BFB12002866CD /* XsensDotSdk.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 74146009288BF7910004BE19 /* XsensDotSdk.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		7478A64D288BFB14002866CD /* XsensDotSdkMfm.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7414600A288BF7910004BE19 /* XsensDotSdkMfm.framework */; };
@@ -57,6 +58,7 @@
 		74146009288BF7910004BE19 /* XsensDotSdk.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = XsensDotSdk.framework; sourceTree = "<group>"; };
 		7414600A288BF7910004BE19 /* XsensDotSdkMfm.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = XsensDotSdkMfm.framework; sourceTree = "<group>"; };
 		741ACA8C28CF5CBE002DECC7 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		746D6D152A20A0A800A71716 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		AF277DCFFFF123FFC6DF26C7 /* Pods_App.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_App.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AF51FD2D460BCFE21FA515B2 /* Pods-App.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.release.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.release.xcconfig"; sourceTree = "<group>"; };
 		FC68EB0AF532CFC21C3344DD /* Pods-App.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug.xcconfig"; sourceTree = "<group>"; };
@@ -70,6 +72,7 @@
 				7478A64A288BFB12002866CD /* XsensDotSdk.framework in Frameworks */,
 				7478A64D288BFB14002866CD /* XsensDotSdkMfm.framework in Frameworks */,
 				A084ECDBA7D38E1E42DFC39D /* Pods_App.framework in Frameworks */,
+				746D6D162A20A0A800A71716 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -79,6 +82,7 @@
 		27E2DDA53C4D2A4D1A88CE4A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				746D6D152A20A0A800A71716 /* StoreKit.framework */,
 				AF277DCFFFF123FFC6DF26C7 /* Pods_App.framework */,
 			);
 			name = Frameworks;
@@ -443,7 +447,7 @@
 					"$(PROJECT_DIR)/App",
 				);
 				INFOPLIST_FILE = App/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "MyMotion Alpha";
+				INFOPLIST_KEY_CFBundleDisplayName = "MyMotion Business";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -480,7 +484,7 @@
 					"$(PROJECT_DIR)/App",
 				);
 				INFOPLIST_FILE = App/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "MyMotion Alpha";
+				INFOPLIST_KEY_CFBundleDisplayName = "MyMotion Business";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (

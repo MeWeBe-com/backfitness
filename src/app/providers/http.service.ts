@@ -82,4 +82,13 @@ export class HttpService {
     return this.http.post(this.general.globalUrl + url, formData, { headers: headers });
   }
 
+  postPayment(link, data, loader) {
+    if (loader == true) {
+      this.general.presentLoading();
+    }
+    let headers = { 'Content-Type': 'application/json' };
+
+    return this.http.post(link, JSON.stringify(data), { headers: headers })
+  }
+
 }

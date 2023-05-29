@@ -38,5 +38,9 @@
 	{
 		"pkg": "@capawesome/capacitor-screen-orientation",
 		"classpath": "io.capawesome.capacitorjs.plugins.screenorientation.ScreenOrientationPlugin"
+	},
+	{
+		"pkg": "capacitor-plugin-glassfy",
+		"classpath": "io.glassfy.capacitor.plugin.GlassfyPlugin"
 	}
 ]

@@ -12,6 +12,64 @@
     <img src="assets/imgs/newlogo.png" />
   </div>
 
+  <ng-container *ngIf="platform == 'ios'">
+    <ion-grid>
+      <ion-row>
+        <ng-container *ngFor="let offeringGroup of offerings; let i = index;">
+          <ion-col size="6">
+            <ng-container *ngFor="let sku of offeringGroup.skus">
+  
+              <div (click)="selectedPlan = i; selectedSku = sku" class="border ion-text-center"
+                [ngClass]="{'selected-border' : selectedPlan == i }">
+                <ion-text color="primary">
+                  <h3>{{ sku?.product?.title }}</h3>
+                </ion-text>
+  
+                <div>-Sensor Fee</div>
+                <div>-Education Pack</div>
+                <div>-Training</div>
+                <div>-{{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
+  
+                <ion-button expand="block" shape="round">
+                  {{sku?.product?.currencyCode +' '+ sku?.product?.price }}
+                </ion-button>
+              </div>
+            </ng-container>
+          </ion-col>
+        </ng-container>
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+
+  <ng-container *ngIf="platform == 'android'">
+    <ion-grid>
+      <ion-row>
+        <ng-container *ngFor="let ao of androidOfferings; let i = index;">
+          <ion-col size="6">
+            <ng-container *ngFor="let sku of ao.skus">
+  
+              <div (click)="selectedPlan = i; selectedSku = sku" class="border ion-text-center"
+                [ngClass]="{'selected-border' : selectedPlan == i }">
+                <ion-text color="primary">
+                  <h3>{{ sku?.product?.title }}</h3>
+                </ion-text>
+  
+                <div>-Sensor Fee</div>
+                <div>-Education Pack</div>
+                <div>-Training</div>
+                <div>-{{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
+  
+                <ion-button expand="block" shape="round">
+                  {{sku?.product?.currencyCode +' '+ sku?.product?.price }}
+                </ion-button>
+              </div>
+            </ng-container>
+          </ion-col>
+        </ng-container>
+      </ion-row>
+    </ion-grid>
+  </ng-container>
+
   <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
     <div class="ion-padding-horizontal">
       <ion-item mode="md">
@@ -31,17 +89,101 @@
         <ion-label position="stacked">
           <div class="my-label">
             <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Company&nbsp;
+            &nbsp;Busniess Name&nbsp;
             <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.company_id.errors?.required">is required*</span>
+              <span class="text-danger" *ngIf="getControl.business_name.errors?.required">is required*</span>
             </ng-container>
           </div>
         </ion-label>
-        <ion-select interface="popover" formControlName="company_id">
-          <ng-container *ngFor="let co of companies">
-            <ion-select-option [value]="co?.id">{{co?.company_name}}</ion-select-option>
+        <ion-input type="text" placeholder="Busniess name" formControlName="business_name"
+          enterkeyhint="next"></ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="stacked">
+          <div class="my-label">
+            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Business Sector&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.business_sector.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-select interface="popover" formControlName="business_sector">
+          <ng-container *ngFor="let bs of business_sectors">
+            <ion-select-option [value]="bs?.value">{{bs?.name}}</ion-select-option>
           </ng-container>
         </ion-select>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="stacked">
+          <div class="my-label">
+            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Business Address&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.business_address.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Busniess address" formControlName="business_address" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="stacked">
+          <div class="my-label">
+            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Business Number&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.business_number.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="tel" placeholder="Busniess number" formControlName="business_number" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="stacked">
+          <div class="my-label">
+            <ion-icon slot="start" name="pin-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Street Name&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.street_name.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-textarea type="text" placeholder="Street" rows="3" formControlName="street_name" enterkeyhint="next">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="stacked">
+          <div class="my-label">
+            <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Town / City&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.city.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Town / City" formControlName="city" enterkeyhint="next">
+        </ion-input>
+      </ion-item>
+
+      <ion-item mode="md">
+        <ion-label position="stacked">
+          <div class="my-label">
+            <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
+            &nbsp;Zip / Postal Code&nbsp;
+            <ng-container *ngIf="submitted">
+              <span class="text-danger" *ngIf="getControl.post_code.errors?.required">is required*</span>
+            </ng-container>
+          </div>
+        </ion-label>
+        <ion-input type="text" placeholder="Zip / Postal code" formControlName="post_code" enterkeyhint="next">
+        </ion-input>
       </ion-item>
 
       <ion-item mode="md">
@@ -65,34 +207,13 @@
           <div class="my-label">
             <ion-icon slot="start" name="lock-closed-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Password&nbsp;
-            <ng-container *ngIf="submitted">
+            <ng-container *ngIf="gsubmitted">
               <span class="text-danger" *ngIf="getControl.password.errors?.required">is required*</span>
             </ng-container>
           </div>
         </ion-label>
         <ion-input type="password" placeholder="Password" formControlName="password" enterkeyhint="next">
         </ion-input>
-      </ion-item>
-
-      <ion-item lines="none">
-        <ion-label>Subscribe to promotions</ion-label>
-        <ion-checkbox slot="start" formControlName="subscribe"></ion-checkbox>
-      </ion-item>
-
-      <ion-item lines="none">
-        <ion-label>I accept Terms & Conditions</ion-label>
-        <ion-checkbox slot="start" formControlName="terms"></ion-checkbox>
-        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://www.google.com')">
-          <ion-icon slot="icon-only" name="open-outline"></ion-icon>
-        </ion-button>
-      </ion-item>
-
-      <ion-item lines="none">
-        <ion-label>I have read Privacy Policy</ion-label>
-        <ion-checkbox slot="start" formControlName="privacy"></ion-checkbox>
-        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://www.google.com')">
-          <ion-icon slot="icon-only" name="open-outline"></ion-icon>
-        </ion-button>
       </ion-item>
 
       <ion-button expand="block" shape="round" color="primary" type="submit" [disabled]="signupForm.invalid"

@@ -6,6 +6,14 @@
   }
 }
 
+.border{
+  border: 1px solid grey;
+  border-radius: 10px;
+}
+.selected-border{
+  border: 1px solid var(--ion-color-primary);
+}
+
 form {
   ion-item {
     --padding-start: 0;

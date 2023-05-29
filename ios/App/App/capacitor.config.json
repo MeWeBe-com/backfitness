@@ -1,6 +1,6 @@
 {
 	"appId": "com.mymotion.assessment",
-	"appName": "MyMotion Alpha",
+	"appName": "MyMotion Business",
 	"webDir": "www",
 	"bundledWebRuntime": false,
 	"plugins": {

@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  glassfyKey: '1c28423205d34d898352c7fbe6de9fc9'
 };
 
 /*

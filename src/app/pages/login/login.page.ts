@@ -38,7 +38,7 @@ export class LoginPage implements OnInit {
 
   async ionViewWillEnter() {
 
-    if(Capacitor.isNativePlatform()){
+    if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('Login', 'LoginPage');
       await this.crash.setContext('Login Page');
     }
@@ -76,8 +76,8 @@ export class LoginPage implements OnInit {
         GlobaldataService.loginToken = res.access_token;
         await this.storage.setObject('login_token', { token: res.access_token });
 
-        if(Capacitor.isNativePlatform()){
-          await this.analytic.logEvent('login',  JSON.stringify({ user_emaiil: this.loginForm.value.email }));
+        if (Capacitor.isNativePlatform()) {
+          await this.analytic.logEvent('login', JSON.stringify({ user_emaiil: this.loginForm.value.email }));
         }
         this.general.goToPage('tabs');
       } else {
