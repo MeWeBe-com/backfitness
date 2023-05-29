@@ -242,7 +242,6 @@ export class ProfilePage implements OnInit {
 
   deleteAccount() {
     this.http.get('DeleteUser', true).subscribe(async (res: any) => {
-      console.log(res);
       this.general.stopLoading();
       if(res.status == true){
         if(Capacitor.isNativePlatform()){

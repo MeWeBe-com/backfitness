@@ -107,7 +107,7 @@ export class SignupPage implements OnInit {
       this.general.stopLoading();
       console.log(res);
       if (res.status == true) {
-        this.general.presentToast('Registration Successfull!');
+        this.general.presentToast('Payment Successfull!');
       }
     }, (e) => {
       this.general.stopLoading();

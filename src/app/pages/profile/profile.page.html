@@ -181,11 +181,11 @@
         <ion-spinner name="crescent" color="secondary"></ion-spinner>
       </ion-button>
 
-      <ng-container *ngIf="userType?.role != 'Master User'">
+      <!-- <ng-container *ngIf="userType?.role != 'Master User'">
         <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="isModalOpen = true">
           View Subscription Details
         </ion-button>
-      </ng-container>
+      </ng-container> -->
 
       <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
         Delete Account
