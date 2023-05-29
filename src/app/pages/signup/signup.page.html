@@ -207,7 +207,7 @@
           <div class="my-label">
             <ion-icon slot="start" name="lock-closed-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Password&nbsp;
-            <ng-container *ngIf="gsubmitted">
+            <ng-container *ngIf="submitted">
               <span class="text-danger" *ngIf="getControl.password.errors?.required">is required*</span>
             </ng-container>
           </div>
