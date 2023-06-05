@@ -38,7 +38,7 @@
           </div>
         </ion-label>
         <ion-input type="text" placeholder="Busniess name" formControlName="business_name"
-          enterkeyhint="next" [readonly]="isOwner"></ion-input>
+          enterkeyhint="next" [readonly]="isOwner == true ? false : true"></ion-input>
       </ion-item>
 
       <!-- <ion-item mode="md">
@@ -82,7 +82,7 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Busniess address" formControlName="business_address" enterkeyhint="next" [readonly]="isOwner">
+        <ion-input type="text" placeholder="Busniess address" formControlName="business_address" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
         </ion-input>
       </ion-item>
 
@@ -96,7 +96,7 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-input type="tel" placeholder="Busniess number" formControlName="business_number" enterkeyhint="next" [readonly]="isOwner">
+        <ion-input type="tel" placeholder="Busniess number" formControlName="business_number" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
         </ion-input>
       </ion-item>
 
@@ -110,7 +110,7 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-textarea type="text" placeholder="Street" rows="3" formControlName="street_name" enterkeyhint="next" [readonly]="isOwner">
+        <ion-textarea type="text" placeholder="Street" rows="3" formControlName="street_name" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
         </ion-textarea>
       </ion-item>
 
@@ -124,7 +124,7 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Town / City" formControlName="city" enterkeyhint="next" [readonly]="isOwner">
+        <ion-input type="text" placeholder="Town / City" formControlName="city" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
         </ion-input>
       </ion-item>
 
@@ -138,7 +138,7 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Zip / Postal code" formControlName="post_code" enterkeyhint="next" [readonly]="isOwner">
+        <ion-input type="text" placeholder="Zip / Postal code" formControlName="post_code" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
         </ion-input>
       </ion-item>
 
@@ -186,6 +186,10 @@
           View Subscription Details
         </ion-button>
       </ng-container> -->
+
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="coachInviteModal = true" *ngIf="isOwner">
+        Invite Coach
+      </ion-button>
 
       <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
         Delete Account
@@ -240,6 +244,64 @@
             </ion-card-content>
           </ion-card>
         </ng-container>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [isOpen]="coachInviteModal" (willDismiss)="coachInviteModal = false;">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Invite Coach</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="coachInviteModal = false" color="primary">
+              <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+  
+        <div class="ion-padding ion-text-center">
+          <p>Send Intivation Email to coach.</p>
+          <form [formGroup]="coachForm" (ngSubmit)="onCoachSubmit()" (keyup.enter)="onCoachSubmit()" novalidate>
+            <ion-item mode="md">
+              <ion-label position="floating">
+                <div class="my-label">
+                  <ion-icon slot="start" name="person-outline" class="ion-align-self-center"></ion-icon>
+                  &nbsp;Coach Name&nbsp;
+                  <ng-container *ngIf="submitted">
+                    <span class="text-danger" *ngIf="getCoachControl.full_name.errors?.required">is required*</span>
+                  </ng-container>
+                </div>
+              </ion-label>
+              <ion-input type="text" placeholder="Enter coach's name" formControlName="full_name">
+              </ion-input>
+            </ion-item>
+  
+            <ion-item mode="md">
+              <ion-label position="floating">
+                <div class="my-label">
+                  <ion-icon slot="start" name="mail-outline" class="ion-align-self-center"></ion-icon>
+                  &nbsp;Enter Email&nbsp;
+                  <ng-container *ngIf="submitted">
+                    <span class="text-danger" *ngIf="getCoachControl.email.errors?.required">is required*</span>
+                    <span class="text-danger"
+                      *ngIf="(getCoachControl.email.invalid && !getControl.email.errors?.required)">
+                      Email invalid*
+                    </span>
+                  </ng-container>
+                </div>
+              </ion-label>
+              <ion-input type="email" placeholder="Enter coach's email" formControlName="email">
+              </ion-input>
+            </ion-item>
+  
+            <ion-button expand="block" shape="round" color="primary" type="subbmit"
+              [disabled]="coachForm.invalid">Submit</ion-button>
+          </form>
+  
+        </div>
       </ion-content>
     </ng-template>
   </ion-modal>

@@ -56,12 +56,22 @@
     </div>
 
   </div>
-</ion-content>
 
+  <div>
+    <ion-button fill="outline" color="primary" expand="block" [routerLink]="['/signup']" *ngIf="platform == 'ios'">
+      Purchase a Subscription via Apple Pay
+    </ion-button>
+    <ion-button fill="outline" color="primary" expand="block" *ngIf="platform == 'android'"
+      (click)="openBrowser('https://alphacms2.mymotion.ai/register')">
+      Purchase a Subscription
+    </ion-button>
+  </div>
+</ion-content>
+<!-- 
 <ion-footer class="ion-no-border">
   <ion-toolbar>
     <div class="ion-text-center">
-      <ion-button fill="clear" color="dark" [routerLink]="['/signup']">Need an account? Sign Up</ion-button>
+      <ion-button fill="clear" color="dark" [routerLink]="['/usersignup']">Need an account? Sign Up</ion-button>
     </div>
   </ion-toolbar>
-</ion-footer>
+</ion-footer> -->

@@ -8,7 +8,7 @@ import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AlertController, ModalController } from '@ionic/angular';
 import { ForgetpasswordComponent } from 'src/app/components/forgetpassword/forgetpassword.component';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
-
+import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { Capacitor } from '@capacitor/core';
 
 @Component({
@@ -20,6 +20,7 @@ export class LoginPage implements OnInit {
 
   loginForm: FormGroup;
   loading: boolean = false;
+  platform: any;
 
   constructor(
     public general: GeneralService,
@@ -29,7 +30,8 @@ export class LoginPage implements OnInit {
     public crash: CrashlyticsService,
     private alertController: AlertController,
     public modalController: ModalController,
-    public analytic: AnalyticsService
+    public analytic: AnalyticsService,
+    private iab: InAppBrowser
   ) { }
 
   ngOnInit() {
@@ -37,7 +39,7 @@ export class LoginPage implements OnInit {
   }
 
   async ionViewWillEnter() {
-
+    this.platform = Capacitor.getPlatform();
     if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('Login', 'LoginPage');
       await this.crash.setContext('Login Page');
@@ -123,7 +125,6 @@ export class LoginPage implements OnInit {
     await alert.present();
   }
 
-
   sendEmail(email: string) {
     //this.presentModal();
     this.http.post2('ForgetPassword', { email: email }, true).subscribe((res: any) => {
@@ -145,6 +146,31 @@ export class LoginPage implements OnInit {
       component: ForgetpasswordComponent,
     });
     return await modal.present();
+  }
+
+  openBrowser(url: string) {
+    const options: InAppBrowserOptions = {
+      zoom: 'no',
+      location: 'no',
+      toolbar: 'no',
+      fullscreen: 'yes',
+      clearcache: 'no',
+      clearsessioncache: 'no',
+      cleardata: 'no',
+      hardwareback: 'no',
+      useWideViewPort: 'no',
+      enableViewportScale: 'yes',
+      presentationstyle: 'fullscreen'
+    };
+    const browser = this.iab.create(url, '_blank', options);
+    browser.on('loadstart').subscribe((res) => {
+      if (res.url.includes('mymotion.ai/ThankYou')) {
+        setTimeout(() => {
+          this.general.presentToast('Registration Successfull!');
+        }, 100);
+        browser.close();
+      }
+    })
   }
 
 }

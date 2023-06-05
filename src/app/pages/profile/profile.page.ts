@@ -17,7 +17,9 @@ import { Capacitor } from '@capacitor/core';
 })
 export class ProfilePage implements OnInit {
 
+  coachInviteModal: boolean = false;
   profileForm: FormGroup;
+  coachForm: FormGroup;
   submitted: boolean = false;
   loading: boolean = false;
   companies: any = [];
@@ -91,6 +93,7 @@ export class ProfilePage implements OnInit {
 
   ngOnInit() {
     this.initForm();
+    this.initCoachForm();
   }
 
   async ionViewWillEnter() {
@@ -104,7 +107,7 @@ export class ProfilePage implements OnInit {
   }
 
   ionViewDidEnter() {
-    this.isOwner = !GlobaldataService.userObject.company_owner;
+    this.isOwner = GlobaldataService.userObject.company_owner;
     this.profileForm.patchValue(GlobaldataService.userObject)
   }
 
@@ -128,6 +131,24 @@ export class ProfilePage implements OnInit {
       email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")]],
       password: [''],
     })
+  }
+
+  initCoachForm() {
+    this.coachForm = this.formBuilder.group({
+      company_id: [''],
+      full_name: ['', [Validators.required]],
+      email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")]],
+    });
+
+    setTimeout(() => {
+      this.coachForm.patchValue({
+        company_id: GlobaldataService.userObject.company_id
+      })
+    })
+  }
+
+  get getCoachControl() {
+    return this.coachForm.controls;
   }
 
   getAllCompanies() {
@@ -243,14 +264,28 @@ export class ProfilePage implements OnInit {
   deleteAccount() {
     this.http.get('DeleteUser', true).subscribe(async (res: any) => {
       this.general.stopLoading();
-      if(res.status == true){
-        if(Capacitor.isNativePlatform()){
+      if (res.status == true) {
+        if (Capacitor.isNativePlatform()) {
           await this.analytic.logEvent('AccountDelete', JSON.stringify({ user: GlobaldataService.userObject }));
-        }        
+        }
         GlobaldataService.clearGobal();
         this.storage.clear();
-        this.general.goToPage('login');        
+        this.general.goToPage('login');
         this.general.presentAlert('Alert', res.data.message);
+      }
+    }, (e) => {
+      this.general.stopLoading();
+      console.log(e)
+    })
+  }
+
+  onCoachSubmit() {
+    this.http.post('InviteCoach', this.coachForm.value, true).subscribe((res: any) => {
+      this.general.stopLoading();
+      if (res.status == true) {
+        this.general.presentToast('Invitation Sent!')
+      } else {
+        this.general.presentToast(res.message)
       }
     }, (e) => {
       this.general.stopLoading();
