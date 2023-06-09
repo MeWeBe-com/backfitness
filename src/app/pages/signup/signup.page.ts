@@ -93,7 +93,6 @@ export class SignupPage implements OnInit {
 
   async purchaseNow(sku, userData) {
     let res = await this.iap.purchase(sku);
-    console.log('Final SKU', res);
     this.purchaseCompleted(res, userData)
   }
 
