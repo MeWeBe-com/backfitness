@@ -77,8 +77,8 @@ export class SignupPage implements OnInit {
       await this.crash.setContext('Signup Page');
     }
     if (Capacitor.getPlatform() == 'ios') {
-      this.iap.initGlassfy();
-      this.offerings = await this.iap.getOfferings();
+      await this.iap.initGlassfy();
+      this.getOffers();
     }
   }
 
@@ -86,9 +86,9 @@ export class SignupPage implements OnInit {
     this.signupForm.reset();
   }
 
-  async getOffer() {
+  async getOffers() {
     let offering = await this.iap.getOfferings();
-    this.offerings = offering;
+    this.offerings = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
   }
 
   async purchaseNow(sku, userData) {
@@ -105,7 +105,6 @@ export class SignupPage implements OnInit {
     };
     this.http.post('SubscriptionsCompleted', dt, true).subscribe((res: any) => {
       this.general.stopLoading();
-      console.log(res);
       if (res.status == true) {
         this.general.presentToast('Payment Successfull!');
       }

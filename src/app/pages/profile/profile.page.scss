@@ -1,25 +1,34 @@
 .logo {
-    text-align: center;
-  
-    img {
-      width: 120px;
+  text-align: center;
+
+  img {
+    width: 120px;
+  }
+}
+
+form {
+  ion-item {
+    --padding-start: 0;
+    --highlight-color-invalid: var(--ion-color-yellow);
+    --highlight-color-valid: var(--ion-color-blue-light);
+
+    .my-label {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
     }
   }
-  
-  form {
-    ion-item {
-      --padding-start: 0;
-      --highlight-color-invalid: var(--ion-color-yellow);
-      --highlight-color-valid: var(--ion-color-blue-light);
-  
-      .my-label {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-      }
-    }
-  
-    ion-button {
-      margin-top: 20px;
-    }
+
+  ion-button {
+    margin-top: 20px;
   }
+}
+
+.border {
+  border: 2px solid grey;
+  border-radius: 10px;
+}
+
+.selected-border {
+  border: 2px solid var(--ion-color-primary);
+}

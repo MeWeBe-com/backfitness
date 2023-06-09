@@ -9,6 +9,7 @@ import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { AlertController } from '@ionic/angular';
 import { Capacitor } from '@capacitor/core';
+import { IapService } from 'src/app/providers/iap.service';
 
 @Component({
   selector: 'app-profile',
@@ -18,6 +19,7 @@ import { Capacitor } from '@capacitor/core';
 export class ProfilePage implements OnInit {
 
   coachInviteModal: boolean = false;
+  buyScreeningModal: boolean = false;
   profileForm: FormGroup;
   coachForm: FormGroup;
   submitted: boolean = false;
@@ -79,6 +81,12 @@ export class ProfilePage implements OnInit {
     }
   ];
 
+  offerings: any;
+  selectedPlan: any = undefined;
+  selectedSku: any = undefined;
+
+  platform:any;
+
   constructor(
     public general: GeneralService,
     public formBuilder: FormBuilder,
@@ -88,7 +96,8 @@ export class ProfilePage implements OnInit {
     public analytic: AnalyticsService,
     private iab: InAppBrowser,
     private alertController: AlertController,
-    private zone: NgZone
+    private zone: NgZone,
+    public iap: IapService
   ) { }
 
   ngOnInit() {
@@ -97,6 +106,7 @@ export class ProfilePage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.platform = Capacitor.getPlatform();
     if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
       await this.crash.setContext('Profile Page');
@@ -104,6 +114,11 @@ export class ProfilePage implements OnInit {
     this.userType = GlobaldataService.userObject;
     this.getAllCompanies();
     this.getSubscriptionDetail();
+
+    if (Capacitor.getPlatform() == 'ios') {
+      await this.iap.initGlassfy();
+      this.getOffers();
+    }
   }
 
   ionViewDidEnter() {
@@ -113,6 +128,37 @@ export class ProfilePage implements OnInit {
 
   ionViewWillLeave() {
     this.profileForm.reset();
+  }
+
+  async getOffers() {
+    let offering = await this.iap.getOfferings();
+    this.offerings = offering.filter((e: any) => { return e.offeringId == 'consumable' });
+  }
+
+  async purchaseNow() {
+    if (this.selectedSku == undefined) {
+      this.general.presentToast('Please Select package!');
+      return
+    }
+    let res = await this.iap.purchase(this.selectedSku);
+    this.purchaseCompleted(res, GlobaldataService.userObject.user_id);
+  }
+
+  purchaseCompleted(purchasedData, user_id) {
+    let dt = {
+      data: JSON.stringify(purchasedData),
+      user_id: user_id,
+      package_id: this.selectedPlan == 0 ? 3 : this.selectedPlan == 1 ? 4 : this.selectedPlan == 2 ? 5 : ''
+    };
+    this.http.post('PackageCompleted', dt, true).subscribe((res: any) => {
+      this.general.stopLoading();
+      if (res.status == true) {
+        this.general.presentToast('Payment Successfull!');
+      }
+    }, (e) => {
+      this.general.stopLoading();
+      console.log(e)
+    })
   }
 
   initForm() {
@@ -188,7 +234,7 @@ export class ProfilePage implements OnInit {
   }
 
   getSubscriptionDetail() {
-    this.http.get('Subscriptions/' + 50, false).subscribe((res: any) => {
+    this.http.get('Subscriptions/' + GlobaldataService.userObject.user_id, false).subscribe((res: any) => {
       if (res.status == true) {
         this.subscription = res.data.subscription;
       }
@@ -293,6 +339,37 @@ export class ProfilePage implements OnInit {
     })
   }
 
+  payAndroid(url: string){
+    const options: InAppBrowserOptions = {
+      zoom: 'no',
+      location: 'no',
+      toolbar: 'no',
+      fullscreen: 'yes',
+      clearcache: 'no',
+      clearsessioncache: 'no',
+      cleardata: 'no',
+      hardwareback: 'no',
+      useWideViewPort: 'no',
+      enableViewportScale: 'yes',
+      presentationstyle: 'fullscreen'
+    };
+    const browser = this.iab.create(url, '_blank', options);
+    browser.on('loadstart').subscribe((res) => {
+      if (res.url.includes('mymotion.ai/ThankYou')) {
+        setTimeout(() => {
+          this.general.presentToast('Registration Successfull!');
+        }, 100);
+        browser.close();
+      } else if (res.url.includes('mymotion.ai/Failed')) {
+        setTimeout(() => {
+          this.general.presentToast('Registration Failed!');
+        }, 100);
+        browser.close();
+      }
+    }, err => {
+      console.error(err);
+    });
+  }
 
 
 }

@@ -25,6 +25,7 @@
         <ion-label color="primary" class="ion-text-wrap">
           {{(i+1) +') '+ a?.name }}
           <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
+          <p *ngIf="i == 19">*No Pose Available</p>
         </ion-label>
 
         <ng-container *ngIf="typeId != '2'">

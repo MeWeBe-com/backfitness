@@ -71,13 +71,24 @@ export class IapService {
   }
 
   async handleSuccessfulTransactionResult(transaction: GlassfyTransaction, sku: GlassfySku) {
-
     if (transaction.productId.indexOf('yearly_subscription_540') >= 0) {
       return { purchasedTransaction: transaction, type: 'yearly_subscription_540' };
     }
 
     if (transaction.productId.indexOf('yearly_subscription_780') >= 0) {
       return { purchasedTransaction: transaction, type: 'yearly_subscription_780' };
+    }
+
+    if (transaction.productId.indexOf('screening_10_consumable_9.99') >= 0) {
+      return { purchasedTransaction: transaction, type: 'screening_10_consumable' };
+    }
+
+    if (transaction.productId.indexOf('screening_50_consumable_49.99') >= 0) {
+      return { purchasedTransaction: transaction, type: 'screening_50_consumable' };
+    }
+
+    if (transaction.productId.indexOf('screening_100_consumable_99.99') >= 0) {
+      return { purchasedTransaction: transaction, type: 'screening_100_consumable' };
     }
   }
 

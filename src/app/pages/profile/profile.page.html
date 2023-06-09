@@ -181,14 +181,22 @@
         <ion-spinner name="crescent" color="secondary"></ion-spinner>
       </ion-button>
 
-      <!-- <ng-container *ngIf="userType?.role != 'Master User'">
+      <ng-container *ngIf="userType?.role != 'Master User' && isOwner">
         <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="isModalOpen = true">
           View Subscription Details
         </ion-button>
-      </ng-container> -->
+      </ng-container>
 
       <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="coachInviteModal = true" *ngIf="isOwner">
         Invite Coach
+      </ion-button>
+
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="buyScreeningModal = true" *ngIf="isOwner && platform == 'ios'">
+        Buy Topup's
+      </ion-button>
+
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="payAndroid('https://business.mymotion.ai/')" *ngIf="isOwner && platform == 'android'">
+        Manage your account
       </ion-button>
 
       <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
@@ -214,32 +222,27 @@
       <ion-content class="ion-padding">
 
         <ng-container *ngFor="let sub of subscription">
-          <ion-card>
+          <ion-card mode="ios">
             <ion-card-header>
-              <ion-card-title color="primary">Package One (${{sub?.amount}})</ion-card-title>
-              <ion-card-subtitle>12 Months</ion-card-subtitle>
+              <ion-card-title color="primary">{{sub?.name}}</ion-card-title>
+              <ion-card-subtitle *ngIf="sub.type == 'subscription'">12 Months</ion-card-subtitle>
             </ion-card-header>
         
             <ion-card-content>
               
               <div>
-                <p>Subsciption Date:  {{sub?.created_at}}</p>
-                <p>Expiration Date: {{sub?.expired_at}}</p>
+                <p>Start Date:  {{sub?.created_at}}</p>
+                <p>End Date: {{sub?.expired_at}}</p>
 
                 <p>Status: {{(sub?.status).toUpperCase()}}</p>
                 <p>Id: {{sub?.subscription_id}}</p>
 
-                <ng-container *ngIf="sub.status != 'active'">
+                <ng-container *ngIf="sub.status != 'active' && sub.type == 'subscription'">
                   <h4><ion-text color="primary">Note: </ion-text></h4>
                   <p>
                     Your subscription will stay active for your subscribed period - Contact us for more information
                   </p>
                 </ng-container>
-              </div>
-              <div>
-                <ion-button fill="outline" color="primary" shape="round" expand="block" (click)="cancelSubsription(sub.url, sub.status)">
-                  {{sub?.status == 'active' ? 'Suspend Subscription' : 'Activate Subscription'}}
-                </ion-button>
               </div>
             </ion-card-content>
           </ion-card>
@@ -300,6 +303,56 @@
             <ion-button expand="block" shape="round" color="primary" type="subbmit"
               [disabled]="coachForm.invalid">Submit</ion-button>
           </form>
+  
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [isOpen]="buyScreeningModal" (willDismiss)="buyScreeningModal = false;">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Buy Screenings</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="buyScreeningModal = false" color="primary">
+              <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+  
+        <div class="ion-padding ion-text-center">
+          <p>Select Package</p>
+  
+          <ion-grid>
+            <ion-row>
+              <ng-container *ngFor="let offeringGroup of offerings">
+                <ng-container *ngFor="let sku of offeringGroup.skus; let i = index;">
+                  <ion-col size="6">
+  
+                    <div class="border ion-text-center" [ngClass]="{'selected-border' : selectedPlan == i }">
+                      <ion-text color="primary">
+                        <h2>{{ sku?.product?.title }}</h2>
+                      </ion-text>
+  
+                      <div>-{{sku?.product?.description}}</div>
+  
+                      <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku">
+                        {{sku?.product?.currencyCode +' '+ sku?.product?.price }}
+                      </ion-button>
+                    </div>
+                  </ion-col>
+                </ng-container>
+              </ng-container>
+            </ion-row>
+          </ion-grid>
+  
+          <ion-button expand="block" shape="round" color="primary" (click)="purchaseNow()">
+            Buy Now
+          </ion-button>
+  
   
         </div>
       </ion-content>
