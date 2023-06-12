@@ -175,7 +175,7 @@ export class SignupPage implements OnInit {
   }
 
   payAndroid(data) {
-    this.http.postPayment('https://alphacms2.mymotion.ai/api/AndroidPayment', data, true).subscribe((res: any) => {
+    this.http.postPayment('https://business.mymotion.ai/api/AndroidPayment', data, true).subscribe((res: any) => {
       this.general.stopLoading();
       if (res.status == true) {
         this.openBrowser(res.data.link);
