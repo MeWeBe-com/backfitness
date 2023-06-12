@@ -100,7 +100,7 @@ export class SignupPage implements OnInit {
     let dt = {
       data: JSON.stringify(purchasedData),
       user_id: userData.data.user_id,
-      package_id: this.selectedPlan == 0 ? 1 : 2
+      package_id: this.selectedPlan == 0 ? 2 : 1
     };
     this.http.post('SubscriptionsCompleted', dt, true).subscribe((res: any) => {
       this.general.stopLoading();
@@ -161,7 +161,7 @@ export class SignupPage implements OnInit {
           let d = {
             ...res.data,
             user_id: res.data.user_id,
-            package_id: this.selectedPlan == 0 ? 1 : 2
+            package_id: this.selectedPlan == 0 ? 2 : 1
           };
           this.payAndroid(d);
         }

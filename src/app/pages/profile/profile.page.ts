@@ -357,12 +357,12 @@ export class ProfilePage implements OnInit {
     browser.on('loadstart').subscribe((res) => {
       if (res.url.includes('mymotion.ai/ThankYou')) {
         setTimeout(() => {
-          this.general.presentToast('Registration Successfull!');
+          this.general.presentToast('Payment Successfull!');
         }, 100);
         browser.close();
       } else if (res.url.includes('mymotion.ai/Failed')) {
         setTimeout(() => {
-          this.general.presentToast('Registration Failed!');
+          this.general.presentToast('Payment Failed!');
         }, 100);
         browser.close();
       }

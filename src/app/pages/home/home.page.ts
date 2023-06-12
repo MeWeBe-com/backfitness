@@ -96,6 +96,7 @@ export class HomePage implements OnInit {
     this.type = 'sensor';
     this.isLeaving = false;
     this.user = GlobaldataService.userObject;
+    console.log(this.user)
     if (Capacitor.isNativePlatform()) {
       this.canvasCamInit();
       await this.analytic.setCurrentScreen('Home', 'HomePage');
