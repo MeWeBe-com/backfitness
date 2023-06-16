@@ -173,4 +173,8 @@ export class LoginPage implements OnInit {
     })
   }
 
+  openUrl(url) {
+    open(url, '_blank');
+  }
+
 }

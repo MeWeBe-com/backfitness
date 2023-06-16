@@ -54,12 +54,15 @@
     <div class="ion-text-center">
       <ion-button fill="clear" color="dark" (click)="presentAlertPrompt()">Forget Password?</ion-button>
     </div>
+    <div class="ion-text-center">
+      <ion-button fill="clear" color="primary" (click)="openUrl('https://business.mymotion.ai/support')">Support</ion-button>
+    </div>
 
   </div>
 
   <div>
     <ion-button fill="outline" color="primary" expand="block" [routerLink]="['/signup']" *ngIf="platform == 'ios'">
-      Purchase a Subscription via Apple Pay
+      Purchase a Subscription
     </ion-button>
     <ion-button fill="outline" color="primary" expand="block" *ngIf="platform == 'android'"
       (click)="openBrowser('https://business.mymotion.ai/register')">
