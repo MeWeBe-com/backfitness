@@ -140,8 +140,11 @@ export class ProfilePage implements OnInit {
       this.general.presentToast('Please Select package!');
       return
     }
+    await this.general.presentLoading();
     let res = await this.iap.purchase(this.selectedSku);
-    this.purchaseCompleted(res, GlobaldataService.userObject.user_id);
+    if(res){
+      this.purchaseCompleted(res, GlobaldataService.userObject.user_id);
+    }
   }
 
   purchaseCompleted(purchasedData, user_id) {

@@ -117,7 +117,7 @@ ion-content {
         right: 0;
         top: 0;
 
-        .switch-btn{
+        .switch-btn {
             position: absolute;
             right: 15%;
             font-size: 30px;
@@ -129,11 +129,13 @@ ion-content {
             align-items: center;
             width: 50px;
             height: 50px;
-            ion-icon{
+
+            ion-icon {
                 font-size: 30px;
             }
         }
-        .togg{
+
+        .togg {
             position: absolute;
             right: 11%;
             bottom: 40%;
@@ -141,13 +143,44 @@ ion-content {
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            color: var(--ion-color-primary);            
+            color: var(--ion-color-primary);
         }
 
-        #video{
+        #video {
             visibility: hidden;
             position: absolute;
         }
 
+    }
+}
+
+.trail-modal {
+    --height: 40%;
+    --width: 80%;
+    --border-radius: 20px;
+    --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    ion-content {
+
+        .details {
+            font-size: 18px;
+        }
+
+        .share {
+            position: absolute;
+            bottom: 16px;
+            width: 100%;
+        }
+    }
+}
+
+.offer-modal {
+    .border {
+        border: 1px solid grey;
+        border-radius: 10px;
+    }
+
+    .selected-border {
+        border: 2px solid var(--ion-color-primary);
     }
 }

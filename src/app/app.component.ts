@@ -12,8 +12,6 @@ import { EventsService } from './providers/events.service';
   styleUrls: ['app.component.scss'],
 })
 export class AppComponent {
-  isTrailModalOpen: boolean = false;
-  subscription_link: any;
 
   constructor(
     private platform: Platform,
@@ -22,19 +20,13 @@ export class AppComponent {
   ) {
     this.initializeApp();
 
-    this.events.receiveLogin().subscribe((res: any)=>{
-      if(res.user_subscription ==false){
-        this.isTrailModalOpen = true;
-        this.subscription_link = res.subscription_link;
-      }
-    })
   }
 
-  initializeApp(){
+  initializeApp() {
     this.platform.ready().then(() => {
-      setTimeout(async() => {
+      setTimeout(async () => {
         SplashScreen.hide();
-        if(Capacitor.isNativePlatform()){
+        if (Capacitor.isNativePlatform()) {
           this.lockOrientation();
           await this.crash.setEnabled()
         }
@@ -45,9 +37,5 @@ export class AppComponent {
   lockOrientation = async () => {
     await ScreenOrientation.lock({ type: OrientationType.PORTRAIT });
   };
-
-  openBrowser(){
-    open(this.subscription_link, '_blank')
-  }
 
 }

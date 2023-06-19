@@ -60,21 +60,21 @@
 
   </div>
 
-  <div>
-    <ion-button fill="outline" color="primary" expand="block" [routerLink]="['/signup']" *ngIf="platform == 'ios'">
+  <!-- <div>
+    <ion-button fill="outline" color="primary" expand="block" [routerLink]="['/signup']">
       Purchase a Subscription
     </ion-button>
     <ion-button fill="outline" color="primary" expand="block" *ngIf="platform == 'android'"
       (click)="openBrowser('https://business.mymotion.ai/register')">
       Purchase a Subscription
     </ion-button>
-  </div>
+  </div> -->
 </ion-content>
-<!-- 
+
 <ion-footer class="ion-no-border">
   <ion-toolbar>
     <div class="ion-text-center">
-      <ion-button fill="clear" color="dark" [routerLink]="['/usersignup']">Need an account? Sign Up</ion-button>
+      <ion-button fill="clear" color="primary" [routerLink]="['/signup']">Need an account? Sign Up</ion-button>
     </div>
   </ion-toolbar>
-</ion-footer> -->
+</ion-footer>

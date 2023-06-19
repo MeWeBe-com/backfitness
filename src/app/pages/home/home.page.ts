@@ -12,6 +12,8 @@ import { CanvasCameraCameraFacing, CanvasCameraUserOptions, CanvasCameraData } f
 import { Capacitor } from '@capacitor/core';
 declare var posenet;
 
+import { IapService } from 'src/app/providers/iap.service';
+import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 @Component({
   selector: 'app-home',
@@ -34,7 +36,15 @@ export class HomePage implements OnInit {
   result: any;
   Model: any;
   isLeaving: boolean = false;
-  showToggle: boolean = false
+  showToggle: boolean = false;
+
+  isTrailExpiredOpen: boolean = false;
+  platform: any;
+  offerings: any;
+  selectedPlan: any = undefined;
+  selectedSku: any = undefined;
+  offersModal: boolean = false;
+
 
   private position: CanvasCameraCameraFacing = 'back';
   private options: CanvasCameraUserOptions = {
@@ -44,7 +54,7 @@ export class HomePage implements OnInit {
     },
     capture: {
       width: window.innerWidth,
-      height: window.innerHeight      
+      height: window.innerHeight
     },
     use: 'file',
     fps: 120,
@@ -63,7 +73,9 @@ export class HomePage implements OnInit {
     private alertController: AlertController,
     public crash: CrashlyticsService,
     public analytic: AnalyticsService,
-    public zone: NgZone
+    public zone: NgZone,
+    public iap: IapService,
+    private iab: InAppBrowser
   ) { }
 
   ngOnInit() {
@@ -92,15 +104,20 @@ export class HomePage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.platform = Capacitor.getPlatform();
     this.getAppData();
     this.type = 'sensor';
     this.isLeaving = false;
     this.user = GlobaldataService.userObject;
-    console.log(this.user)
     if (Capacitor.isNativePlatform()) {
       this.canvasCamInit();
       await this.analytic.setCurrentScreen('Home', 'HomePage');
       await this.crash.setContext('Home');
+    }
+
+    if (Capacitor.getPlatform() == 'ios') {
+      await this.iap.initGlassfy();
+      this.getOffers();
     }
   }
 
@@ -195,7 +212,7 @@ export class HomePage implements OnInit {
             this.storage.clear();
             this.general.goToPage('login');
 
-            if(Capacitor.isNativePlatform()){
+            if (Capacitor.isNativePlatform()) {
               await this.analytic.logEvent('logout', JSON.stringify({ user: GlobaldataService.userObject }));
             }
           },
@@ -229,6 +246,11 @@ export class HomePage implements OnInit {
   }
 
   async startSession() {
+    if (this.user.trial_expired) {
+      this.isTrailExpiredOpen = true;
+      return
+    };
+
     GlobaldataService.detectionType = this.type;
     let connectedDevices = GlobaldataService.connectedDevices.filter((e) => e.status == 'true');
     if (GlobaldataService.detectionType == 'sensor' || GlobaldataService.detectionType == 'both') {
@@ -236,13 +258,13 @@ export class HomePage implements OnInit {
         this.general.presentToast('Please connect a Sensor!');
         return
       } else {
-        if(Capacitor.isNativePlatform()){
+        if (Capacitor.isNativePlatform()) {
           await this.analytic.logEvent('start_session', JSON.stringify({ sessionType: GlobaldataService.detectionType }));
         }
         this.general.goToPage('tabs/patientdetail');
       }
     } else {
-      if(Capacitor.isNativePlatform()){
+      if (Capacitor.isNativePlatform()) {
         await this.analytic.logEvent('start_session', JSON.stringify({ sessionType: GlobaldataService.detectionType }));
       }
       this.general.goToPage('tabs/patientdetail');
@@ -412,6 +434,101 @@ export class HomePage implements OnInit {
         }
       }, 20);
     });
+  }
+
+  setupPayment() {
+    if (this.platform == 'ios') {
+      this.isTrailExpiredOpen = false;
+      this.offersModal = true;
+    } else {
+      this.isTrailExpiredOpen = false;
+      this.openBrowser('https://business.mymotion.ai/packages');
+    }
+  }
+
+  openBrowser(url: string) {
+    const options: InAppBrowserOptions = {
+      zoom: 'no',
+      location: 'no',
+      toolbar: 'no',
+      fullscreen: 'yes',
+      clearcache: 'no',
+      clearsessioncache: 'no',
+      cleardata: 'no',
+      hardwareback: 'no',
+      useWideViewPort: 'no',
+      enableViewportScale: 'yes',
+      presentationstyle: 'fullscreen'
+    };
+    const browser = this.iab.create(url, '_blank', options);
+    browser.on('loadstart').subscribe((res) => {
+      if (res.url.includes('mymotion.ai/ThankYou')) {
+        setTimeout(() => {
+          this.getUserDetails()
+          this.general.presentToast('Payment Successfull!');
+        }, 100);
+        browser.close();
+      } else if (res.url.includes('mymotion.ai/Failed')) {
+        setTimeout(() => {
+          this.general.presentToast('Payment Failed!');
+        }, 100);
+        browser.close();
+      }
+    }, err => {
+      console.error(err);
+    });
+  }
+
+  async getOffers() {
+    let offering = await this.iap.getOfferings();
+    this.offerings = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
+  }
+
+  async purchaseNow() {
+    if (this.selectedSku == undefined) {
+      this.general.presentToast('Please Select Package!')
+      return
+    }
+    await this.general.presentLoading();
+    let res = await this.iap.purchase(this.selectedSku);
+    if(res){
+      this.purchaseCompleted(res)
+    }
+  }
+
+  purchaseCompleted(purchasedData) {
+    let dt = {
+      data: JSON.stringify(purchasedData),
+      user_id: this.user.user_id,
+      package_id: this.selectedPlan == 0 ? 1 : 2
+    };
+    this.http.post('SubscriptionsCompleted', dt, true).subscribe((res: any) => {
+      console.log(res);
+      this.general.stopLoading();
+      if (res.status == true) {
+        this.general.presentToast('Payment Successfull!');
+        this.getUserDetails();
+        this.offersModal = false;
+      }
+    }, (e) => {
+      this.general.stopLoading();
+      console.log(e)
+    })
+  }
+
+  getUserDetails() {
+    this.http.get('GetUserDetails', false).subscribe((res2: any) => {
+      if (res2.status == true) {
+        this.events.publishLogin(res2.data);
+        GlobaldataService.userObject = res2.data;
+        this.user = res2.data;
+        this.storage.setObject('userObject', res2.data);
+      } else {
+        this.general.goToPage('login');
+      }
+    }, (e) => {
+      this.general.goToPage('login');
+    })
   }
 
 }

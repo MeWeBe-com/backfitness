@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
-import { AlertController, LoadingController, ToastController, PopoverController, ModalController, MenuController } from '@ionic/angular';
+import { AlertController, LoadingController, ToastController, PopoverController, ModalController, MenuController, NavController } from '@ionic/angular';
 import { Router } from '@angular/router';
-import { Capacitor } from '@capacitor/core';
-import { Location } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -23,8 +21,8 @@ export class GeneralService {
     private router: Router,
     public modalController: ModalController,
     private popoverController: PopoverController,
-    private _location: Location,
-    private menu: MenuController
+    private menu: MenuController,
+    public navController: NavController
   ) {
 
   }
@@ -93,7 +91,7 @@ export class GeneralService {
   }
 
   goBack() {
-    this._location.back()
+    this.navController.back();
   }
 
   toggleMenu() {

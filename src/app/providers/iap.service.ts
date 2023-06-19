@@ -7,13 +7,14 @@ import {
   GlassfyTransaction
 } from 'capacitor-plugin-glassfy';
 import { environment } from 'src/environments/environment';
+import { GeneralService } from './general.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class IapService {
 
-  constructor() {
+  constructor(public general: GeneralService) {
   }
 
   async initGlassfy() {
@@ -60,6 +61,7 @@ export class IapService {
 
   async purchase(sku: GlassfySku) {
     try {
+      await this.general.stopLoading();
       const transaction = await Glassfy.purchaseSku({ sku });
       if (transaction.receiptValidated) {
         return this.handleSuccessfulTransactionResult(transaction, sku)

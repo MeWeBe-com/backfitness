@@ -18,8 +18,8 @@
 
     <ng-container *ngIf="showToggle">
       <div class="togg">
-       <ion-toggle (ionChange)="toggleChange($event)" mode="md"></ion-toggle>
-       Show Pose
+        <ion-toggle (ionChange)="toggleChange($event)" mode="md"></ion-toggle>
+        Show Pose
       </div>
     </ng-container>
 
@@ -73,7 +73,8 @@
 
       <div>
         <label class="container">Pose
-          <input type="radio" [checked]="type == 'poseaugmentation'" name="radio" value="poseaugmentation" (change)="radioChange($event)">
+          <input type="radio" [checked]="type == 'poseaugmentation'" name="radio" value="poseaugmentation"
+            (change)="radioChange($event)">
           <span class="checkmark"></span>
         </label>
       </div>
@@ -91,4 +92,90 @@
       <ion-button expand="block" (click)="startSession()">Start Session</ion-button>
     </div>
   </div>
+
+
+  <ion-modal class="trail-modal" [isOpen]="isTrailExpiredOpen" backdrop-dismiss="false"
+    (ionModalDidDismiss)="isTrailExpiredOpen = false">
+    <ng-template>
+      <ion-content>
+        <div class="container">
+          <h4 class="ion-text-center">
+            <ion-text color="primary">Subscription Alert!</ion-text>
+          </h4>
+
+          <div class="details ion-margin ion-padding">
+            <div class="head ion-text-center">
+              You do not have a subscription, <br /> click SETUP PAYMENT to Subscribe.
+            </div>
+          </div>
+        </div>
+
+        <div class="share">
+          <ion-button class="my-btn" expand="block" shape="round" (click)="setupPayment()">
+            SETUP PAYMENT
+          </ion-button>
+        </div>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal class="offer-modal" [isOpen]="offersModal" backdrop-dismiss="false"
+    (ionModalDidDismiss)="offersModal = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>
+            Subscriptions
+          </ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="offersModal = false;">
+              <ion-icon name="close-circle-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <div class="container">
+          <h4 class="ion-text-center">
+            <ion-text color="primary">Available Subscriptions</ion-text>
+          </h4>
+
+          <ion-grid>
+            <ion-row>
+              <ng-container *ngFor="let offeringGroup of offerings; let i = index;">
+                <ion-col size="6">
+                  <ng-container *ngFor="let sku of offeringGroup.skus">
+
+                    <div class="border ion-text-center" [ngClass]="{'selected-border' : selectedPlan == i }">
+                      <ion-text color="primary">
+                        <h3>{{ sku?.product?.title }}</h3>
+                      </ion-text>
+
+                      <div>-Sensor Fee</div>
+                      <div>-Education Pack</div>
+                      <div>-Training</div>
+                      <div>-{{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
+
+                      <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku">
+                        {{sku?.product?.currencyCode +' '+ sku?.product?.price }}
+                      </ion-button>
+                    </div>
+                  </ng-container>
+                </ion-col>
+              </ng-container>
+            </ion-row>
+          </ion-grid>
+        </div>
+
+        <div class="share">
+          <ion-button class="my-btn" expand="block" shape="round" (click)="purchaseNow()">
+            Buy Now
+          </ion-button>
+        </div>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>
