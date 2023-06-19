@@ -159,7 +159,7 @@
                       <div>-{{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
 
                       <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku">
-                        {{sku?.product?.currencyCode +' '+ sku?.product?.price }}
+                        {{sku?.product?.currencyCode +' '+ (sku?.product?.price).toFixed(2) }}
                       </ion-button>
                     </div>
                   </ng-container>
