@@ -15,10 +15,10 @@ export class GlobaldataService {
   public static connectedDevices = [];
 
   public static sessionId: any = null;
-
   public static detectionType: string = '';
-
   public static listenerPage: string = 'videolist';
+
+  public static showRestoreButton: boolean = false;
  
 
   static clearGobal() {

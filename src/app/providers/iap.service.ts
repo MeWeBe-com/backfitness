@@ -95,11 +95,13 @@ export class IapService {
   }
 
   async restore() {
-    const permission = await Glassfy.restorePurchases()
-    //console.log(permission)
-
+    const permission = await Glassfy.restorePurchases();
+    return permission;
   }
 
-
+  async permissions() {
+    const perm = await Glassfy.permissions();
+    return perm;
+  }
 
 }

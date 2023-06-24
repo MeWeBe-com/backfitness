@@ -199,6 +199,10 @@
         Manage your account
       </ion-button>
 
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="restorePurchase()" *ngIf="isOwner && platform == 'ios' && showRestoreButton">
+        Restore Purchase
+      </ion-button>
+
       <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
         Delete Account
       </ion-button>

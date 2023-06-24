@@ -87,6 +87,8 @@ export class ProfilePage implements OnInit {
 
   platform:any;
 
+  showRestoreButton: boolean = false;
+
   constructor(
     public general: GeneralService,
     public formBuilder: FormBuilder,
@@ -106,6 +108,7 @@ export class ProfilePage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.showRestoreButton = GlobaldataService.showRestoreButton;
     this.platform = Capacitor.getPlatform();
     if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('Profile', 'ProfilePage');
@@ -372,6 +375,23 @@ export class ProfilePage implements OnInit {
     }, err => {
       console.error(err);
     });
+  }
+
+  async restorePurchase() {
+    let res = await this.iap.restore();
+    this.http.post('PurchaseRestore', res, true).subscribe({
+      next: (res: any) => {
+        this.general.stopLoading();
+        if (res.status == true) {
+          this.general.presentToast(res.data.message);
+          this.showRestoreButton = false;
+        }
+      },
+      error: (err) => {
+        this.general.stopLoading();
+
+      },
+    })
   }
 
 

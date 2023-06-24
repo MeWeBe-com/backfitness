@@ -169,6 +169,26 @@
           *ngIf="submitted && signupForm.value.gdpr == false">GDPR terms are required*</ion-note>
       </ion-item>
 
+      <ion-item lines="none">
+        <ion-label class="ion-text-wrap my-label">I agree to the Terms & Conditions</ion-label>
+        <ion-checkbox slot="start" formControlName="terms"></ion-checkbox>
+        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://business.mymotion.ai/terms_condition')">
+          <ion-icon slot="icon-only" name="open-outline"></ion-icon>
+        </ion-button>
+        <ion-note slot="error" style="display: block;" color="danger"
+          *ngIf="submitted && signupForm.value.terms == false">Terms are required*</ion-note>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label class="ion-text-wrap my-label">I agree to the Privacy Policy</ion-label>
+        <ion-checkbox slot="start" formControlName="privacy"></ion-checkbox>
+        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://business.mymotion.ai/privacy')">
+          <ion-icon slot="icon-only" name="open-outline"></ion-icon>
+        </ion-button>
+        <ion-note slot="error" style="display: block;" color="danger"
+          *ngIf="submitted && signupForm.value.privacy == false">Privacy is required*</ion-note>
+      </ion-item>
+
       <ion-button expand="block" shape="round" color="primary" type="submit" [disabled]="signupForm.invalid"
         *ngIf="!loading">
         Submit

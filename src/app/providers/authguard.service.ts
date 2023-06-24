@@ -38,6 +38,9 @@ export class AuthguardService {
           GlobaldataService.loginToken = res.token;
           this.http.get('GetUserDetails', false).subscribe(async (res2: any) => {
             if (res2.status == true) {
+              if(res2.data.company_owner == true && Capacitor.getPlatform() == 'ios'){
+                this.events.pubilishCheckRestore(true);
+              }
               this.events.publishLogin(res2.data);
               GlobaldataService.userObject = res2.data;
               this.storage.setObject('userObject', res2.data);

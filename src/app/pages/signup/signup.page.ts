@@ -90,7 +90,9 @@ export class SignupPage implements OnInit {
       post_code: [''],
       email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$")]],
       password: ['', [Validators.required]],
-      gdpr: [false, Validators.requiredTrue]
+      gdpr: [false, Validators.requiredTrue],
+      terms: [false, Validators.requiredTrue],
+      privacy: [false, Validators.requiredTrue]
     })
   }
 

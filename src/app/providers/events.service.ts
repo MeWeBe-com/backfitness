@@ -6,6 +6,7 @@ import { Subject } from 'rxjs';
 })
 export class EventsService {
   private LoginObj = new Subject<any>();
+  private checkRestore = new Subject<boolean>();
 
   constructor() { }
 
@@ -15,5 +16,13 @@ export class EventsService {
 
   receiveLogin(): Subject<any> {
     return this.LoginObj;
+  }
+
+  pubilishCheckRestore(data: boolean) {
+    this.checkRestore.next(data)
+  }
+
+  receiveCheckRestore(): Subject<boolean> {
+    return this.checkRestore;
   }
 }
