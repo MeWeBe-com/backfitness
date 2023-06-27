@@ -42,4 +42,11 @@
     </ion-list>
   </ng-container>
 
+  <ng-container *ngIf="devices.length == 0">
+    <h2 class="ion-text-center">
+      No Device Available
+    </h2>
+    <p class="ion-text-center">Pull to Refresh</p>
+  </ng-container>
+
 </ion-content>

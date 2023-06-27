@@ -36,35 +36,11 @@ export class AppComponent {
           await this.crash.setEnabled()
         }
       }, 500)
-
-      this.events.receiveCheckRestore().subscribe((res: boolean) => {
-        if (res == true) {
-          this.checkRestore()
-        }
-      })
     });
   }
 
   lockOrientation = async () => {
     await ScreenOrientation.lock({ type: OrientationType.PORTRAIT });
   };
-
-  async checkRestore() {
-    await this.iap.initGlassfy();
-    let result = await this.iap.permissions();
-    console.log('permssions', result);
-    if (result) {
-      this.http.post('CheckRestore', result, false).subscribe({
-        next: (res: any) => {
-          if (res.status == true) {
-            GlobaldataService.showRestoreButton = res.data.is_restore;
-          }
-        },
-        error: (err) => {
-          console.log(err)
-        },
-      })
-    }
-  }
 
 }

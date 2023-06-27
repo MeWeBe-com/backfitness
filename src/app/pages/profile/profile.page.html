@@ -41,20 +41,6 @@
           enterkeyhint="next" [readonly]="isOwner == true ? false : true"></ion-input>
       </ion-item>
 
-      <!-- <ion-item mode="md">
-        <ion-label position="floating">
-          <div class="my-label">
-            <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
-            &nbsp;Business Sector&nbsp;
-            <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.business_sector.errors?.required">is required*</span>
-            </ng-container>
-          </div>
-        </ion-label>
-        <ion-input type="text" placeholder="Business sector" formControlName="business_sector"
-          enterkeyhint="next"></ion-input>
-      </ion-item> -->
-
       <ion-item mode="md">
         <ion-label position="floating">
           <div class="my-label">
@@ -77,9 +63,9 @@
           <div class="my-label">
             <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Business Address&nbsp;
-            <ng-container *ngIf="submitted">
+            <!-- <ng-container *ngIf="submitted">
               <span class="text-danger" *ngIf="getControl.business_address.errors?.required">is required*</span>
-            </ng-container>
+            </ng-container> -->
           </div>
         </ion-label>
         <ion-input type="text" placeholder="Busniess address" formControlName="business_address" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
@@ -91,9 +77,9 @@
           <div class="my-label">
             <ion-icon slot="start" name="business-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Business Number&nbsp;
-            <ng-container *ngIf="submitted">
+            <!-- <ng-container *ngIf="submitted">
               <span class="text-danger" *ngIf="getControl.business_number.errors?.required">is required*</span>
-            </ng-container>
+            </ng-container> -->
           </div>
         </ion-label>
         <ion-input type="tel" placeholder="Busniess number" formControlName="business_number" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
@@ -119,9 +105,9 @@
           <div class="my-label">
             <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Town / City&nbsp;
-            <ng-container *ngIf="submitted">
+            <!-- <ng-container *ngIf="submitted">
               <span class="text-danger" *ngIf="getControl.city.errors?.required">is required*</span>
-            </ng-container>
+            </ng-container> -->
           </div>
         </ion-label>
         <ion-input type="text" placeholder="Town / City" formControlName="city" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
@@ -133,9 +119,9 @@
           <div class="my-label">
             <ion-icon slot="start" name="compass-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Zip / Postal Code&nbsp;
-            <ng-container *ngIf="submitted">
+            <!-- <ng-container *ngIf="submitted">
               <span class="text-danger" *ngIf="getControl.post_code.errors?.required">is required*</span>
-            </ng-container>
+            </ng-container> -->
           </div>
         </ion-label>
         <ion-input type="text" placeholder="Zip / Postal code" formControlName="post_code" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
@@ -199,7 +185,7 @@
         Manage your account
       </ion-button>
 
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="restorePurchase()" *ngIf="isOwner && platform == 'ios' && showRestoreButton">
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="restorePurchase()" *ngIf="isOwner  && showRestoreButton">
         Restore Purchase
       </ion-button>
 

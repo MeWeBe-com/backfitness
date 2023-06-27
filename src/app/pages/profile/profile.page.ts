@@ -85,7 +85,7 @@ export class ProfilePage implements OnInit {
   selectedPlan: any = undefined;
   selectedSku: any = undefined;
 
-  platform:any;
+  platform: any;
 
   showRestoreButton: boolean = false;
 
@@ -121,12 +121,31 @@ export class ProfilePage implements OnInit {
     if (Capacitor.getPlatform() == 'ios') {
       await this.iap.initGlassfy();
       this.getOffers();
+      if (GlobaldataService.userObject.company_owner == true) {
+        this.checkRestore()
+      }
     }
   }
 
   ionViewDidEnter() {
     this.isOwner = GlobaldataService.userObject.company_owner;
     this.profileForm.patchValue(GlobaldataService.userObject)
+  }
+
+  async checkRestore() {
+    let result = await this.iap.permissions();
+    if (result) {
+      this.http.post('CheckRestore', result, false).subscribe({
+        next: (res: any) => {
+          if (res.status == true) {
+            this.showRestoreButton = res.data.is_restore;
+          }
+        },
+        error: (err) => {
+          console.log(err)
+        },
+      })
+    }
   }
 
   ionViewWillLeave() {
@@ -145,7 +164,7 @@ export class ProfilePage implements OnInit {
     }
     await this.general.presentLoading();
     let res = await this.iap.purchase(this.selectedSku);
-    if(res){
+    if (res) {
       this.purchaseCompleted(res, GlobaldataService.userObject.user_id);
     }
   }
@@ -174,8 +193,8 @@ export class ProfilePage implements OnInit {
       fullname: ['', Validators.required],
       business_name: ['', Validators.required],
       business_sector: ['', Validators.required],
-      business_address: ['', Validators.required],
-      business_number: ['', Validators.required],
+      business_address: [''],
+      business_number: [''],
       company_owner: [false],
       street_name: [''],
       city: [''],
@@ -345,7 +364,7 @@ export class ProfilePage implements OnInit {
     })
   }
 
-  payAndroid(url: string){
+  payAndroid(url: string) {
     const options: InAppBrowserOptions = {
       zoom: 'no',
       location: 'no',
