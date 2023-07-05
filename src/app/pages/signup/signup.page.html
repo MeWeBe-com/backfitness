@@ -12,6 +12,59 @@
     <img src="assets/imgs/newlogo.png" />
   </div>
 
+  <div>
+
+
+
+    <ion-grid>
+      <ion-row>
+        <ng-container *ngFor="let ao of offerings; let i = index;">
+          <ion-col size="6">
+            <ng-container *ngFor="let sku of ao.skus">
+
+              <div class="border ion-text-center" [ngClass]="{'selected-border' : selectedPlan == i }">
+                <ion-text color="primary">
+                  <h3>{{ sku?.product?.title }}</h3>
+                </ion-text>
+
+                <div class="mb">- Sensor Fee</div>
+                <div class="mb">- Education Pack</div>
+                <div class="mb">- Training</div>
+                <div class="mb">- {{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
+
+                <ion-button expand="block" shape="round" (click)="selectPlan(i, sku)" class="ion-margin">
+                  {{sku?.product?.currencyCode + sku?.product?.price }}
+                </ion-button>
+              </div>
+            </ng-container>
+          </ion-col>
+        </ng-container>
+      </ion-row>
+    </ion-grid>
+
+    <div class="ion-text-center">
+      <ion-text *ngIf="submitted && getControl.package_id.errors?.required" color="danger">
+        Please select package*
+      </ion-text>
+    </div>
+
+    <ion-card mode="ios" class="ion-no-margin ion-margin-bottom">
+      <div class="ion-text-center ion-margin">
+        <h2>
+          <ion-text color="danger">7-Day Free Trial</ion-text>
+        </h2>
+
+        <div>
+          <ion-text color="danger">
+            (After 7 days the app will expire and you will need to purchase a package (Payment will only be requested
+            after
+            the trial)).
+          </ion-text>
+        </div>
+      </div>
+    </ion-card>
+  </div>
+
   <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
     <div class="ion-padding-horizontal">
       <ion-item mode="md">
@@ -172,7 +225,8 @@
       <ion-item lines="none">
         <ion-label class="ion-text-wrap my-label">I agree to the Terms & Conditions</ion-label>
         <ion-checkbox slot="start" formControlName="terms"></ion-checkbox>
-        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://business.mymotion.ai/terms_condition')">
+        <ion-button slot="end" size="small" fill="clear"
+          (click)="openUrl('https://business.mymotion.ai/terms_condition')">
           <ion-icon slot="icon-only" name="open-outline"></ion-icon>
         </ion-button>
         <ion-note slot="error" style="display: block;" color="danger"
@@ -189,8 +243,7 @@
           *ngIf="submitted && signupForm.value.privacy == false">Privacy is required*</ion-note>
       </ion-item>
 
-      <ion-button expand="block" shape="round" color="primary" type="submit" [disabled]="signupForm.invalid"
-        *ngIf="!loading">
+      <ion-button expand="block" shape="round" color="primary" type="submit" *ngIf="!loading">
         Submit
       </ion-button>
 

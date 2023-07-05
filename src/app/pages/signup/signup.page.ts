@@ -24,7 +24,7 @@ export class SignupPage implements OnInit {
   selectedPlan: any = undefined;
   selectedSku: any = undefined;
 
-  androidOfferings = [
+  offerings = [
     {
       skus: [
         {
@@ -48,8 +48,6 @@ export class SignupPage implements OnInit {
       ]
     }
   ]
-
-  offerings: any;
 
   constructor(
     public general: GeneralService,
@@ -92,7 +90,8 @@ export class SignupPage implements OnInit {
       password: ['', [Validators.required]],
       gdpr: [false, Validators.requiredTrue],
       terms: [false, Validators.requiredTrue],
-      privacy: [false, Validators.requiredTrue]
+      privacy: [false, Validators.requiredTrue],
+      package_id: ['', Validators.required]
     })
   }
 
@@ -107,6 +106,14 @@ export class SignupPage implements OnInit {
       }
     }, (e) => {
       console.log(e)
+    })
+  }
+
+  selectPlan(i, sku){
+    this.selectedPlan = i;
+    this.selectedSku = sku;
+    this.signupForm.patchValue({
+      package_id: this.selectedPlan + 1
     })
   }
 

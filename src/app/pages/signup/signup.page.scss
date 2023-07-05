@@ -6,11 +6,12 @@
   }
 }
 
-.border{
+.border {
   border: 1px solid grey;
   border-radius: 10px;
 }
-.selected-border{
+
+.selected-border {
   border: 1px solid var(--ion-color-primary);
 }
 
@@ -26,5 +27,11 @@ form {
       justify-content: flex-start;
     }
   }
-  
+
+}
+
+.mb {
+  margin-bottom: 5px;
+  text-align: left;
+  padding-left: 10px;
 }
