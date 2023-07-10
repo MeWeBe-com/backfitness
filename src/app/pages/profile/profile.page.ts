@@ -10,6 +10,7 @@ import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-a
 import { AlertController } from '@ionic/angular';
 import { Capacitor } from '@capacitor/core';
 import { IapService } from 'src/app/providers/iap.service';
+import { EventsService } from 'src/app/providers/events.service';
 
 @Component({
   selector: 'app-profile',
@@ -20,6 +21,10 @@ export class ProfilePage implements OnInit {
 
   coachInviteModal: boolean = false;
   buyScreeningModal: boolean = false;
+  trailSubscriptionOpen: boolean = false;
+  isTrial: any;
+  isSubscription: any;
+
   profileForm: FormGroup;
   coachForm: FormGroup;
   submitted: boolean = false;
@@ -85,6 +90,10 @@ export class ProfilePage implements OnInit {
   selectedPlan: any = undefined;
   selectedSku: any = undefined;
 
+  offeringsPackages: any;
+  selectedPackagePlan: any = undefined;
+  selectedPackageSku: any = undefined;
+
   platform: any;
 
   showRestoreButton: boolean = false;
@@ -99,7 +108,8 @@ export class ProfilePage implements OnInit {
     private iab: InAppBrowser,
     private alertController: AlertController,
     private zone: NgZone,
-    public iap: IapService
+    public iap: IapService,
+    public events: EventsService
   ) { }
 
   ngOnInit() {
@@ -121,6 +131,7 @@ export class ProfilePage implements OnInit {
     if (Capacitor.getPlatform() == 'ios') {
       await this.iap.initGlassfy();
       this.getOffers();
+      this.getPackageOffers();
       if (GlobaldataService.userObject.company_owner == true) {
         this.checkRestore()
       }
@@ -128,7 +139,11 @@ export class ProfilePage implements OnInit {
   }
 
   ionViewDidEnter() {
+    console.log(GlobaldataService.userObject)
     this.isOwner = GlobaldataService.userObject.company_owner;
+    this.isSubscription = GlobaldataService.userObject.subscription_expired;
+    this.isTrial = GlobaldataService.userObject.trial_expired;
+
     this.profileForm.patchValue(GlobaldataService.userObject)
   }
 
@@ -155,6 +170,12 @@ export class ProfilePage implements OnInit {
   async getOffers() {
     let offering = await this.iap.getOfferings();
     this.offerings = offering.filter((e: any) => { return e.offeringId == 'consumable' });
+  }
+
+  async getPackageOffers() {
+    let offering = await this.iap.getOfferings();
+    this.offeringsPackages = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
+    console.log(this.offeringsPackages);
   }
 
   async purchaseNow() {
@@ -413,5 +434,57 @@ export class ProfilePage implements OnInit {
     })
   }
 
+  selectPlan(i: number, sku: any) {
+    this.selectedPackagePlan = i;
+    this.selectedPackageSku = sku
+  }
+
+  async purchasePackageNow() {
+    if (this.selectedPackageSku == undefined) {
+      this.general.presentToast('Please Select Package!')
+      return
+    }
+    await this.general.presentLoading();
+    let res = await this.iap.purchase(this.selectedPackageSku);
+    if (res) {
+      this.purchasePackageCompleted(res)
+    }
+  }
+
+  purchasePackageCompleted(purchasedData: any) {
+    let dt = {
+      data: JSON.stringify(purchasedData),
+      user_id: GlobaldataService.userObject.user_id,
+      package_id: (this.selectedPackagePlan + 1)
+    };
+    this.http.post('SubscriptionsCompleted', dt, true).subscribe({
+      next: (res: any) => {
+        this.general.stopLoading();
+        if (res.status == true) {
+          this.getUserDetails();
+          this.general.presentToast('Payment Successfull!');
+        }
+      },
+      error: (e) => {
+        this.general.stopLoading();
+      }
+    })
+  }
+
+  getUserDetails() {
+    this.http.get('GetUserDetails', false).subscribe(async (res: any) => {
+      if (res.status == true) {
+        this.events.publishLogin(res.data);
+        GlobaldataService.userObject = res.data;
+        this.isSubscription = res.data.subscription_expired;
+        this.isTrial = res.data.trial_expired;
+        this.storage.setObject('userObject', res.data);
+      } else {
+        this.general.goToPage('login');
+      }
+    }, (e) => {
+      this.general.goToPage('login');
+    })
+  }
 
 }

@@ -91,7 +91,7 @@ export class SignupPage implements OnInit {
       gdpr: [false, Validators.requiredTrue],
       terms: [false, Validators.requiredTrue],
       privacy: [false, Validators.requiredTrue],
-      package_id: ['', Validators.required]
+      // package_id: ['', Validators.required]
     })
   }
 

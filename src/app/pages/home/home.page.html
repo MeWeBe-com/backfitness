@@ -153,13 +153,32 @@
                         <h3>{{ sku?.product?.title }}</h3>
                       </ion-text>
 
-                      <div>-Sensor Fee</div>
-                      <div>-Education Pack</div>
-                      <div>-Training</div>
-                      <div>-{{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
+                      <div class="mb">- Sensor Fee</div>
+                      <div class="mb">- Education Pack</div>
+                      <div class="mb">- Training</div>
+                      <div class="mb">- {{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
 
-                      <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku">
-                        {{sku?.product?.currencyCode +' '+ (sku?.product?.price).toFixed(2) }}
+                      <div class="ion-text-left price">
+                        <ion-text color="primary">
+                          <sup>{{sku?.product?.currencyCode}}</sup>
+                          {{i == 0 ? '45.00' : '65.00'}}
+                          <ion-text color="medium">
+                            <sub>/ month</sub>
+                          </ion-text>
+                        </ion-text>
+                        <br />
+                        <ion-text color="primary">
+                          <sup>{{sku?.product?.currencyCode}}</sup>
+                          {{(sku?.product?.price).toFixed(2)}}
+                          <ion-text color="medium">
+                            <sub>/ year</sub>
+                          </ion-text>
+                        </ion-text>
+                      </div>
+
+
+                      <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku" [fill]="selectedPlan == i ? 'solid' : 'outline'" class="ion-margin-horizontal">
+                        Select Package
                       </ion-button>
                     </div>
                   </ng-container>

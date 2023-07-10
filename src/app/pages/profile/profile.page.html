@@ -37,8 +37,8 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Busniess name" formControlName="business_name"
-          enterkeyhint="next" [readonly]="isOwner == true ? false : true"></ion-input>
+        <ion-input type="text" placeholder="Busniess name" formControlName="business_name" enterkeyhint="next"
+          [readonly]="isOwner == true ? false : true"></ion-input>
       </ion-item>
 
       <ion-item mode="md">
@@ -51,10 +51,11 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-select interface="popover" placeholder="Business Sector" formControlName="business_sector" [disabled]="isOwner">
+        <ion-select interface="popover" placeholder="Business Sector" formControlName="business_sector"
+          [disabled]="isOwner">
           <ng-container *ngFor="let bs of businessSectors">
             <ion-select-option [value]="bs?.value">{{bs?.name}}</ion-select-option>
-          </ng-container>          
+          </ng-container>
         </ion-select>
       </ion-item>
 
@@ -68,7 +69,8 @@
             </ng-container> -->
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Busniess address" formControlName="business_address" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
+        <ion-input type="text" placeholder="Busniess address" formControlName="business_address" enterkeyhint="next"
+          [readonly]="isOwner == true ? false : true">
         </ion-input>
       </ion-item>
 
@@ -82,7 +84,8 @@
             </ng-container> -->
           </div>
         </ion-label>
-        <ion-input type="tel" placeholder="Busniess number" formControlName="business_number" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
+        <ion-input type="tel" placeholder="Busniess number" formControlName="business_number" enterkeyhint="next"
+          [readonly]="isOwner == true ? false : true">
         </ion-input>
       </ion-item>
 
@@ -96,7 +99,8 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-textarea type="text" placeholder="Street" rows="3" formControlName="street_name" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
+        <ion-textarea type="text" placeholder="Street" rows="3" formControlName="street_name" enterkeyhint="next"
+          [readonly]="isOwner == true ? false : true">
         </ion-textarea>
       </ion-item>
 
@@ -110,7 +114,8 @@
             </ng-container> -->
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Town / City" formControlName="city" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
+        <ion-input type="text" placeholder="Town / City" formControlName="city" enterkeyhint="next"
+          [readonly]="isOwner == true ? false : true">
         </ion-input>
       </ion-item>
 
@@ -124,7 +129,8 @@
             </ng-container> -->
           </div>
         </ion-label>
-        <ion-input type="text" placeholder="Zip / Postal code" formControlName="post_code" enterkeyhint="next" [readonly]="isOwner == true ? false : true">
+        <ion-input type="text" placeholder="Zip / Postal code" formControlName="post_code" enterkeyhint="next"
+          [readonly]="isOwner == true ? false : true">
         </ion-input>
       </ion-item>
 
@@ -156,7 +162,7 @@
         </ion-label>
         <ion-input type="password" placeholder="Password" formControlName="password" enterkeyhint="next">
         </ion-input>
-      </ion-item>     
+      </ion-item>
 
       <ion-button expand="block" shape="round" color="primary" type="submit" [disabled]="profileForm.invalid"
         *ngIf="!loading">
@@ -173,29 +179,38 @@
         </ion-button>
       </ng-container>
 
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="coachInviteModal = true" *ngIf="isOwner">
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="coachInviteModal = true"
+        *ngIf="isOwner">
         Invite Coach
       </ion-button>
 
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="buyScreeningModal = true" *ngIf="isOwner && platform == 'ios'">
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="buyScreeningModal = true"
+        *ngIf="isOwner && platform == 'ios' && isTrial === '' && isSubscription !== ''">
         Buy Topup's
       </ion-button>
 
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="payAndroid('https://business.mymotion.ai/')" *ngIf="isOwner && platform == 'android'">
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="trailSubscriptionOpen = true"
+        *ngIf="isOwner && isTrial === false">
+        Buy Subscription
+      </ion-button>
+
+      <ion-button expand="block" shape="round" color="primary" fill="outline"
+        (click)="payAndroid('https://business.mymotion.ai/')" *ngIf="isOwner && platform == 'android'">
         Manage your account
       </ion-button>
 
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="restorePurchase()" *ngIf="isOwner  && showRestoreButton">
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="restorePurchase()"
+        *ngIf="isOwner  && showRestoreButton">
         Restore Purchase
       </ion-button>
 
       <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
         Delete Account
       </ion-button>
-      
+
     </div>
   </form>
-  
+
 
   <ion-modal [isOpen]="isModalOpen">
     <ng-template>
@@ -217,11 +232,11 @@
               <ion-card-title color="primary">{{sub?.name}}</ion-card-title>
               <ion-card-subtitle *ngIf="sub.type == 'subscription'">12 Months</ion-card-subtitle>
             </ion-card-header>
-        
+
             <ion-card-content>
-              
+
               <div>
-                <p>Start Date:  {{sub?.created_at}}</p>
+                <p>Start Date: {{sub?.created_at}}</p>
                 <p>End Date: {{sub?.expired_at}}</p>
 
                 <p>Status: {{(sub?.status).toUpperCase()}}</p>
@@ -254,7 +269,7 @@
         </ion-toolbar>
       </ion-header>
       <ion-content class="ion-padding">
-  
+
         <div class="ion-padding ion-text-center">
           <p>Send Intivation Email to coach.</p>
           <form [formGroup]="coachForm" (ngSubmit)="onCoachSubmit()" (keyup.enter)="onCoachSubmit()" novalidate>
@@ -271,7 +286,7 @@
               <ion-input type="text" placeholder="Enter coach's name" formControlName="full_name">
               </ion-input>
             </ion-item>
-  
+
             <ion-item mode="md">
               <ion-label position="floating">
                 <div class="my-label">
@@ -289,11 +304,11 @@
               <ion-input type="email" placeholder="Enter coach's email" formControlName="email">
               </ion-input>
             </ion-item>
-  
+
             <ion-button expand="block" shape="round" color="primary" type="subbmit"
               [disabled]="coachForm.invalid">Submit</ion-button>
           </form>
-  
+
         </div>
       </ion-content>
     </ng-template>
@@ -312,23 +327,23 @@
         </ion-toolbar>
       </ion-header>
       <ion-content class="ion-padding">
-  
+
         <div class="ion-padding ion-text-center">
           <p>Select Package</p>
-  
+
           <ion-grid>
             <ion-row>
               <ng-container *ngFor="let offeringGroup of offerings">
                 <ng-container *ngFor="let sku of offeringGroup.skus; let i = index;">
                   <ion-col size="6">
-  
+
                     <div class="border ion-text-center" [ngClass]="{'selected-border' : selectedPlan == i }">
                       <ion-text color="primary">
                         <h2>{{ sku?.product?.title }}</h2>
                       </ion-text>
-  
+
                       <div>-{{sku?.product?.description}}</div>
-  
+
                       <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku">
                         {{sku?.product?.currencyCode +' '+ (sku?.product?.price).toFixed(2) }}
                       </ion-button>
@@ -338,13 +353,103 @@
               </ng-container>
             </ion-row>
           </ion-grid>
-  
+
           <ion-button expand="block" shape="round" color="primary" (click)="purchaseNow()">
             Buy Now
           </ion-button>
-  
-  
+
+
         </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [isOpen]="trailSubscriptionOpen" (willDismiss)="trailSubscriptionOpen = false;">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Subscription Details</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="trailSubscriptionOpen = false" color="primary">
+              <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+
+        <ng-container>
+          <div class="main-content ion-padding">
+            <h2>Buy Subscription</h2>
+
+            <p>
+              Buy subscription to continue using application.
+            </p>
+            <ng-container *ngIf="platform != 'ios'">
+              <ion-button color="success" fill="outline" shape="round"
+                (click)="payAndroid('https://business.mymotion.ai/')">
+                Buy Now
+              </ion-button>
+            </ng-container>
+
+
+            <ng-container *ngIf="platform == 'ios'">
+              <div>
+                <ion-grid>
+                  <ion-row>
+                    <ng-container *ngFor="let offeringGroup of offeringsPackages; let i = index;">
+                      <ion-col size="6">
+                        <ng-container *ngFor="let sku of offeringGroup.skus">
+                          <div class="border ion-text-center"
+                            [ngClass]="{'selected-border' : selectedPackagePlan == i }">
+                            <ion-text color="primary">
+                              <h3>{{ sku?.product?.title }}</h3>
+                            </ion-text>
+
+                            <div class="mb">- Sensor Fee</div>
+                            <div class="mb">- Education Pack</div>
+                            <div class="mb">- Training</div>
+                            <div class="mb">- {{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
+
+                            <div class="ion-text-left price">
+                              <ion-text color="primary">
+                                <sup>{{sku?.product?.currencyCode}}</sup>
+                                {{i == 0 ? '45.00' : '65.00'}}
+                                <ion-text color="medium">
+                                  <sub>/ month</sub>
+                                </ion-text>
+                              </ion-text>
+                              <br />
+                              <ion-text color="primary">
+                                <sup>{{sku?.product?.currencyCode}}</sup>
+                                {{(sku?.product?.price).toFixed(2)}}
+                                <ion-text color="medium">
+                                  <sub>/ year</sub>
+                                </ion-text>
+                              </ion-text>
+                            </div>
+
+                            <ion-button expand="block" shape="round"
+                              [fill]="selectedPackagePlan == i ? 'solid' : 'outline'" (click)="selectPlan(i, sku)"
+                              class="ion-margin">
+                              Select Package
+                            </ion-button>
+                          </div>
+                        </ng-container>
+                      </ion-col>
+                    </ng-container>
+                  </ion-row>
+                </ion-grid>
+
+                <ion-button expand="block" shape="round" fill="outline" color="primary" (click)="purchasePackageNow()">
+                  Subscribe Now
+                </ion-button>
+              </div>
+            </ng-container>
+
+          </div>
+        </ng-container>
       </ion-content>
     </ng-template>
   </ion-modal>

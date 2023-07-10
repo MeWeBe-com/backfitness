@@ -246,7 +246,7 @@ export class HomePage implements OnInit {
   }
 
   async startSession() {
-    if (this.user.trial_expired) {
+    if (this.user.trial_expired === true || this.user.subscription_expired === true ) {
       this.isTrailExpiredOpen = true;
       return
     };
@@ -503,11 +503,10 @@ export class HomePage implements OnInit {
       package_id: this.selectedPlan == 0 ? 1 : 2
     };
     this.http.post('SubscriptionsCompleted', dt, true).subscribe((res: any) => {
-      console.log(res);
       this.general.stopLoading();
       if (res.status == true) {
-        this.general.presentToast('Payment Successfull!');
         this.getUserDetails();
+        this.general.presentToast('Payment Successfull!');
         this.offersModal = false;
       }
     }, (e) => {
