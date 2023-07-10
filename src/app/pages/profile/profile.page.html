@@ -190,7 +190,7 @@
       </ion-button>
 
       <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="trailSubscriptionOpen = true"
-        *ngIf="isOwner && isTrial === false">
+        *ngIf="isOwner && (isTrial === false && (isSubscription === true || isSubscription === ''))">
         Buy Subscription
       </ion-button>
 
@@ -387,7 +387,7 @@
               Buy subscription to continue using application.
             </p>
             <ng-container *ngIf="platform != 'ios'">
-              <ion-button color="success" fill="outline" shape="round"
+              <ion-button color="primary" fill="outline" shape="round" expand="block"
                 (click)="payAndroid('https://business.mymotion.ai/')">
                 Buy Now
               </ion-button>

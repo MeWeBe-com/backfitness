@@ -139,7 +139,6 @@ export class ProfilePage implements OnInit {
   }
 
   ionViewDidEnter() {
-    console.log(GlobaldataService.userObject)
     this.isOwner = GlobaldataService.userObject.company_owner;
     this.isSubscription = GlobaldataService.userObject.subscription_expired;
     this.isTrial = GlobaldataService.userObject.trial_expired;
@@ -479,6 +478,7 @@ export class ProfilePage implements OnInit {
         this.isSubscription = res.data.subscription_expired;
         this.isTrial = res.data.trial_expired;
         this.storage.setObject('userObject', res.data);
+        this.trailSubscriptionOpen = false;
       } else {
         this.general.goToPage('login');
       }
