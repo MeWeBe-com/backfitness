@@ -79,8 +79,8 @@ export class SignupPage implements OnInit {
   initForm() {
     this.signupForm = this.formBuilder.group({
       fullname: ['', Validators.required],
-      business_name: ['', Validators.required],
-      business_sector: ['', Validators.required],
+      business_name: [''],
+      business_sector: [''],
       business_address: [''],
       business_number: [''],
       street_name: [''],

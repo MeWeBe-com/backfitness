@@ -47,13 +47,18 @@
                     </ion-text>
                   </ion-text>
                 </div>
-
-                <!-- <ion-button expand="block" shape="round" (click)="selectPlan(i, sku)" class="ion-margin">
-                  {{sku?.product?.currencyCode + sku?.product?.price }}
-                </ion-button> -->
-
-                <div class="mb ion-padding-bottom">
+                <div class="mb">
                   <ion-text color="danger">- Options for after free trial</ion-text>
+                </div>
+
+                <h4>
+                  <ion-text color="danger">7-Day Free Trial</ion-text>
+                </h4>
+
+                <div class="mb">
+                  <ion-text color="danger">
+                    (After 7 days the app will expire and you will need to purchase a package (Payment will only be requested after the trial)).
+                  </ion-text>
                 </div>
               </div>
             </ng-container>
@@ -62,7 +67,7 @@
       </ion-row>
     </ion-grid>
 
-    <ion-card mode="ios" class="ion-no-margin ion-margin-bottom">
+    <!-- <ion-card mode="ios" class="ion-no-margin ion-margin-bottom">
       <div class="ion-text-center ion-margin">
         <h2>
           <ion-text color="danger">7-Day Free Trial</ion-text>
@@ -76,7 +81,7 @@
           </ion-text>
         </div>
       </div>
-    </ion-card>
+    </ion-card> -->
   </div>
 
   <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
@@ -87,8 +92,9 @@
             <ion-icon slot="start" name="person-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Full Name&nbsp;
             <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.fullname.errors?.required">is required*</span>
+              <span class="text-danger" *ngIf="getControl.fullname.errors?.required">is required</span>
             </ng-container>
+            *
           </div>
         </ion-label>
         <ion-input type="text" placeholder="Full name" formControlName="fullname" enterkeyhint="next"></ion-input>
@@ -100,10 +106,11 @@
             <ion-icon slot="start" name="mail-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Email&nbsp;
             <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.email.errors?.required">is required*</span>
+              <span class="text-danger" *ngIf="getControl.email.errors?.required">is required</span>
               <span class="text-danger" *ngIf="(getControl.email.invalid && !getControl.email.errors?.required)">
-                invalid*</span>
+                invalid</span>
             </ng-container>
+            *
           </div>
         </ion-label>
         <ion-input type="email" placeholder="Email address" formControlName="email" enterkeyhint="next">
@@ -116,8 +123,9 @@
             <ion-icon slot="start" name="lock-closed-outline" class="ion-align-self-center"></ion-icon>
             &nbsp;Password&nbsp;
             <ng-container *ngIf="submitted">
-              <span class="text-danger" *ngIf="getControl.password.errors?.required">is required*</span>
+              <span class="text-danger" *ngIf="getControl.password.errors?.required">is required</span>
             </ng-container>
+            *
           </div>
         </ion-label>
         <ion-input type="password" placeholder="Password" formControlName="password" enterkeyhint="next">

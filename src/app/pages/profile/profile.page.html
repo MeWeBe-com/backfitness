@@ -13,7 +13,7 @@
   </div> -->
 
   <ng-container *ngIf="userType?.role != 'Master User' && isOwner">
-    <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="isModalOpen = true">
+    <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="isSubscriptionModalOpen = true">
       View Subscription Details
     </ion-button>
   </ng-container>
@@ -24,7 +24,7 @@
   </ion-button>
 
   <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="buyScreeningModal = true"
-    *ngIf="isOwner && platform == 'ios' && isTrial === '' && isSubscription !== ''">
+    *ngIf="isOwner && isTrial === '' && isSubscription !== ''">
     Buy Topup's
   </ion-button>
 
@@ -94,8 +94,7 @@
             </ng-container>
           </div>
         </ion-label>
-        <ion-select interface="popover" placeholder="Business Sector" formControlName="business_sector"
-          [disabled]="isOwner">
+        <ion-select interface="popover" placeholder="Business Sector" formControlName="business_sector">
           <ng-container *ngFor="let bs of businessSectors">
             <ion-select-option [value]="bs?.value">{{bs?.name}}</ion-select-option>
           </ng-container>
@@ -216,25 +215,31 @@
         <ion-spinner name="crescent" color="secondary"></ion-spinner>
       </ion-button>
 
-      
+
 
     </div>
   </form>
 
 
-  <ion-modal [isOpen]="isModalOpen">
+  <ion-modal [isOpen]="isSubscriptionModalOpen">
     <ng-template>
       <ion-header>
         <ion-toolbar>
-          <ion-title>Buy Subscription</ion-title>
+          <ion-title>Subscription Details</ion-title>
           <ion-buttons slot="end">
-            <ion-button (click)="isModalOpen = false" color="primary">
+            <ion-button (click)="isSubscriptionModalOpen = false" color="primary">
               <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
             </ion-button>
           </ion-buttons>
         </ion-toolbar>
       </ion-header>
       <ion-content class="ion-padding">
+
+        <ng-container *ngIf="(isTrial === false && (isSubscription === true || isSubscription === ''))">
+          <h3 class="ion-text-center">
+            7-Day Free Trial
+          </h3>
+        </ng-container>
 
         <ng-container *ngFor="let sub of subscription">
           <ion-card mode="ios">
@@ -338,38 +343,52 @@
       </ion-header>
       <ion-content class="ion-padding">
 
-        <div class="ion-padding ion-text-center">
-          <p>Select Package</p>
+        <h2>Buy Screenings</h2>
 
-          <ion-grid>
-            <ion-row>
-              <ng-container *ngFor="let offeringGroup of offerings">
-                <ng-container *ngFor="let sku of offeringGroup.skus; let i = index;">
-                  <ion-col size="6">
-
-                    <div class="border ion-text-center" [ngClass]="{'selected-border' : selectedPlan == i }">
-                      <ion-text color="primary">
-                        <h2>{{ sku?.product?.title }}</h2>
-                      </ion-text>
-
-                      <div>-{{sku?.product?.description}}</div>
-
-                      <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku">
-                        {{sku?.product?.currencyCode +' '+ (sku?.product?.price).toFixed(2) }}
-                      </ion-button>
-                    </div>
-                  </ion-col>
-                </ng-container>
-              </ng-container>
-            </ion-row>
-          </ion-grid>
-
-          <ion-button expand="block" shape="round" color="primary" (click)="purchaseNow()">
+        <ng-container *ngIf="platform != 'ios'">
+          <p>
+            Purchase additional screenings - click Buy Now and login via the Web Interface
+          </p>
+          <ion-button color="primary" fill="outline" shape="round" expand="block"
+            (click)="payAndroid('https://business.mymotion.ai/Topup')">
             Buy Now
           </ion-button>
+        </ng-container>
+
+        <ng-container *ngIf="platform == 'ios'">
+          <div class="ion-padding ion-text-center">
+            <p>Select Package</p>
+
+            <ion-grid>
+              <ion-row>
+                <ng-container *ngFor="let offeringGroup of offerings">
+                  <ng-container *ngFor="let sku of offeringGroup.skus; let i = index;">
+                    <ion-col size="6">
+
+                      <div class="border ion-text-center" [ngClass]="{'selected-border' : selectedPlan == i }">
+                        <ion-text color="primary">
+                          <h2>{{ sku?.product?.title }}</h2>
+                        </ion-text>
+
+                        <div>-{{sku?.product?.description}}</div>
+
+                        <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku">
+                          {{sku?.product?.currencyCode +' '+ (sku?.product?.price).toFixed(2) }}
+                        </ion-button>
+                      </div>
+                    </ion-col>
+                  </ng-container>
+                </ng-container>
+              </ion-row>
+            </ion-grid>
+
+            <ion-button expand="block" shape="round" color="primary" (click)="purchaseNow()">
+              Buy Now
+            </ion-button>
 
 
-        </div>
+          </div>
+        </ng-container>
       </ion-content>
     </ng-template>
   </ion-modal>
@@ -388,78 +407,79 @@
       </ion-header>
 
       <ion-content>
+        <div class="main-content ion-padding">
+          <h2>Buy Subscription</h2>
 
-        <ng-container>
-          <div class="main-content ion-padding">
-            <h2>Buy Subscription</h2>
+          <ng-container *ngIf="platform != 'ios'">
+            <p>
+              Purchase a full subscription - click Buy Now and login via the Web Interface and hit the button purchase
+              Subscription
+            </p>
+            <ion-button color="primary" fill="outline" shape="round" expand="block"
+              (click)="payAndroid('https://business.mymotion.ai/')">
+              Buy Now
+            </ion-button>
+          </ng-container>
 
+          <ng-container *ngIf="platform == 'ios'">
             <p>
               Buy subscription to continue using application.
             </p>
-            <ng-container *ngIf="platform != 'ios'">
-              <ion-button color="primary" fill="outline" shape="round" expand="block"
-                (click)="payAndroid('https://business.mymotion.ai/')">
-                Buy Now
-              </ion-button>
-            </ng-container>
 
+            <div>
+              <ion-grid>
+                <ion-row>
+                  <ng-container *ngFor="let offeringGroup of offeringsPackages; let i = index;">
+                    <ion-col size="6">
+                      <ng-container *ngFor="let sku of offeringGroup.skus">
+                        <div class="border ion-text-center" [ngClass]="{'selected-border' : selectedPackagePlan == i }">
+                          <ion-text color="primary">
+                            <h3>{{ sku?.product?.title }}</h3>
+                          </ion-text>
 
-            <ng-container *ngIf="platform == 'ios'">
-              <div>
-                <ion-grid>
-                  <ion-row>
-                    <ng-container *ngFor="let offeringGroup of offeringsPackages; let i = index;">
-                      <ion-col size="6">
-                        <ng-container *ngFor="let sku of offeringGroup.skus">
-                          <div class="border ion-text-center"
-                            [ngClass]="{'selected-border' : selectedPackagePlan == i }">
+                          <div class="mb">- Sensor Fee</div>
+                          <div class="mb">- Education Pack</div>
+                          <div class="mb">- Training</div>
+                          <div class="mb">- {{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
+
+                          <div class="ion-text-left price">
                             <ion-text color="primary">
-                              <h3>{{ sku?.product?.title }}</h3>
+                              <sup>{{sku?.product?.currencyCode}}</sup>
+                              {{i == 0 ? '45.00' : '65.00'}}
+                              <ion-text color="medium">
+                                <sub>/ month</sub>
+                              </ion-text>
                             </ion-text>
-
-                            <div class="mb">- Sensor Fee</div>
-                            <div class="mb">- Education Pack</div>
-                            <div class="mb">- Training</div>
-                            <div class="mb">- {{i == 0 ? '500 Screening' : '1250 Screening'}}</div>
-
-                            <div class="ion-text-left price">
-                              <ion-text color="primary">
-                                <sup>{{sku?.product?.currencyCode}}</sup>
-                                {{i == 0 ? '45.00' : '65.00'}}
-                                <ion-text color="medium">
-                                  <sub>/ month</sub>
-                                </ion-text>
+                            <br />
+                            <ion-text color="primary">
+                              <sup>{{sku?.product?.currencyCode}}</sup>
+                              {{(sku?.product?.price).toFixed(2)}}
+                              <ion-text color="medium">
+                                <sub>/ year</sub>
                               </ion-text>
-                              <br />
-                              <ion-text color="primary">
-                                <sup>{{sku?.product?.currencyCode}}</sup>
-                                {{(sku?.product?.price).toFixed(2)}}
-                                <ion-text color="medium">
-                                  <sub>/ year</sub>
-                                </ion-text>
-                              </ion-text>
-                            </div>
-
-                            <ion-button expand="block" shape="round"
-                              [fill]="selectedPackagePlan == i ? 'solid' : 'outline'" (click)="selectPlan(i, sku)"
-                              class="ion-margin">
-                              Select Package
-                            </ion-button>
+                            </ion-text>
                           </div>
-                        </ng-container>
-                      </ion-col>
-                    </ng-container>
-                  </ion-row>
-                </ion-grid>
 
-                <ion-button expand="block" shape="round" fill="outline" color="primary" (click)="purchasePackageNow()">
-                  Subscribe Now
-                </ion-button>
-              </div>
-            </ng-container>
+                          <ion-button expand="block" shape="round"
+                            [fill]="selectedPackagePlan == i ? 'solid' : 'outline'" (click)="selectPlan(i, sku)"
+                            class="ion-margin">
+                            Select Package
+                          </ion-button>
+                        </div>
+                      </ng-container>
+                    </ion-col>
+                  </ng-container>
+                </ion-row>
+              </ion-grid>
 
-          </div>
-        </ng-container>
+              <ion-button expand="block" shape="round" fill="outline" color="primary" (click)="purchasePackageNow()">
+                Subscribe Now
+              </ion-button>
+            </div>
+          </ng-container>
+
+        </div>
+
       </ion-content>
     </ng-template>
   </ion-modal>

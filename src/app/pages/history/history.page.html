@@ -50,7 +50,7 @@
     </ng-template>
   </ion-popover>
 
-  <ng-container *ngIf="list.length > 0">
+  <ng-container *ngIf="list.length > 0 && isDataLoaded">
     <div style="overflow-x:auto;">
       <table class="ex-table">
         <thead>
@@ -98,7 +98,7 @@
     </div>
   </ng-container>
 
-  <ng-container *ngIf="list.length == 0">
+  <ng-container *ngIf="list.length == 0 && isDataLoaded">
     <h3 class="ion-text-center">
       No Data Found
     </h3>

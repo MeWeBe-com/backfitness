@@ -17,8 +17,9 @@ export class HistoryPage implements OnInit {
   @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
 
   appData: any;
-  list = []
+  list = [];
   list2 = [];
+  isDataLoaded: boolean = false;
   searchItem: string = '';
   userData: any;
 
@@ -38,6 +39,7 @@ export class HistoryPage implements OnInit {
   }
 
   async ionViewWillEnter() {
+    this.isDataLoaded = false;
     if (Capacitor.isNativePlatform()) {
       await this.analytic.setCurrentScreen('History', 'HistoryPage');
       await this.crash.setContext('History Page')
@@ -57,11 +59,15 @@ export class HistoryPage implements OnInit {
   }
 
   getClientList() {
-    this.http.get('GetClientsHistory', false).subscribe((res: any) => {
+    this.http.get('GetClientsHistory', true).subscribe((res: any) => {
+      this.general.stopLoading();
       if (res.status == true) {
         this.list = res.data.users;
         this.list2 = res.data.users;
+        this.isDataLoaded = true;
       }
+    }, (e)=>{
+      this.general.stopLoading();
     })
   }
 

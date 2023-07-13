@@ -19,6 +19,7 @@ import { EventsService } from 'src/app/providers/events.service';
 })
 export class ProfilePage implements OnInit {
 
+  isSubscriptionModalOpen: boolean = false;
   coachInviteModal: boolean = false;
   buyScreeningModal: boolean = false;
   trailSubscriptionOpen: boolean = false;
@@ -29,8 +30,7 @@ export class ProfilePage implements OnInit {
   coachForm: FormGroup;
   submitted: boolean = false;
   loading: boolean = false;
-  companies: any = [];
-  isModalOpen: boolean = false;
+  companies: any = [];  
   subscription: any;
   isOwner: boolean = false;
   userType: any;

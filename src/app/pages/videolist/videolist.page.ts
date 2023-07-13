@@ -47,6 +47,7 @@ export class VideolistPage implements OnInit {
   core: any = '';
   flex: any = '';
   screenType: any = undefined;
+  quickType:any = '';
 
   constructor(
     public camera: CameraService,
@@ -63,6 +64,7 @@ export class VideolistPage implements OnInit {
       if (params.id) {
         this.screenType = parseInt(params.id);
         this.motionScale = params.motionScale;
+        this.quickType = params.quickType;
         this.getVideoList(GlobaldataService.patientData.company_id, params.id, params.quickType);
       }
     });
@@ -151,7 +153,8 @@ export class VideolistPage implements OnInit {
         relation_id: this.relationId,
         video_detail_id: this.videosList[this.videoIndexForVirtual].video_detail_id,
         recording_type: GlobaldataService.detectionType,
-        type_id: this.typeId
+        type_id: this.typeId,
+        body_part: this.quickType
       };
       this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
         await this.general.stopLoading();
@@ -230,7 +233,8 @@ export class VideolistPage implements OnInit {
       relation_id: this.relationId,
       video_detail_id: this.videosList[i].video_detail_id,
       recording_type: GlobaldataService.detectionType,
-      type_id: this.typeId
+      type_id: this.typeId,
+      body_part: this.quickType
     };
     this.camera.uploadVideo(path, 'UploadVideoWithPose', path.split('/').pop(), JSON.stringify(data)).subscribe(async (res: any) => {
       await this.general.stopLoading();
@@ -340,7 +344,7 @@ export class VideolistPage implements OnInit {
     }
 
     this.http.post('UpdateExerciseData', bcf, false).subscribe((res: any) => {
-      console.log(res)
+      //console.log(res)
     })
   }
 

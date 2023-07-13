@@ -1,15 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { HttpService } from 'src/app/providers/http.service';
 import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
-import { AlertController, ModalController } from '@ionic/angular';
+import { IonContent, AlertController, ModalController } from '@ionic/angular';
 import { ForgetpasswordComponent } from 'src/app/components/forgetpassword/forgetpassword.component';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { Capacitor } from '@capacitor/core';
+import { Keyboard } from '@capacitor/keyboard';
 
 @Component({
   selector: 'app-login',
@@ -17,6 +18,7 @@ import { Capacitor } from '@capacitor/core';
   styleUrls: ['./login.page.scss'],
 })
 export class LoginPage implements OnInit {
+  @ViewChild(IonContent, { read: IonContent, static: false }) myContent: IonContent;
 
   loginForm: FormGroup;
   loading: boolean = false;
@@ -36,6 +38,12 @@ export class LoginPage implements OnInit {
 
   ngOnInit() {
     this.initLoginForm();
+
+    Keyboard.addListener('keyboardDidShow', info => {
+      setTimeout(()=>{
+        this.myContent.scrollByPoint(0, 200, 100);
+      }, 100)
+    });
   }
 
   async ionViewWillEnter() {
