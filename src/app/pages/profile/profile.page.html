@@ -1,15 +1,58 @@
 <ion-header>
   <ion-toolbar>
     <ion-title>
-      Profile
+      My Account
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
 
-  <div class="logo">
+  <!-- <div class="logo">
     <img src="assets/imgs/newlogo.png" />
+  </div> -->
+
+  <ng-container *ngIf="userType?.role != 'Master User' && isOwner">
+    <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="isModalOpen = true">
+      View Subscription Details
+    </ion-button>
+  </ng-container>
+
+  <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="coachInviteModal = true"
+    *ngIf="isOwner">
+    Invite Coach
+  </ion-button>
+
+  <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="buyScreeningModal = true"
+    *ngIf="isOwner && platform == 'ios' && isTrial === '' && isSubscription !== ''">
+    Buy Topup's
+  </ion-button>
+
+  <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="trailSubscriptionOpen = true"
+    *ngIf="isOwner && (isTrial === false && (isSubscription === true || isSubscription === ''))">
+    Buy Subscription
+  </ion-button>
+
+  <ion-button expand="block" shape="round" color="primary" fill="outline"
+    (click)="payAndroid('https://business.mymotion.ai/')" *ngIf="isOwner && platform == 'android'">
+    Manage your account
+  </ion-button>
+
+  <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="restorePurchase()"
+    *ngIf="isOwner  && showRestoreButton">
+    Restore Purchase
+  </ion-button>
+
+  <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
+    Delete Account
+  </ion-button>
+
+  <div class="ion-text-center">
+    <h3>
+      <ion-text color="primary">
+        Profile
+      </ion-text>
+    </h3>
   </div>
 
   <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" novalidate>
@@ -173,40 +216,7 @@
         <ion-spinner name="crescent" color="secondary"></ion-spinner>
       </ion-button>
 
-      <ng-container *ngIf="userType?.role != 'Master User' && isOwner">
-        <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="isModalOpen = true">
-          View Subscription Details
-        </ion-button>
-      </ng-container>
-
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="coachInviteModal = true"
-        *ngIf="isOwner">
-        Invite Coach
-      </ion-button>
-
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="buyScreeningModal = true"
-        *ngIf="isOwner && platform == 'ios' && isTrial === '' && isSubscription !== ''">
-        Buy Topup's
-      </ion-button>
-
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="trailSubscriptionOpen = true"
-        *ngIf="isOwner && (isTrial === false && (isSubscription === true || isSubscription === ''))">
-        Buy Subscription
-      </ion-button>
-
-      <ion-button expand="block" shape="round" color="primary" fill="outline"
-        (click)="payAndroid('https://business.mymotion.ai/')" *ngIf="isOwner && platform == 'android'">
-        Manage your account
-      </ion-button>
-
-      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="restorePurchase()"
-        *ngIf="isOwner  && showRestoreButton">
-        Restore Purchase
-      </ion-button>
-
-      <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
-        Delete Account
-      </ion-button>
+      
 
     </div>
   </form>
@@ -216,7 +226,7 @@
     <ng-template>
       <ion-header>
         <ion-toolbar>
-          <ion-title>Subscription Details</ion-title>
+          <ion-title>Buy Subscription</ion-title>
           <ion-buttons slot="end">
             <ion-button (click)="isModalOpen = false" color="primary">
               <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
@@ -271,7 +281,7 @@
       <ion-content class="ion-padding">
 
         <div class="ion-padding ion-text-center">
-          <p>Send Intivation Email to coach.</p>
+          <p>Send invitation email to coach.</p>
           <form [formGroup]="coachForm" (ngSubmit)="onCoachSubmit()" (keyup.enter)="onCoachSubmit()" novalidate>
             <ion-item mode="md">
               <ion-label position="floating">
@@ -368,7 +378,7 @@
     <ng-template>
       <ion-header>
         <ion-toolbar>
-          <ion-title>Subscription Details</ion-title>
+          <ion-title>Buy Subscription</ion-title>
           <ion-buttons slot="end">
             <ion-button (click)="trailSubscriptionOpen = false" color="primary">
               <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>

@@ -149,6 +149,9 @@
         <ion-label class="ion-text-wrap my-label" style="font-size: 11px;">By ticking this box you agree to our standard terms
           and conditions and GDPR compliance.</ion-label>
         <ion-checkbox slot="start" formControlName="gdpr"></ion-checkbox>
+        <ion-button slot="end" size="small" fill="clear" (click)="openUrl('https://business.mymotion.ai/gdprterms')">
+          <ion-icon slot="icon-only" name="open-outline"></ion-icon>
+        </ion-button>
         <ion-note slot="error" style="display: block;" color="danger"
           *ngIf="submitted && clientForm.value.gdpr == false">GDPR terms are required*</ion-note>
       </ion-item>

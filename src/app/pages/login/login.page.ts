@@ -96,7 +96,7 @@ export class LoginPage implements OnInit {
   async presentAlertPrompt() {
     const alert = await this.alertController.create({
       header: 'Forgot Password?',
-      message: 'Enter Email associated to your Account to receive Password Reset Code.',
+      message: 'Enter email associated to your account to receive a password reset code:',
       inputs: [
         {
           name: 'email',

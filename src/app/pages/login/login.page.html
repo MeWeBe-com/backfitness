@@ -3,7 +3,7 @@
     <div class="logo">
       <img src="assets/imgs/newlogo.png" />
     </div>
-    <p class="ion-padding-horizontal capitalize">Login to your<br>MyMotion Business App account</p>
+    <p class="ion-padding-horizontal capitalize">Login to your<br>MyMotion Business App</p>
     <form [formGroup]="loginForm" (ngSubmit)="onSubmitLogin()" (keyup.enter)="onSubmitLogin()" novalidate>
 
       <div class="ion-padding-horizontal">
@@ -56,17 +56,29 @@
     </div>
 
     <div class="d-flex justify-content-center align-items-center btns">
+
+      <div (click)="openUrl('https://business.mymotion.ai/support')">
+        Support
+      </div> |
+      <div (click)="openUrl('https://business.mymotion.ai/terms_condition')">
+        Terms
+      </div> |
+      <div (click)="openUrl('https://business.mymotion.ai/privacy')">
+        Privacy
+      </div> |
+      <div (click)="openUrl('https://business.mymotion.ai/eula-terms')">
+        EULA
+      </div> |
+      <div (click)="openUrl('https://business.mymotion.ai/gdprterms')">
+        GDPR
+      </div>
+      
+      <!-- <ion-button fill="clear" color="primary" (click)="openUrl('https://business.mymotion.ai/support')">Support</ion-button>
       <ion-button fill="clear" color="primary" (click)="openUrl('https://business.mymotion.ai/terms_condition')">Terms</ion-button>
       <ion-button fill="clear" color="primary" (click)="openUrl('https://business.mymotion.ai/privacy')">Privacy</ion-button>
-      
-    </div>
-
-    <div class="d-flex justify-content-center align-items-center  btns">
-      <ion-button fill="clear" color="primary" (click)="openUrl('https://business.mymotion.ai/support')">Support</ion-button>
       <ion-button fill="clear" color="primary" (click)="openUrl('https://business.mymotion.ai/eula-terms')">EULA</ion-button>
+      <ion-button fill="clear" color="primary" (click)="openUrl('https://business.mymotion.ai/gdprterms')">GDPR</ion-button> -->
     </div>
-    
-
   </div>
 
 </ion-content>
