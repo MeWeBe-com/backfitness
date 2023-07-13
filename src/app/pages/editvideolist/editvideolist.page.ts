@@ -132,7 +132,7 @@ export class EditvideolistPage implements OnInit {
 
   uploadFileWeb = async (e) => {
     if (e.target.files.length > 0) {
-      await this.general.presentLoading();
+      await this.general.presentCustomLoading();
       let data = {
         client_id: this.patientData.id,
         screen_id: this.videosList[this.videoIndexForVirtual].id,
@@ -197,7 +197,7 @@ export class EditvideolistPage implements OnInit {
         if (res.code == 3) {
           this.general.presentToast('User Cancelled Video!');
         } else {
-          await this.general.presentLoading();
+          await this.general.presentCustomLoading();
           this.uploadVid(res[0].fullPath, this.isOpenIndex);
         }
       })

@@ -60,3 +60,26 @@ html, body, .ion-app, .ion-content {
 .flex-column{
     flex-direction: column;
 }
+
+
+.myLoader {
+    .loader{
+        width: 115px;
+    }
+    
+    .loading-wrapper {
+        padding: 15px;
+        width: 160px;
+        height: 80px;
+    }
+
+    .icon{
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        ion-icon{
+            color: var(--ion-color-primary);
+            font-size: 15px;
+        }
+    }
+}

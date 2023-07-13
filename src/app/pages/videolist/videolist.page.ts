@@ -143,7 +143,7 @@ export class VideolistPage implements OnInit {
 
   uploadFileWeb = async (e) => {
     if (e.target.files.length > 0) {
-      await this.general.presentLoading();
+      await this.general.presentCustomLoading();
       let data = {
         motion_scale: this.motionScale,
         client_id: this.patientData.id,
@@ -212,7 +212,7 @@ export class VideolistPage implements OnInit {
         if (res.code == 3) {
           this.general.presentToast('User Cancelled Video!');
         } else {
-          await this.general.presentLoading();
+          await this.general.presentCustomLoading();
           this.uploadVid(res[0].fullPath, this.isOpenIndex);
         }
       })

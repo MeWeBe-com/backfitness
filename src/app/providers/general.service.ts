@@ -60,6 +60,31 @@ export class GeneralService {
     await this.loading.present();
   }
 
+  async presentCustomLoading(m = 'Processing') {
+    this.loading = await this.loadingController.create({
+      cssClass: 'myLoader',
+      spinner: null,
+      message: `
+        <div class="loader d-flex align-items-center justify-content-between">
+          <div class="icon">
+            <ion-icon name="close-circle-outline" style="color: #fff; font-size: 15px;"></ion-icon>
+          </div>
+          <div>
+            <ion-spinner name="crescent" color="primary"></ion-spinner>
+          </div>
+          <div class="text">${m}</div>
+        </div>
+      `,
+      htmlAttributes: {
+        onclick: () => {
+          this.stopLoading();
+        },
+      },
+      showBackdrop: true
+    });
+    await this.loading.present();
+  }
+
   async stopLoading() {
     if (this.loading) {
       await this.loadingController.dismiss();
