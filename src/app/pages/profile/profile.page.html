@@ -20,7 +20,7 @@
 
   <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="coachInviteModal = true"
     *ngIf="isOwner">
-    Invite Coach
+    Invite Coach (motion specialists)
   </ion-button>
 
   <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="buyScreeningModal = true"
@@ -275,7 +275,7 @@
     <ng-template>
       <ion-header>
         <ion-toolbar>
-          <ion-title>Invite Coach</ion-title>
+          <ion-title>Invite Coach (motion specialists)</ion-title>
           <ion-buttons slot="end">
             <ion-button (click)="coachInviteModal = false" color="primary">
               <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
@@ -286,7 +286,8 @@
       <ion-content class="ion-padding">
 
         <div class="ion-padding ion-text-center">
-          <p>Send invitation email to coach.</p>
+          <p>Invite other motion specialists to take screenings and assign exercises within your business. </p>
+          <p>Send invitation email to <br/> Coach (motion specialists).</p>
           <form [formGroup]="coachForm" (ngSubmit)="onCoachSubmit()" (keyup.enter)="onCoachSubmit()" novalidate>
             <ion-item mode="md">
               <ion-label position="floating">
