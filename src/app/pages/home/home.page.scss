@@ -34,10 +34,6 @@ ion-content {
 
             .det2 {
                 margin-top: 10px;
-
-
-
-
             }
         }
     }
@@ -108,8 +104,6 @@ ion-content {
         }
     }
 
-
-
     #container {
         text-align: center;
         position: absolute;
@@ -168,7 +162,7 @@ ion-content {
 
         .share {
             position: absolute;
-            bottom: 16px;
+            bottom: 0px;
             width: 100%;
         }
     }
@@ -189,9 +183,9 @@ ion-content {
         font-size: 12px;
         text-align: left;
         padding-left: 10px;
-      }
-      
-      .price{
+    }
+
+    .price {
         padding: 5px 10px;
-      }
+    }
 }

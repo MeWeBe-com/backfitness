@@ -23,6 +23,7 @@ export class ProfilePage implements OnInit {
   coachInviteModal: boolean = false;
   buyScreeningModal: boolean = false;
   trailSubscriptionOpen: boolean = false;
+  thankyouModal: boolean = false;
   isTrial: any;
   isSubscription: any;
 
@@ -30,7 +31,7 @@ export class ProfilePage implements OnInit {
   coachForm: FormGroup;
   submitted: boolean = false;
   loading: boolean = false;
-  companies: any = [];  
+  companies: any = [];
   subscription: any;
   isOwner: boolean = false;
   userType: any;
@@ -91,9 +92,7 @@ export class ProfilePage implements OnInit {
   selectedSku: any = undefined;
 
   offeringsPackages: any;
-  selectedPackagePlan: any = undefined;
-  selectedPackageSku: any = undefined;
-
+  purchaseType: any = '';
   platform: any;
 
   showRestoreButton: boolean = false;
@@ -174,16 +173,14 @@ export class ProfilePage implements OnInit {
   async getPackageOffers() {
     let offering = await this.iap.getOfferings();
     this.offeringsPackages = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
-    console.log(this.offeringsPackages);
   }
 
-  async purchaseNow() {
-    if (this.selectedSku == undefined) {
-      this.general.presentToast('Please Select package!');
-      return
-    }
+  async purchaseNow(sku: any) {
+
     await this.general.presentLoading();
-    let res = await this.iap.purchase(this.selectedSku);
+    let res = await this.iap.purchase(sku);
+    await this.general.stopLoading();
+
     if (res) {
       this.purchaseCompleted(res, GlobaldataService.userObject.user_id);
     }
@@ -198,7 +195,11 @@ export class ProfilePage implements OnInit {
     this.http.post('PackageCompleted', dt, true).subscribe((res: any) => {
       this.general.stopLoading();
       if (res.status == true) {
-        this.general.presentToast('Payment Successfull!');
+        this.getSubscriptionDetail();
+        this.buyScreeningModal = false;
+        this.purchaseType = 'topup';
+        this.thankyouModal = true;
+        //this.general.presentToast('Payment Successfull!');
       }
     }, (e) => {
       this.general.stopLoading();
@@ -402,7 +403,8 @@ export class ProfilePage implements OnInit {
     browser.on('loadstart').subscribe((res) => {
       if (res.url.includes('mymotion.ai/ThankYou')) {
         setTimeout(() => {
-          this.general.presentToast('Payment Successfull!');
+          this.thankyouModal = true;
+          //this.general.presentToast('Payment Successfull!');
         }, 100);
         browser.close();
       } else if (res.url.includes('mymotion.ai/Failed')) {
@@ -433,35 +435,31 @@ export class ProfilePage implements OnInit {
     })
   }
 
-  selectPlan(i: number, sku: any) {
-    this.selectedPackagePlan = i;
-    this.selectedPackageSku = sku
-  }
-
-  async purchasePackageNow() {
-    if (this.selectedPackageSku == undefined) {
-      this.general.presentToast('Please Select Package!')
-      return
-    }
+  async purchasePackageNow(sku, i) {
     await this.general.presentLoading();
-    let res = await this.iap.purchase(this.selectedPackageSku);
+    let res = await this.iap.purchase(sku);
+    await this.general.stopLoading();
+
     if (res) {
-      this.purchasePackageCompleted(res)
+      this.purchasePackageCompleted(res, i)
     }
   }
 
-  purchasePackageCompleted(purchasedData: any) {
+  purchasePackageCompleted(purchasedData: any, i) {
     let dt = {
       data: JSON.stringify(purchasedData),
       user_id: GlobaldataService.userObject.user_id,
-      package_id: (this.selectedPackagePlan + 1)
+      package_id: (i + 1)
     };
     this.http.post('SubscriptionsCompleted', dt, true).subscribe({
       next: (res: any) => {
         this.general.stopLoading();
         if (res.status == true) {
           this.getUserDetails();
-          this.general.presentToast('Payment Successfull!');
+          this.getSubscriptionDetail();
+          this.purchaseType = 'subscription';
+          this.thankyouModal = true;
+          //this.general.presentToast('Payment Successfull!');
         }
       },
       error: (e) => {
@@ -485,6 +483,10 @@ export class ProfilePage implements OnInit {
     }, (e) => {
       this.general.goToPage('login');
     })
+  }
+
+  openLink(url: string) {
+    open(url + `?platform=${Capacitor.getPlatform()}`, '_blank');
   }
 
 }

@@ -110,7 +110,7 @@
           </div>
         </div>
 
-        <div class="share">
+        <div class="share  ion-padding">
           <ion-button class="my-btn" expand="block" shape="round" (click)="setupPayment()">
             SETUP PAYMENT
           </ion-button>
@@ -176,8 +176,8 @@
                         </ion-text>
                       </div>
 
-
-                      <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku" [fill]="selectedPlan == i ? 'solid' : 'outline'" class="ion-margin-horizontal">
+                      <ion-button expand="block" shape="round" (click)="purchaseNow(sku); selectedPlan = i;"
+                        [fill]="selectedPlan == i ? 'solid' : 'outline'" class="ion-margin-horizontal">
                         Select Package
                       </ion-button>
                     </div>
@@ -188,13 +188,41 @@
           </ion-grid>
         </div>
 
-        <div class="share">
+        <!-- <div class="share  ion-padding">
           <ion-button class="my-btn" expand="block" shape="round" (click)="purchaseNow()">
             Buy Now
+          </ion-button>
+        </div> -->
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal class="trail-modal" [isOpen]="thankyouModal" backdrop-dismiss="false"
+    (ionModalDidDismiss)="thankyouModal = false">
+    <ng-template>
+      <ion-content>
+        <div class="container ion-margin-bottom">
+          <h4 class="ion-text-center">
+            <ion-text color="primary">Thank You!</ion-text>
+          </h4>
+
+          <div class="details ion-margin ion-padding">
+            <div class="head ion-text-center">
+              <p class="ion-no-margin" style="margin-bottom: 7px;">Thank you for purchasing a subscription.</p>
+              Check your registration email for your app login credentials.
+            </div>
+          </div>
+        </div>
+
+        <div class="share ion-padding">
+          <ion-button class="my-btn" expand="block" shape="round" (click)="thankyouModal = false">
+            Close
           </ion-button>
         </div>
 
       </ion-content>
     </ng-template>
   </ion-modal>
+
 </ion-content>

@@ -61,7 +61,6 @@ export class IapService {
 
   async purchase(sku: GlassfySku) {
     try {
-      await this.general.stopLoading();
       const transaction = await Glassfy.purchaseSku({ sku });
       if (transaction.receiptValidated) {
         return this.handleSuccessfulTransactionResult(transaction, sku)

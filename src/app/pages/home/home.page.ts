@@ -42,9 +42,8 @@ export class HomePage implements OnInit {
   platform: any;
   offerings: any;
   selectedPlan: any = undefined;
-  selectedSku: any = undefined;
   offersModal: boolean = false;
-
+  thankyouModal: boolean = false;
 
   private position: CanvasCameraCameraFacing = 'back';
   private options: CanvasCameraUserOptions = {
@@ -465,7 +464,7 @@ export class HomePage implements OnInit {
       if (res.url.includes('mymotion.ai/ThankYou')) {
         setTimeout(() => {
           this.getUserDetails()
-          this.general.presentToast('Payment Successfull!');
+          this.thankyouModal = true;
         }, 100);
         browser.close();
       } else if (res.url.includes('mymotion.ai/Failed')) {
@@ -484,13 +483,12 @@ export class HomePage implements OnInit {
     this.offerings = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
   }
 
-  async purchaseNow() {
-    if (this.selectedSku == undefined) {
-      this.general.presentToast('Please Select Package!')
-      return
-    }
+  async purchaseNow(sku:any) {
+
     await this.general.presentLoading();
-    let res = await this.iap.purchase(this.selectedSku);
+    let res = await this.iap.purchase(sku);
+    await this.general.stopLoading();
+
     if(res){
       this.purchaseCompleted(res)
     }

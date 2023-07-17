@@ -371,10 +371,17 @@
                           <h2>{{ sku?.product?.title }}</h2>
                         </ion-text>
 
-                        <div>-{{sku?.product?.description}}</div>
+                        <div class="mb">-{{sku?.product?.description}}</div>
 
-                        <ion-button expand="block" shape="round" (click)="selectedPlan = i; selectedSku = sku">
-                          {{sku?.product?.currencyCode +' '+ (sku?.product?.price).toFixed(2) }}
+                        <div class="ion-text-left price">
+                          <ion-text color="primary">
+                            <sup>{{sku?.product?.currencyCode}}</sup>
+                            {{(sku?.product?.price).toFixed(2)}}
+                          </ion-text>
+                        </div>
+
+                        <ion-button expand="block" shape="round" (click)="purchaseNow(sku); selectedPlan = i;">
+                          Buy Top-Up
                         </ion-button>
                       </div>
                     </ion-col>
@@ -382,11 +389,6 @@
                 </ng-container>
               </ion-row>
             </ion-grid>
-
-            <ion-button expand="block" shape="round" color="primary" (click)="purchaseNow()">
-              Buy Now
-            </ion-button>
-
 
           </div>
         </ng-container>
@@ -462,9 +464,9 @@
                           </div>
 
                           <ion-button expand="block" shape="round"
-                            [fill]="selectedPackagePlan == i ? 'solid' : 'outline'" (click)="selectPlan(i, sku)"
+                            [fill]="selectedPackagePlan == i ? 'solid' : 'outline'" (click)="purchasePackageNow(sku, i);"
                             class="ion-margin">
-                            Select Package
+                            Buy Package
                           </ion-button>
                         </div>
                       </ng-container>
@@ -473,12 +475,44 @@
                 </ion-row>
               </ion-grid>
 
-              <ion-button expand="block" shape="round" fill="outline" color="primary" (click)="purchasePackageNow()">
+              <!-- <ion-button expand="block" shape="round" fill="outline" color="primary" (click)="purchasePackageNow()">
                 Subscribe Now
-              </ion-button>
+              </ion-button> -->
             </div>
           </ng-container>
 
+        </div>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal class="thank-modal" [isOpen]="thankyouModal" backdrop-dismiss="false"
+    (ionModalDidDismiss)="thankyouModal = false">
+    <ng-template>
+      <ion-content>
+        <div class="container ion-margin-bottom">
+          <h4 class="ion-text-center">
+            <ion-text color="primary">Thank You!</ion-text>
+          </h4>
+
+          <div class="details ion-margin ion-padding">
+            <ng-container *ngIf="purchaseType != 'subscription'">
+              <p class="ion-no-margin" style="margin-bottom: 7px;">Thank you for purchasing a top-up.</p>
+            </ng-container>
+
+            <ng-container *ngIf="purchaseType == 'subscription'">
+              <p class="ion-no-margin" style="margin-bottom: 7px;">Thank you for purchasing a subscription.</p>
+              Check your registration email for your app login credentials.
+            </ng-container>
+
+          </div>
+        </div>
+
+        <div class="share ion-padding">
+          <ion-button class="my-btn" expand="block" shape="round" (click)="thankyouModal = false">
+            Close
+          </ion-button>
         </div>
 
       </ion-content>
