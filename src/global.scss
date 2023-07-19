@@ -24,8 +24,7 @@
 @import "~@ionic/angular/css/text-alignment.css";
 @import "~@ionic/angular/css/text-transformation.css";
 @import "~@ionic/angular/css/flex-utils.css";
-@import "~swiper/css";
-@import "~swiper/css/pagination";
+@import "~swiper/css/bundle";
 
 @import '~video.js/dist/video-js.css';
 @import '~@videojs/themes/dist/forest/index.css';
@@ -59,6 +58,10 @@ html, body, .ion-app, .ion-content {
 
 .flex-column{
     flex-direction: column;
+}
+
+.flex-wrap{
+    flex-wrap: wrap;
 }
 
 

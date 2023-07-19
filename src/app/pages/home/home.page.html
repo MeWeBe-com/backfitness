@@ -35,10 +35,10 @@
         <ion-text color="primary">MyMotion Business App v{{appInfo?.version}}</ion-text>
       </h5>
       <ng-container>
-        <div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center">
           <p>Name: {{user?.fullname}}</p>
-          <p>Email: {{user?.email}}</p>
           <p>Company: {{user?.company_name}}</p>
+          <p>Email: {{user?.email}}</p>
           <p>Screenings: <b>{{user?.used_screens +'/'+user?.total_screens}}</b></p>
         </div>
         <div class="d-flex justify-content-around details">
@@ -63,7 +63,7 @@
       </ng-container>
     </ion-card>
 
-    <div class="d-flex radio-box justify-content-around ion-margin-top ion-padding">
+    <div class="d-flex radio-box justify-content-around ion-padding">
       <div>
         <label class="container">Sensor
           <input type="radio" [checked]="type == 'sensor'" name="radio" value="sensor" (change)="radioChange($event)">

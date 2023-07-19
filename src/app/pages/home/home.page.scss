@@ -8,7 +8,7 @@ ion-content {
 
         ion-card {
             h5 {
-                margin: 0 0 20px 0;
+                margin: 0 0 15px 0;
             }
 
             box-shadow: 0 0 6px -3px var(--ion-color-dark);
@@ -39,6 +39,7 @@ ion-content {
     }
 
     .radio-box {
+        margin-top: 5px;
 
         /* The container */
         .container {
@@ -187,5 +188,22 @@ ion-content {
 
     .price {
         padding: 5px 10px;
+    }
+}
+
+.flex-wrap {
+    :nth-child(even) {
+        text-align: right;
+    }
+
+    p {
+
+        width: 50%;
+    }
+
+
+
+    p {
+        margin-top: 0;
     }
 }

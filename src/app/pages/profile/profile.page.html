@@ -12,6 +12,11 @@
     <img src="assets/imgs/newlogo.png" />
   </div> -->
 
+  <ion-button expand="block" shape="round" color="primary" fill="outline"
+    (click)="payAndroid('https://business.mymotion.ai/')" *ngIf="isOwner && platform == 'android'">
+    Manage your account
+  </ion-button>
+
   <ng-container *ngIf="userType?.role != 'Master User' && isOwner">
     <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="isSubscriptionModalOpen = true">
       View Subscription Details
@@ -33,10 +38,6 @@
     Buy Subscription
   </ion-button>
 
-  <ion-button expand="block" shape="round" color="primary" fill="outline"
-    (click)="payAndroid('https://business.mymotion.ai/')" *ngIf="isOwner && platform == 'android'">
-    Manage your account
-  </ion-button>
 
   <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="restorePurchase()"
     *ngIf="isOwner  && showRestoreButton">
@@ -287,7 +288,7 @@
 
         <div class="ion-padding ion-text-center">
           <p>Invite other motion specialists to take screenings and assign exercises within your business. </p>
-          <p>Send invitation email to <br/> Coach (motion specialists).</p>
+          <p>Send invitation email to <br /> Coach (motion specialists).</p>
           <form [formGroup]="coachForm" (ngSubmit)="onCoachSubmit()" (keyup.enter)="onCoachSubmit()" novalidate>
             <ion-item mode="md">
               <ion-label position="floating">
@@ -435,7 +436,7 @@
                   <ng-container *ngFor="let offeringGroup of offeringsPackages; let i = index;">
                     <ion-col size="6">
                       <ng-container *ngFor="let sku of offeringGroup.skus">
-                        <div class="border ion-text-center" [ngClass]="{'selected-border' : selectedPackagePlan == i }">
+                        <div class="border ion-text-center">
                           <ion-text color="primary">
                             <h3>{{ sku?.product?.title }}</h3>
                           </ion-text>
@@ -463,8 +464,7 @@
                             </ion-text>
                           </div>
 
-                          <ion-button expand="block" shape="round"
-                            [fill]="selectedPackagePlan == i ? 'solid' : 'outline'" (click)="purchasePackageNow(sku, i);"
+                          <ion-button expand="block" shape="round" (click)="purchasePackageNow(sku, i);"
                             class="ion-margin">
                             Buy Package
                           </ion-button>
@@ -474,10 +474,6 @@
                   </ng-container>
                 </ion-row>
               </ion-grid>
-
-              <!-- <ion-button expand="block" shape="round" fill="outline" color="primary" (click)="purchasePackageNow()">
-                Subscribe Now
-              </ion-button> -->
             </div>
           </ng-container>
 
