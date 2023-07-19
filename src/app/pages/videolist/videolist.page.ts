@@ -48,6 +48,7 @@ export class VideolistPage implements OnInit {
   flex: any = '';
   screenType: any = undefined;
   quickType:any = '';
+  autoEmail: boolean = false;
 
   constructor(
     public camera: CameraService,
@@ -340,7 +341,8 @@ export class VideolistPage implements OnInit {
       balance: this.balance,
       core: this.core,
       flexibility: this.flex,
-      pain_parts: this.bodyPainParts
+      pain_parts: this.bodyPainParts,
+      auto_email: this.autoEmail
     }
 
     this.http.post('UpdateExerciseData', bcf, false).subscribe((res: any) => {
@@ -400,6 +402,10 @@ export class VideolistPage implements OnInit {
 
   flexChange(e) {
     this.flex = e.detail.value
+  }
+
+  changeAutoEmail(e:any){
+    this.autoEmail = e.detail.checked;
   }
 
 }

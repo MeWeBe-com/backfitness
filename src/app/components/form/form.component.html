@@ -110,6 +110,7 @@
         <ion-label color="primary">Choose Excerise</ion-label>
       </ion-list-header>
     </ion-list>
+
     <div class="ion-padding-horizontal">
 
       <div style="overflow-x:auto;">
@@ -132,7 +133,8 @@
               <td colspan="2">
                 <b>{{e?.type}}</b>
               </td>
-              <td *ngFor="let ex of e?.data; let i = index;" colspan="5" (click)="selectExercise(ex, e?.type, i)">
+              <!-- [ngClass]="{'assigned' : ex?.assigned == true}" -->
+              <td *ngFor="let ex of e?.data; let i = index;" colspan="5" (click)="selectExercise(ex, e?.type, i);" >
                 {{ex?.name}}
               </td>
             </tr>
@@ -145,6 +147,11 @@
         <ion-icon name="close" (click)="deleteEx(i)"></ion-icon>
       </ion-chip>
     </div>
+
+    <ion-item mode="md">
+      <ion-label class="ion-text-wrap my-label">Send client email of above Exercises</ion-label>
+      <ion-button color="primary" slot="end" (click)="sendEmail()">Send</ion-button>
+    </ion-item>
 
     <ion-list mode="md">
       <ion-list-header>

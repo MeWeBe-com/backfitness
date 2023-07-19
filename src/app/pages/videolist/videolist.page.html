@@ -138,6 +138,11 @@
         <ion-range [pin]="true" [pinFormatter]="pinFormatter" class="rangeSlide" [debounce]="500"
           (ionChange)="flexChange($event)" mode="ios"></ion-range>
       </ion-item>
+
+      <ion-item>
+        <ion-checkbox slot="start" (ionChange)="changeAutoEmail($event)"></ion-checkbox>
+        <ion-label class="ion-text-wrap my-label">Send auto email of exercises after screening</ion-label>
+      </ion-item>
     </div>
   </ng-container>
 

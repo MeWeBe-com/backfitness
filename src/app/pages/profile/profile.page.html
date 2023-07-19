@@ -44,7 +44,7 @@
     Restore Purchase
   </ion-button>
 
-  <ion-button expand="block" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
+  <ion-button expand="block" *ngIf="userType?.role != 'Master User'" shape="round" color="danger" fill="outline" (click)="showDeleteAccount()">
     Delete Account
   </ion-button>
 

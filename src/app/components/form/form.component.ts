@@ -14,7 +14,7 @@ declare var Chart: any;
 export class FormComponent implements OnInit {
 
   @Input() data: any;
-  @Input() relationId:any;
+  @Input() relationId: any;
   @Input() showAutoFill: boolean;
   @Input() updateBtn: boolean;
 
@@ -64,7 +64,7 @@ export class FormComponent implements OnInit {
   excerise = [];
 
   selectedEx = [];
-    
+
   improved = [
     {
       name: 1,
@@ -122,7 +122,11 @@ export class FormComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.getExercises();
+    if (this.relationId == null) {
+      this.getExercises();
+    } else {
+      this.getExercisesForHistory(this.relationId);
+    }
     this.initForm();
     if (this.showAutoFill == false) {
       this.autoFillFormHistory(this.data);
@@ -145,13 +149,21 @@ export class FormComponent implements OnInit {
     return this.patientForm.controls;
   }
 
-  getExercises(){
-    this.http.get('GetExercises', false).subscribe((res:any)=>{
+  getExercises() {
+    this.http.get('GetExercises', false).subscribe((res: any) => {
       this.excerise = res.data;
-    }, (e)=>{
+    }, (e) => {
       console.log(e)
     })
   }
+
+  getExercisesForHistory(id) {
+    this.http.post('GetExercisesForSession', { relation_id: id }, false).subscribe((res: any) => {
+      this.excerise = res.data;
+    }, (e) => {
+      console.log(e)
+    })
+  }  
 
   autoFillFormHistory(data) {
     this.patientForm.get('fallRisk').setValue(data.fallRisk);
@@ -174,8 +186,8 @@ export class FormComponent implements OnInit {
     this.patientForm.get('bcf').setValue('c');
     this.pvladss[2].selected = true;
     this.selectedEx = [
-      {...this.excerise[2].data[2], type: this.excerise[2].type, in: this.general.romanize(3)},
-      {...this.excerise[4].data[5], type: this.excerise[4].type, in: this.general.romanize(6)}
+      { ...this.excerise[2].data[2], type: this.excerise[2].type, in: this.general.romanize(3) },
+      { ...this.excerise[4].data[5], type: this.excerise[4].type, in: this.general.romanize(6) }
     ];
     this.patientForm.get('clientImproved').setValue(7);
     this.patientForm.get('responderSpeed').setValue('medium');
@@ -185,13 +197,43 @@ export class FormComponent implements OnInit {
     this.pvladss[i].selected = e.detail.checked;
   }
 
-  selectExercise(ex, type, index){
-    let e = {
-      ...ex,
-      type: type,
-      in: this.general.romanize(index+1)
-    };    
-    this.selectedEx.push(e);
+  selectExercise(ex, type, index) {
+    if (this.selectedEx.length >= 3) {
+      return;
+    }
+
+    const exerciseExists = this.selectedEx.some((selected) => selected.id === ex.id);
+    if (!exerciseExists) {
+      let e = {
+        ...ex,
+        assigned: true,
+        type: type,
+        in: this.general.romanize(index + 1)
+      };
+      this.selectedEx.push(e);
+    }
+  }
+
+  sendEmail() {
+
+    if (this.selectedEx.length < 3) {
+      this.general.presentToast('Please select atleast 3 exercises!')
+      return
+    }
+
+    let data = {
+      relation_id: this.relationId,
+      excerise: this.selectedEx
+    }
+    this.http.post('SendManualEmail', data, true).subscribe((res: any) => {
+      console.log(res);
+      this.general.stopLoading();
+      if(res.status == true){
+        this.general.presentToast('The email was sent!');
+      }
+    }, (e) => {
+      console.log(e)
+    })
   }
 
   deleteEx(i) {
@@ -217,9 +259,9 @@ export class FormComponent implements OnInit {
     this.deleteSession.emit(true);
   }
 
-  toEdit(){
+  toEdit() {
     GlobaldataService.listenerPage = 'editvideo';
-    this.general.goToPage('/tabs/editvideolist/'+ this.relationId);
+    this.general.goToPage('/tabs/editvideolist/' + this.relationId);
   }
 
 }
