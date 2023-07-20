@@ -5,13 +5,26 @@ ion-content {
         background-color: var(--ion-color-light);
         height: calc(100% - 300px);
         overflow-y: scroll;
+        position: absolute;
+        width: 100%;
 
         ion-card {
+            box-shadow: 0 0 6px -3px var(--ion-color-dark);
+
             h5 {
-                margin: 0 0 15px 0;
+                margin: 0 0 10px 0;
             }
 
-            box-shadow: 0 0 6px -3px var(--ion-color-dark);
+            .flex-wrap {
+                :nth-child(even) {
+                    text-align: right;
+                }
+
+                p {
+                    width: 50%;
+                    margin-top: 0;
+                }
+            }
 
             .details {
                 div {
@@ -188,22 +201,5 @@ ion-content {
 
     .price {
         padding: 5px 10px;
-    }
-}
-
-.flex-wrap {
-    :nth-child(even) {
-        text-align: right;
-    }
-
-    p {
-
-        width: 50%;
-    }
-
-
-
-    p {
-        margin-top: 0;
     }
 }

@@ -48,12 +48,12 @@ export class HomePage implements OnInit {
   private position: CanvasCameraCameraFacing = 'back';
   private options: CanvasCameraUserOptions = {
     canvas: {
-      width: window.innerWidth,
-      height: window.innerHeight
+      width: 300,
+      height: 300
     },
     capture: {
-      width: window.innerWidth,
-      height: window.innerHeight
+      width: 300,
+      height: 300
     },
     use: 'file',
     fps: 120,
