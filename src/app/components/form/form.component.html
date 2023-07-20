@@ -129,12 +129,12 @@
           </thead>
 
           <tbody>
-            <tr *ngFor="let e of excerise">
+            <tr *ngFor="let e of excerise; let ind = index;">
               <td colspan="2">
                 <b>{{e?.type}}</b>
               </td>
               <!-- [ngClass]="{'assigned' : ex?.assigned == true}" -->
-              <td *ngFor="let ex of e?.data; let i = index;" colspan="5" (click)="selectExercise(ex, e?.type, i);" >
+              <td *ngFor="let ex of e?.data; let i = index;" colspan="5" (click)="selectExercise(ex, e?.type, i, ind);" [ngClass]="{'assigned' : ex?.assigned == true}">
                 {{ex?.name}}
               </td>
             </tr>

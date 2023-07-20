@@ -163,7 +163,7 @@ export class FormComponent implements OnInit {
     }, (e) => {
       console.log(e)
     })
-  }  
+  }
 
   autoFillFormHistory(data) {
     this.patientForm.get('fallRisk').setValue(data.fallRisk);
@@ -197,7 +197,7 @@ export class FormComponent implements OnInit {
     this.pvladss[i].selected = e.detail.checked;
   }
 
-  selectExercise(ex, type, index) {
+  selectExercise(ex, type, index, ind) {
     if (this.selectedEx.length >= 3) {
       return;
     }
@@ -212,6 +212,8 @@ export class FormComponent implements OnInit {
       };
       this.selectedEx.push(e);
     }
+
+    this.excerise[ind].data[index].assigned = true;
   }
 
   sendEmail() {
@@ -228,7 +230,7 @@ export class FormComponent implements OnInit {
     this.http.post('SendManualEmail', data, true).subscribe((res: any) => {
       console.log(res);
       this.general.stopLoading();
-      if(res.status == true){
+      if (res.status == true) {
         this.general.presentToast('The email was sent!');
       }
     }, (e) => {
@@ -237,7 +239,18 @@ export class FormComponent implements OnInit {
   }
 
   deleteEx(i) {
-    this.selectedEx.splice(i, 1)
+    this.excerise.forEach((e: any) => {
+      if (e.type == this.selectedEx[i].type) {
+        e.data.forEach(ele => {
+          if (ele.id == this.selectedEx[i].id) {
+            ele.assigned = false;
+          }
+        });
+      }
+    })
+    setTimeout(() => {
+      this.selectedEx.splice(i, 1);
+    })
   }
 
   onSubmit() {

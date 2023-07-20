@@ -485,7 +485,7 @@ export class PatientdetailPage implements OnInit {
   }
 
   openUrl(url) {
-    open(url, '_blank');
+    open(url+`?plarform=${Capacitor.getPlatform()}`, '_blank');
   }
 
 }

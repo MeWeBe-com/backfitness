@@ -1,9 +1,7 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from "@angular/forms";
 import { HttpService } from 'src/app/providers/http.service';
-import { StorageService } from '../../providers/storage.service';
 import { GeneralService } from '../../providers/general.service';
-import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { Capacitor } from '@capacitor/core';
@@ -52,11 +50,9 @@ export class SignupPage implements OnInit {
   constructor(
     public general: GeneralService,
     public formBuilder: FormBuilder,
-    private storage: StorageService,
     public http: HttpService,
     public crash: CrashlyticsService,
-    public analytic: AnalyticsService,
-    private zone: NgZone
+    public analytic: AnalyticsService
   ) { }
 
   ngOnInit() {
@@ -137,7 +133,7 @@ export class SignupPage implements OnInit {
   }
 
   openUrl(url) {
-    open(url, '_blank');
+    open(url+`?plarform=${Capacitor.getPlatform()}`, '_blank');
   }
 
 }

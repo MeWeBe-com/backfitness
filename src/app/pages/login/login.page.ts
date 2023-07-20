@@ -8,7 +8,6 @@ import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { IonContent, AlertController, ModalController } from '@ionic/angular';
 import { ForgetpasswordComponent } from 'src/app/components/forgetpassword/forgetpassword.component';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
-import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { Capacitor } from '@capacitor/core';
 import { Keyboard } from '@capacitor/keyboard';
 
@@ -32,18 +31,19 @@ export class LoginPage implements OnInit {
     public crash: CrashlyticsService,
     private alertController: AlertController,
     public modalController: ModalController,
-    public analytic: AnalyticsService,
-    private iab: InAppBrowser
+    public analytic: AnalyticsService
   ) { }
 
   ngOnInit() {
     this.initLoginForm();
+    if(Capacitor.isNativePlatform()){
+      Keyboard.addListener('keyboardDidShow', info => {
+        setTimeout(()=>{
+          this.myContent.scrollByPoint(0, 200, 100);
+        }, 100)
+      });
+    }
 
-    Keyboard.addListener('keyboardDidShow', info => {
-      setTimeout(()=>{
-        this.myContent.scrollByPoint(0, 200, 100);
-      }, 100)
-    });
   }
 
   async ionViewWillEnter() {
@@ -156,33 +156,8 @@ export class LoginPage implements OnInit {
     return await modal.present();
   }
 
-  openBrowser(url: string) {
-    const options: InAppBrowserOptions = {
-      zoom: 'no',
-      location: 'no',
-      toolbar: 'no',
-      fullscreen: 'yes',
-      clearcache: 'no',
-      clearsessioncache: 'no',
-      cleardata: 'no',
-      hardwareback: 'no',
-      useWideViewPort: 'no',
-      enableViewportScale: 'yes',
-      presentationstyle: 'fullscreen'
-    };
-    const browser = this.iab.create(url, '_blank', options);
-    browser.on('loadstart').subscribe((res) => {
-      if (res.url.includes('mymotion.ai/ThankYou')) {
-        setTimeout(() => {
-          this.general.presentToast('Registration Successfull!');
-        }, 100);
-        browser.close();
-      }
-    })
-  }
-
   openUrl(url) {
-    open(url, '_blank');
+    open(url+`?plarform=${Capacitor.getPlatform()}`, '_blank');
   }
 
 }

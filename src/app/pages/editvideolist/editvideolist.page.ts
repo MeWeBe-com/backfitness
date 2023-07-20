@@ -47,6 +47,7 @@ export class EditvideolistPage implements OnInit {
   balance: any = '';
   core: any = '';
   flex: any = ''
+  autoEmail: boolean = false;
 
   constructor(
     private aRoute: ActivatedRoute,
@@ -62,6 +63,7 @@ export class EditvideolistPage implements OnInit {
     this.aRoute.params.subscribe((params: any) => {
       if (params.id) {
         this.clearVars();
+        this.relationId = params.id;
         this.getVideoEditList(params.id)
       }
     });
@@ -71,9 +73,9 @@ export class EditvideolistPage implements OnInit {
 
     if(Capacitor.isNativePlatform()){
       await this.analytic.setCurrentScreen('Edit Screening', 'EditScreeningPage');
+      await this.crash.setContext('Edit Screening Page');
     }
 
-    await this.crash.setContext('Edit Screening Page');
     GlobaldataService.listenerPage = 'editvideo';
     this.clearVars();
     this.userData = GlobaldataService.userObject;
@@ -323,7 +325,8 @@ export class EditvideolistPage implements OnInit {
       balance: this.balance,
       core: this.core,
       flexibility: this.flex,
-      pain_parts: this.bodyPainParts
+      pain_parts: this.bodyPainParts,
+      auto_email: this.autoEmail
     }
 
     this.http.post('UpdateExerciseData', bcf, false).subscribe((res: any) => {
@@ -383,6 +386,11 @@ export class EditvideolistPage implements OnInit {
 
   flexChange(e) {
     this.flex = e.detail.value
+  }
+
+  changeAutoEmail(e:any){
+    console.log(e);
+    this.autoEmail = e.detail.checked;
   }
 
 }

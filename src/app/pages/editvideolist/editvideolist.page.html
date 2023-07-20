@@ -139,6 +139,11 @@
         <ion-range [pin]="true" [pinFormatter]="pinFormatter" style="padding: 10px;" [debounce]="500"
           (ionChange)="flexChange($event)" [(ngModel)]="flex"></ion-range>
       </ion-item>
+
+      <ion-item>
+        <ion-checkbox slot="start" (ionChange)="changeAutoEmail($event)"></ion-checkbox>
+        <ion-label class="ion-text-wrap my-label">Send auto email of exercises after screening</ion-label>
+      </ion-item>
     </div>
   </ng-container>
 
@@ -148,7 +153,7 @@
 
   <ng-container *ngIf="showForm && (userData?.role == 'Master User')">
     <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="false"
-      [relationId]="null"></app-form>
+      [relationId]="relationId"></app-form>
   </ng-container>
 
   <input type="file" #fileInput (change)="uploadFileWeb($event)" hidden="true" accept="video/mp4,video/x-m4v,video/*"
