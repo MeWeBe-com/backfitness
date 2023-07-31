@@ -228,7 +228,6 @@ export class FormComponent implements OnInit {
       excerise: this.selectedEx
     }
     this.http.post('SendManualEmail', data, true).subscribe((res: any) => {
-      console.log(res);
       this.general.stopLoading();
       if (res.status == true) {
         this.general.presentToast('The email was sent!');

@@ -19,7 +19,7 @@
     <ng-container *ngIf="showToggle">
       <div class="togg">
         <ion-toggle (ionChange)="toggleChange($event)" mode="md"></ion-toggle>
-        Show Pose
+        Show GFR
       </div>
     </ng-container>
 
@@ -72,7 +72,7 @@
       </div>
 
       <div>
-        <label class="container">Pose
+        <label class="container">GFR
           <input type="radio" [checked]="type == 'poseaugmentation'" name="radio" value="poseaugmentation"
             (change)="radioChange($event)">
           <span class="checkmark"></span>

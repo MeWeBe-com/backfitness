@@ -175,7 +175,6 @@ export class EditvideolistPage implements OnInit {
           }
           await this.general.stopLoading();
           //this.isVideoUploadErrorModalOpen = true;
-          console.log(e)
         })
     }
   }
@@ -330,7 +329,7 @@ export class EditvideolistPage implements OnInit {
     }
 
     this.http.post('UpdateExerciseData', bcf, false).subscribe((res: any) => {
-      console.log(res)
+      
     })
   }
 

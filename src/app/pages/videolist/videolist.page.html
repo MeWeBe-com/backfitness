@@ -20,7 +20,7 @@
         <ion-label color="primary" class="ion-text-wrap">
           {{(i+1) +') '+ a?.name }}
           <p *ngIf="a?.over_fifty == true">*Option only for over 50's</p>
-          <p *ngIf="i == 19">*No Pose Available</p>
+          <p *ngIf="i == 19">*No GFR Available</p>
         </ion-label>
 
         <ng-container *ngIf="typeId != '2'">
@@ -61,8 +61,7 @@
 
       <div style="display: block;"
         *ngIf="a?.url != '' && (a?.recording_type == 'poseaugmentation' || a?.recording_type == 'both')">
-        <div><b>Pose Augmentation Chart</b></div>
-        <!-- <app-chart [chartData]="a?.pose_data"></app-chart> -->
+        <div><b>GFR Chart</b></div>
         <app-pose-chart [chartData]="a?.pose_data"></app-pose-chart>
       </div>
 
@@ -152,7 +151,7 @@
 
   <ng-container *ngIf="showForm && (userData?.role == 'Master User')">
     <app-form [data]="formData" (submitEvent)="formSubmitEvent($event)" [updateBtn]="false" [showAutoFill]="true"
-      [relationId]="null"></app-form>
+      [relationId]="relationId"></app-form>
   </ng-container>
 
   <input type="file" #fileInput (change)="uploadFileWeb($event)" hidden="true" accept="video/mp4,video/x-m4v,video/*"
