@@ -186,9 +186,13 @@ export class FormComponent implements OnInit {
     this.patientForm.get('bcf').setValue('c');
     this.pvladss[2].selected = true;
     this.selectedEx = [
-      { ...this.excerise[2].data[2], type: this.excerise[2].type, in: this.general.romanize(3) },
-      { ...this.excerise[4].data[5], type: this.excerise[4].type, in: this.general.romanize(6) }
+      { ...this.excerise[0].data[0], type: this.excerise[0].type, in: this.general.romanize(1), assigned: true },
+      { ...this.excerise[4].data[0], type: this.excerise[4].type, in: this.general.romanize(1), assigned: true },
+      { ...this.excerise[5].data[0], type: this.excerise[5].type, in: this.general.romanize(1), assigned: true }
     ];
+    this.excerise[0].data[0].assigned = true;
+    this.excerise[4].data[0].assigned = true;
+    this.excerise[5].data[0].assigned = true;
     this.patientForm.get('clientImproved').setValue(7);
     this.patientForm.get('responderSpeed').setValue('medium');
   }
@@ -199,6 +203,7 @@ export class FormComponent implements OnInit {
 
   selectExercise(ex, type, index, ind) {
     if (this.selectedEx.length >= 3) {
+      this.general.presentToast('Delete one to add');
       return;
     }
 

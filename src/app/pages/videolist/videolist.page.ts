@@ -336,18 +336,21 @@ export class VideolistPage implements OnInit {
     })
 
     // updating BCF SLider data
-    let bcf = {
-      relation_id: this.relationId,
-      balance: this.balance,
-      core: this.core,
-      flexibility: this.flex,
-      pain_parts: this.bodyPainParts,
-      auto_email: this.autoEmail
+    if($event.excerise.length != 3){
+      let bcf = {
+        relation_id: this.relationId,
+        balance: this.balance,
+        core: this.core,
+        flexibility: this.flex,
+        pain_parts: this.bodyPainParts,
+        auto_email: this.autoEmail
+      }
+  
+      this.http.post('UpdateExerciseData', bcf, false).subscribe((res: any) => {
+        console.log(res)
+      })      
     }
-
-    this.http.post('UpdateExerciseData', bcf, false).subscribe((res: any) => {
-      //console.log(res)
-    })
+    
   }
 
   SaveCompanyVideoData() {
