@@ -7,6 +7,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { IonContent, AlertController, ModalController } from '@ionic/angular';
 import { ForgetpasswordComponent } from 'src/app/components/forgetpassword/forgetpassword.component';
+import { TwofactorComponent } from 'src/app/components/twofactor/twofactor.component';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
 import { Capacitor } from '@capacitor/core';
 import { Keyboard } from '@capacitor/keyboard';
@@ -89,7 +90,8 @@ export class LoginPage implements OnInit {
         if (Capacitor.isNativePlatform()) {
           await this.analytic.logEvent('login', JSON.stringify({ user_emaiil: this.loginForm.value.email }));
         }
-        this.general.goToPage('tabs');
+        this.presentTwoFactorModal();
+        //this.general.goToPage('tabs');
       } else {
         this.loading = false;
         this.general.presentToast(res.message);
@@ -152,6 +154,13 @@ export class LoginPage implements OnInit {
   async presentModal() {
     const modal = await this.modalController.create({
       component: ForgetpasswordComponent,
+    });
+    return await modal.present();
+  }
+
+  async presentTwoFactorModal() {
+    const modal = await this.modalController.create({
+      component: TwofactorComponent,
     });
     return await modal.present();
   }

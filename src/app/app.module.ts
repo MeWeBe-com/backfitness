@@ -19,12 +19,14 @@ import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { NgChartsModule } from 'ng2-charts';
 import { CountdownModule } from 'ngx-countdown';
 import { ForgetpasswordComponent } from './components/forgetpassword/forgetpassword.component';
+import { TwofactorComponent } from './components/twofactor/twofactor.component';
 import { DatePipe } from '@angular/common';
 
 @NgModule({
   declarations: [
     AppComponent,
-    ForgetpasswordComponent
+    ForgetpasswordComponent,
+    TwofactorComponent
   ],
   imports: [
     BrowserModule,
