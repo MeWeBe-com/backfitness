@@ -85,7 +85,7 @@ export class LoginPage implements OnInit {
       if (res.status == true) {
         this.loading = false;
         GlobaldataService.loginToken = res.access_token;
-        await this.storage.setObject('login_token', { token: res.access_token });
+        //await this.storage.setObject('login_token', { token: res.access_token });
 
         if (Capacitor.isNativePlatform()) {
           await this.analytic.logEvent('login', JSON.stringify({ user_emaiil: this.loginForm.value.email }));

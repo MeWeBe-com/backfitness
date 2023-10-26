@@ -4,6 +4,7 @@ import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { FormGroup, FormBuilder, Validators, Form } from "@angular/forms";
 import { AlertController } from '@ionic/angular';
 import { HttpService } from 'src/app/providers/http.service';
+import { StorageService } from '../../providers/storage.service';
 
 @Component({
   selector: 'app-twofactor',
@@ -25,7 +26,8 @@ export class TwofactorComponent implements OnInit {
     public general: GeneralService,
     public http: HttpService,
     public formBuilder: FormBuilder,
-    public alertController: AlertController
+    public alertController: AlertController,
+    public storage: StorageService
   ) { }
 
   code = {
@@ -82,9 +84,11 @@ export class TwofactorComponent implements OnInit {
 
   submit() {
     let a = { two_fa_code: this.code.one + this.code.two + this.code.three + this.code.four, };
-    this.http.post('VerifyTwoFactorCode', a, true).subscribe((res: any) => {
+    this.http.post('VerifyTwoFactorCode', a, true).subscribe(async (res: any) => {
       this.general.stopLoading();
       if (res.status == true) {
+        await this.storage.setObject('login_token', { token: GlobaldataService.loginToken });
+
         this.general.goToPage('tabs');
         this.general.closeModal();
       } else {
