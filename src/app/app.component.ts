@@ -15,6 +15,10 @@ import { App, URLOpenListenerEvent } from '@capacitor/app';
 })
 export class AppComponent {
 
+  isModalOpen: boolean = false;
+  appUpdateUrl: string = '';
+  appUpdateMessage: string = '';
+
   constructor(
     private platform: Platform,
     public crash: CrashlyticsService,
@@ -23,7 +27,7 @@ export class AppComponent {
     private zone: NgZone
   ) {
     this.initializeApp();
-
+    this.getAppInfo();
   }
 
   initializeApp() {
@@ -37,6 +41,29 @@ export class AppComponent {
         }
       }, 500)
     });
+  }
+
+  getAppInfo() {
+    this.http.get2('GetAppVersion', false).subscribe({
+      next: async (res: any) => {
+        this.appUpdateMessage = res.data.force_update;
+        let AppInfo = await App.getInfo();
+        if (Capacitor.getPlatform() == 'android') {
+          if (parseFloat(AppInfo.version) < parseFloat(res.data.android_version)) {
+            this.appUpdateUrl = res.data.android_link;
+            this.isModalOpen = true;
+          }
+        } else if (Capacitor.getPlatform() == 'ios') {
+          if (parseFloat(AppInfo.version) < parseFloat(res.data.ios_version)) {
+            this.appUpdateUrl = res.data.ios_link;
+            this.isModalOpen = true;
+          }
+        }
+      },
+      error: (err) => {
+
+      },
+    })
   }
 
   lockOrientation = async () => {

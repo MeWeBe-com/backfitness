@@ -1,0 +1,50 @@
+.thanks-modal {
+    --height: 230px;
+    --width: 70%;
+    --border-radius: 6px;
+    --backdrop-opacity: 0;
+
+    &::part(backdrop) {
+        background-color: #fff;
+    }
+
+    &::part(content) {
+        box-shadow: 0px 0px 12px -3px black;
+    }
+
+    ion-content {
+        .main {
+            .icon {
+                ion-icon {
+                    padding: 12px;
+                    color: #ccc716;
+                    font-size: 50px;
+                }
+            }
+
+            p {
+                margin-top: 0px;
+                margin-bottom: 0px;
+
+                span {
+                    font-family: 'Montserrat-Bold';
+                }
+            }
+
+            .bottom-text {
+                padding-bottom: 25px;
+            }
+
+            .update-btn {
+                a {
+                    text-decoration: none;
+                    padding: 10px;
+                    border: 1px solid;
+                    border-radius: 5px;
+                }
+            }
+        }
+    }
+
+
+}
