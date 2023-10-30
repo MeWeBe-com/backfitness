@@ -100,8 +100,8 @@ export class TwofactorComponent implements OnInit {
     })
   }
 
-  ResendCode(email) {
-    this.http.post('ResendTwoFactorCode', { email: email }, true).subscribe((res: any) => {
+  ResendCode() {
+    this.http.post('ResendTwoFactorCode', {}, true).subscribe((res: any) => {
       if (res.status == true) {
         this.general.presentToast(res.data.message);
         this.general.stopLoading();
