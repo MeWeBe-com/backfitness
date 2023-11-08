@@ -91,7 +91,7 @@ export class LoginPage implements OnInit {
           await this.analytic.logEvent('login', JSON.stringify({ user_emaiil: this.loginForm.value.email }));
         }
 
-        if(this.loginForm.value.email == 'testing.google@gmail.com'){
+        if(this.loginForm.value.email == 'testing.google@gmail.com' || this.loginForm.value.email == 'testing.apple@gmail.com' || this.loginForm.value.email == 'testios@gmail.com'){
           await this.storage.setObject('login_token', { token: res.access_token });
           this.general.goToPage('tabs');
         }else{
