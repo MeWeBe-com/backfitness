@@ -38,7 +38,7 @@
     "@capawesome/capacitor-screen-orientation": "^2.0.2",
     "@ionic/angular": "^6.7.5",
     "@videojs/themes": "^1.0.1",
-    "capacitor-plugin-glassfy": "^3.0.0",
+    "capacitor-plugin-glassfy": "^3.2.2",
     "chart.js": "^3.8.2",
     "com.virtuoworks.cordova-plugin-canvascamera": "^1.2.2",
     "cordova-plugin-file": "^7.0.0",
