@@ -157,6 +157,11 @@ export class VideolistPage implements OnInit {
         type_id: this.typeId,
         body_part: this.quickType
       };
+      // if(((e.target.files[0].size / 1024) / 1024) > 50){
+      //   this.general.presentToast('File too large!')
+      //   return
+      // }
+      
       this.http.uploadImages(e.target.files[0], 'UploadVideoWithPose', JSON.stringify(data)).subscribe(async (res: any) => {
         await this.general.stopLoading();
         if (res.status == true) {

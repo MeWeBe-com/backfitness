@@ -79,7 +79,7 @@ export class HttpService {
     let headers = {
       'Authorization': 'Bearer ' + GlobaldataService.loginToken,
     };
-    return this.http.post(this.general.globalUrl + url, formData, { headers: headers });
+    return this.http.post(this.general.globalVidUrl + url, formData, { headers: headers });
   }
 
   postPayment(link, data, loader) {
