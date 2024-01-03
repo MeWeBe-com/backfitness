@@ -152,6 +152,7 @@ export class EditvideolistPage implements OnInit {
           if(Capacitor.isNativePlatform()){
             await this.analytic.logEvent('video_upload', JSON.stringify({ uploaded_by: GlobaldataService.userObject.email, uploaded_video_detail: res.data }));
           }
+          this.fileInput.nativeElement.value = '';
           this.videosList[this.videoIndexForVirtual].filter_data = res.data.filter_data;
           this.videosList[this.videoIndexForVirtual].pose_data = res.data.pose_data;
           this.videosList[this.videoIndexForVirtual].label = res.data.label;

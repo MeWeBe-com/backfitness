@@ -1,7 +1,7 @@
 PODS:
   - Capacitor (5.0.4):
     - CapacitorCordova
-  - CapacitorApp (5.0.3):
+  - CapacitorApp (5.0.6):
     - Capacitor
   - CapacitorCordova (5.0.4)
   - CapacitorFilesystem (5.0.3):
@@ -208,7 +208,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   Capacitor: d3d4463573438b9fa65326d1f3549da6f4c21634
-  CapacitorApp: 7a5dec8b33573707164b293475d5c89ba684364a
+  CapacitorApp: 024e1b1bea5f883d79f6330d309bc441c88ad04a
   CapacitorCordova: b1fe6bf1f36974a8e4a9044b342d22d49c0996d6
   CapacitorFilesystem: 54acae67a8c79870e9cf88e196d542c3b7ca40fc
   CapacitorFirebaseAnalytics: 3755413bdeea4cf9169c4063ff621a1ab22ee9ce
