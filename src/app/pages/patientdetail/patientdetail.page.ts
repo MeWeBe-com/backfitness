@@ -57,7 +57,20 @@ export class PatientdetailPage implements OnInit {
 
   workList: any = [];
   challengeList: any = [];
-  screenTypeList: any = [];
+  screenTypeList: any = [
+    {
+        "text": "Quick Screening",
+        "value": "3"
+    },
+    {
+        "text": "Full Screening",
+        "value": "1"
+    },
+    {
+        "text": "Virtual Screening",
+        "value": "2"
+    }
+];
 
   redFlag: any = [
     {
@@ -135,7 +148,7 @@ export class PatientdetailPage implements OnInit {
     this.pltfrm = Capacitor.getPlatform();
     this.getFormFields();
     this.getCompanies();
-    this.getScreeningTypeList();
+    //this.getScreeningTypeList();
     this.getClientList();
   }
 
