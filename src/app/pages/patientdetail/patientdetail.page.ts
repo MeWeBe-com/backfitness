@@ -69,6 +69,18 @@ export class PatientdetailPage implements OnInit {
     {
         "text": "Virtual Screening",
         "value": "2"
+    },
+    {
+        "text": "Stork screening",
+        "value": "4"
+    },
+    {
+        "text": "Sit stand screening",
+        "value": "5"
+    },
+    {
+        "text": "Leg squat screening",
+        "value": "6"
     }
 ];
 
