@@ -19,7 +19,7 @@ export class CameraService {
   ) { }
 
   recordVid(limit, d): Promise<any> {
-    let options: CaptureVideoOptions = { limit: limit, quality: 80, duration: d };
+    let options: CaptureVideoOptions = { limit: limit, duration: d };
     return new Promise(resolve => {
       this.mediaCapture.captureVideo(options).then((data: MediaFile[]) => {
         resolve(data);
