@@ -8,7 +8,7 @@
 
 <ion-content>
 
-  <div id="container">
+  <div class="video-container">
 
     <div class="switch-btn">
       <ion-button fill="clear" size="small" icononly (click)="switch()">
@@ -16,15 +16,15 @@
       </ion-button>
     </div>
 
-    <ng-container *ngIf="showToggle">
+    <!-- <ng-container *ngIf="showToggle">
       <div class="togg">
         <ion-toggle (ionChange)="toggleChange($event)" mode="md"></ion-toggle>
         Show GFR
       </div>
-    </ng-container>
+    </ng-container> -->
 
-    <video id="video" width="300" height="300" preload autoplay loop muted></video>
-    <canvas id="canvas" class="raster" #fullsize></canvas>
+    <video #video width="300" height="300" preload autoplay loop muted playsinline webkit-playsinline></video>
+    <canvas #canvas class="raster"></canvas>
   </div>
 
   <div id="result" style="color: red;display:none;"></div>

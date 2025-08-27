@@ -27,11 +27,13 @@ export class AppComponent {
     private zone: NgZone
   ) {
     this.initializeApp();
-    this.getAppInfo();
   }
 
   initializeApp() {
     this.platform.ready().then(() => {
+      if(Capacitor.isNativePlatform()){
+        this.getAppInfo();
+      }
       setTimeout(async () => {
         this.setupDeeplink();
         SplashScreen.hide();

@@ -128,7 +128,7 @@ export class ProfilePage implements OnInit {
     this.getSubscriptionDetail();
 
     if (Capacitor.getPlatform() == 'ios') {
-      await this.iap.initGlassfy();
+      //await this.iap.initGlassfy();
       this.getOffers();
       this.getPackageOffers();
       if (GlobaldataService.userObject.company_owner == true) {
@@ -146,19 +146,19 @@ export class ProfilePage implements OnInit {
   }
 
   async checkRestore() {
-    let result = await this.iap.permissions();
-    if (result) {
-      this.http.post('CheckRestore', result, false).subscribe({
-        next: (res: any) => {
-          if (res.status == true) {
-            this.showRestoreButton = res.data.is_restore;
-          }
-        },
-        error: (err) => {
-          console.log(err)
-        },
-      })
-    }
+    // let result = await this.iap.permissions();
+    // if (result) {
+    //   this.http.post('CheckRestore', result, false).subscribe({
+    //     next: (res: any) => {
+    //       if (res.status == true) {
+    //         this.showRestoreButton = res.data.is_restore;
+    //       }
+    //     },
+    //     error: (err) => {
+    //       console.log(err)
+    //     },
+    //   })
+    // }
   }
 
   ionViewWillLeave() {
@@ -166,24 +166,24 @@ export class ProfilePage implements OnInit {
   }
 
   async getOffers() {
-    let offering = await this.iap.getOfferings();
-    this.offerings = offering.filter((e: any) => { return e.offeringId == 'consumable' });
+    // let offering = await this.iap.getOfferings();
+    // this.offerings = offering.filter((e: any) => { return e.offeringId == 'consumable' });
   }
 
   async getPackageOffers() {
-    let offering = await this.iap.getOfferings();
-    this.offeringsPackages = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
+    // let offering = await this.iap.getOfferings();
+    // this.offeringsPackages = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
   }
 
   async purchaseNow(sku: any) {
 
     await this.general.presentLoading();
-    let res = await this.iap.purchase(sku);
-    await this.general.stopLoading();
+    // let res = await this.iap.purchase(sku);
+    // await this.general.stopLoading();
 
-    if (res) {
-      this.purchaseCompleted(res, GlobaldataService.userObject.user_id);
-    }
+    // if (res) {
+    //   this.purchaseCompleted(res, GlobaldataService.userObject.user_id);
+    // }
   }
 
   purchaseCompleted(purchasedData, user_id) {
@@ -436,13 +436,13 @@ export class ProfilePage implements OnInit {
   }
 
   async purchasePackageNow(sku, i) {
-    await this.general.presentLoading();
-    let res = await this.iap.purchase(sku);
-    await this.general.stopLoading();
+    // await this.general.presentLoading();
+    // let res = await this.iap.purchase(sku);
+    // await this.general.stopLoading();
 
-    if (res) {
-      this.purchasePackageCompleted(res, i)
-    }
+    // if (res) {
+    //   this.purchasePackageCompleted(res, i)
+    // }
   }
 
   purchasePackageCompleted(purchasedData: any, i) {

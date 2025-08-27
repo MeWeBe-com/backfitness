@@ -4,11 +4,10 @@ import { HttpService } from 'src/app/providers/http.service';
 import { App } from '@capacitor/app';
 import { GlobaldataService } from 'src/app/providers/globaldata.service';
 import { StorageService } from 'src/app/providers/storage.service';
-import { PickerController, AlertController } from '@ionic/angular';
+import { AlertController } from '@ionic/angular';
 import { EventsService } from 'src/app/providers/events.service';
 import { CrashlyticsService } from 'src/app/providers/crashlytics.service';
 import { AnalyticsService } from 'src/app/providers/analytics.service';
-import { CanvasCameraCameraFacing, CanvasCameraUserOptions, CanvasCameraData } from 'com.virtuoworks.cordova-plugin-canvascamera';
 import { Capacitor } from '@capacitor/core';
 declare var posenet;
 
@@ -22,7 +21,8 @@ import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-a
 })
 export class HomePage implements OnInit {
 
-  @ViewChild('fullsize') fullsizeCanvas: ElementRef;
+  @ViewChild('video', { static: true }) videoRef!: ElementRef<HTMLVideoElement>;
+  @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
 
   appInfo: any;
   appData: any;
@@ -33,6 +33,7 @@ export class HomePage implements OnInit {
   video: any;
   canvas: any;
   context: any;
+  currentStream: any;
   result: any;
   Model: any;
   isLeaving: boolean = false;
@@ -44,31 +45,14 @@ export class HomePage implements OnInit {
   selectedPlan: any = undefined;
   offersModal: boolean = false;
   thankyouModal: boolean = false;
+  currentFacing: 'user' | 'environment' = 'user';
 
-  private position: CanvasCameraCameraFacing = 'back';
-  private options: CanvasCameraUserOptions = {
-    canvas: {
-      width: 300,
-      height: 300
-    },
-    capture: {
-      width: 300,
-      height: 300
-    },
-    use: 'file',
-    fps: 120,
-    flashMode: false,
-    hasThumbnail: false,
-    thumbnailRatio: 1 / 6,
-    cameraFacing: this.position,
-  };
 
   constructor(
     public general: GeneralService,
     public http: HttpService,
     public storage: StorageService,
     public events: EventsService,
-    private pickerCtrl: PickerController,
     private alertController: AlertController,
     public crash: CrashlyticsService,
     public analytic: AnalyticsService,
@@ -83,23 +67,23 @@ export class HomePage implements OnInit {
       this.user = res;
       this.getAppData();
     })
-    App.addListener('appStateChange', ({ isActive }) => {
-      if (!isActive) {
-        this.stopCamera();
-        if (this.type != 'sensor') {
-          this.LoadModel();
-        } else {
-          this.UnloadModel();
-        }
-      } else {
-        this.startCamera();
-        if (this.type != 'sensor') {
-          this.LoadModel();
-        } else {
-          this.UnloadModel();
-        }
-      }
-    });
+    // App.addListener('appStateChange', ({ isActive }) => {
+    //   if (!isActive) {
+    //     this.stopCamera();
+    //     if (this.type != 'sensor') {
+    //       this.LoadModel();
+    //     } else {
+    //       this.UnloadModel();
+    //     }
+    //   } else {
+    //     this.startCamera();
+    //     if (this.type != 'sensor') {
+    //       this.LoadModel();
+    //     } else {
+    //       this.UnloadModel();
+    //     }
+    //   }
+    // });
   }
 
   async ionViewWillEnter() {
@@ -109,70 +93,89 @@ export class HomePage implements OnInit {
     this.isLeaving = false;
     this.user = GlobaldataService.userObject;
     if (Capacitor.isNativePlatform()) {
-      this.canvasCamInit();
       await this.analytic.setCurrentScreen('Home', 'HomePage');
       await this.crash.setContext('Home');
     }
 
     if (Capacitor.getPlatform() == 'ios') {
-      await this.iap.initGlassfy();
+      //await this.iap.initGlassfy();
       this.getOffers();
     }
   }
 
-  ionViewDidEnter() {
+  async ionViewDidEnter() {
     this.getAppInfo();
+    this.setVars();
     if (Capacitor.isNativePlatform()) {
-      this.startCamera();
+      posenet.load().then((model) => {
+        this.Model = model;
+        setTimeout(async () => {
+          await this.startCamera('user');
+        }, 100)
+      });
+
     }
     this.setVars();
   }
 
   ionViewWillLeave() {
     this.isLeaving = true;
-    this.stopCamera()
+    this.stopCamera();
   }
 
-  canvasCamInit() {
-    CanvasCamera.initialize({
-      fullsize: this.fullsizeCanvas.nativeElement,
-    });
-  }
 
-  startCamera() {
-    if (CanvasCamera) {
-      CanvasCamera.start(
-        this.options,
-        (error) => {
-        },
-        (data) => {
-        }
-      );
+  async startCamera(facing: 'user' | 'environment' = 'user') {
+    try {
+      this.currentFacing = facing;
+      const constraints = {
+        video: { facingMode: facing } // default way (works on most devices)
+      };
+
+      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      const video = this.videoRef.nativeElement;
+      video.srcObject = stream;
+
+      video.onloadedmetadata = () => {
+        this.canvas.setAttribute("width", video.width);
+        this.canvas.setAttribute("height", video.height);
+      }
+      setTimeout(() => { this.DetectVideo(); }, 100);
+      this.currentStream = stream; // save it for switching later
+    } catch (error) {
+      console.error('Camera error:', error);
     }
   }
 
-  switch() {
-    if (CanvasCamera) {
-      this.position = this.position === 'front' ? 'back' : 'front';
-      CanvasCamera.cameraPosition(
-        this.position,
-        (error) => {
-        },
-        (data: CanvasCameraData) => {
-        }
-      );
-    }
+  setVars() {
+    this.video = this.videoRef.nativeElement;
+    this.video.setAttribute('playsinline', 'true');
+    this.video.setAttribute('webkit-playsinline', 'true');
+    this.canvas = this.canvasRef.nativeElement;
+    this.context = this.canvas.getContext('2d');
+  }
+
+  async switch() {
+    if (!this.currentStream) return;
+
+    // stop the old track
+    this.currentStream.getVideoTracks().forEach(track => track.stop());
+
+    // decide new facing mode
+    this.currentFacing = this.currentFacing === 'user' ? 'environment' : 'user';
+
+    await this.startCamera(this.currentFacing);
   }
 
   stopCamera() {
-    if (CanvasCamera) {
-      CanvasCamera.stop(
-        (error) => {
-        },
-        (data) => {
-          this.UnloadModel()
-        }
-      );
+    if (this.currentStream) {
+      // stop all tracks (video + audio if any)
+      this.currentStream.getTracks().forEach(track => track.stop());
+
+      // clear video element
+      const video = this.videoRef.nativeElement;
+      video.srcObject = null;
+
+      this.currentStream = null;
     }
   }
 
@@ -228,24 +231,23 @@ export class HomePage implements OnInit {
       this.showToggle = true;
     } else {
       this.showToggle = false;
-      this.UnloadModel();
     }
   }
 
   toggleChange(e) {
-    if (e.detail.checked) {
-      this.zone.run(() => {
-        this.LoadModel();
-      })
-    } else {
-      this.zone.run(() => {
-        this.UnloadModel();
-      })
-    }
+    // if (e.detail.checked) {
+    //   this.zone.run(() => {
+    //     //this.LoadModel();
+    //   })
+    // } else {
+    //   this.zone.run(() => {
+    //     //this.UnloadModel();
+    //   })
+    // }
   }
 
   async startSession() {
-    if (this.user.trial_expired === true || this.user.subscription_expired === true ) {
+    if (this.user.trial_expired === true || this.user.subscription_expired === true) {
       this.isTrailExpiredOpen = true;
       return
     };
@@ -268,38 +270,12 @@ export class HomePage implements OnInit {
       }
       this.general.goToPage('tabs/patientdetail');
     }
-    setTimeout(() => {
-      this.UnloadModel();
-    }, 1000);
-  }
-
-  setVars() {
-    this.video = document.getElementById('video') as HTMLElement;
-    this.canvas = document.getElementById('canvas') as HTMLElement;
-    this.context = this.canvas.getContext('2d');
-  }
-
-  LoadModel() {
-    posenet.load().then((model) => {
-      this.Model = model;
-      this.canvas.setAttribute("width", window.screen.width);
-      this.canvas.setAttribute("height", 300);
-      setTimeout(() => {
-        if (this.type != 'sensor' && !this.isLeaving) {
-          this.DetectVideo();
-        }
-      }, 100)
-    });
-  }
-
-  UnloadModel() {
-    this.Model = undefined
+    // setTimeout(() => {
+    //   this.UnloadModel();
+    // }, 1000);
   }
 
   async DetectVideo() {
-    if (this.Model == undefined) {
-      return
-    }
     this.context.translate((this.canvas.width + this.video.width) / 2, 0);
     this.context.scale(-1, 1);
     this.context.drawImage(this.video, 0, 0, this.video.width, this.video.height);
@@ -428,12 +404,11 @@ export class HomePage implements OnInit {
         }
       }
       setTimeout(() => {
-        if (this.type != 'sensor' && !this.isLeaving) {
-          this.DetectVideo();
-        }
-      }, 20);
+        this.DetectVideo();
+      });
     });
   }
+
 
   setupPayment() {
     if (this.platform == 'ios') {
@@ -479,19 +454,19 @@ export class HomePage implements OnInit {
   }
 
   async getOffers() {
-    let offering = await this.iap.getOfferings();
-    this.offerings = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
+    // let offering = await this.iap.getOfferings();
+    // this.offerings = offering.filter((e: any) => { return e.offeringId !== 'consumable' });
   }
 
-  async purchaseNow(sku:any) {
+  async purchaseNow(sku: any) {
 
-    await this.general.presentLoading();
-    let res = await this.iap.purchase(sku);
-    await this.general.stopLoading();
+    // await this.general.presentLoading();
+    // let res = await this.iap.purchase(sku);
+    // await this.general.stopLoading();
 
-    if(res){
-      this.purchaseCompleted(res)
-    }
+    // if(res){
+    //   this.purchaseCompleted(res)
+    // }
   }
 
   purchaseCompleted(purchasedData) {

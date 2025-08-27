@@ -22,7 +22,6 @@
 		"SplashScreenPlugin",
 		"StatusBarPlugin",
 		"ScreenOrientationPlugin",
-		"GlassfyPlugin",
 		"CDVPlugin"
 	]
 }
