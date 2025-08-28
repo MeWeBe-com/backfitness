@@ -7,16 +7,16 @@ PODS:
   - CapacitorFilesystem (7.1.2):
     - Capacitor
     - IONFilesystemLib (~> 1.0)
-  - CapacitorFirebaseAnalytics (7.2.0):
+  - CapacitorFirebaseAnalytics (7.3.0):
     - Capacitor
-    - CapacitorFirebaseAnalytics/Lite (= 7.2.0)
-  - CapacitorFirebaseAnalytics/Analytics (7.2.0):
+    - CapacitorFirebaseAnalytics/Lite (= 7.3.0)
+  - CapacitorFirebaseAnalytics/Analytics (7.3.0):
     - Capacitor
     - FirebaseAnalytics (~> 11.7.0)
     - GoogleAppMeasurementOnDeviceConversion (~> 11.7.0)
-  - CapacitorFirebaseAnalytics/Lite (7.2.0):
+  - CapacitorFirebaseAnalytics/Lite (7.3.0):
     - Capacitor
-  - CapacitorFirebaseCrashlytics (7.2.0):
+  - CapacitorFirebaseCrashlytics (7.3.0):
     - Capacitor
     - FirebaseCrashlytics (~> 11.7.0)
   - CapacitorHaptics (7.0.1):
@@ -216,8 +216,8 @@ SPEC CHECKSUMS:
   CapacitorApp: d63334c052278caf5d81585d80b21905c6f93f39
   CapacitorCordova: 63d476958d5022d76f197031e8b7ea3519988c64
   CapacitorFilesystem: 7b7e9bf177ce09657a667d935ca6f0eadbcfda54
-  CapacitorFirebaseAnalytics: 5b3fd9ef663eb725becffca883a4006cf7e1ec47
-  CapacitorFirebaseCrashlytics: 89192848c31fa3eac17ae55da36d8f18bb2f59e0
+  CapacitorFirebaseAnalytics: bb72826e3d44961667a55153e0df3adbcbc004b2
+  CapacitorFirebaseCrashlytics: a8afcaf2ccfd832397fd242e86fc5028244e6303
   CapacitorHaptics: 70e47470fa1a6bd6338cd102552e3846b7f9a1b3
   CapacitorKeyboard: 969647d0ca2e5c737d7300088e2517aa832434e2
   CapacitorPreferences: cbf154e5e5519b7f5ab33817a334dda1e98387f9
