@@ -1,4 +1,4 @@
-package com.mymotion.assessment;
+package com.backfitness.assessment;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -8,7 +8,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 import org.json.JSONObject;
 
-import com.mymotion.assessment.interfaces.MyIonicCallbackInterface;
+import com.backfitness.assessment.interfaces.MyIonicCallbackInterface;
 
 
 @CapacitorPlugin(name = "IonicNativePluginExample")

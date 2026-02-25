@@ -1,9 +1,9 @@
-package com.mymotion.assessment;
+package com.backfitness.assessment;
 
 import static com.xsens.dot.android.sdk.models.XsensDotDevice.LOG_STATE_OFF;
 import static com.xsens.dot.android.sdk.models.XsensDotDevice.LOG_STATE_ON;
 import static com.xsens.dot.android.sdk.models.XsensDotPayload.PAYLOAD_TYPE_COMPLETE_EULER;
-import static com.mymotion.assessment.utility.Extras.convertToJson;
+import static com.backfitness.assessment.utility.Extras.convertToJson;
 
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.le.ScanSettings;
@@ -29,7 +29,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import com.mymotion.assessment.interfaces.MyIonicCallbackInterface;
+import com.backfitness.assessment.interfaces.MyIonicCallbackInterface;
 
 public class IonicNative implements XsensDotDeviceCallback, XsensDotScannerCallback {
 

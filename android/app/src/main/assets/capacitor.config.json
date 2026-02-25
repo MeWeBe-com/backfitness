@@ -1,6 +1,6 @@
 {
-	"appId": "com.mymotion.assessment",
-	"appName": "MyMotion Business",
+	"appId": "com.backfitness.assessment",
+	"appName": "backfitness",
 	"webDir": "www",
 	"bundledWebRuntime": false,
 	"plugins": {

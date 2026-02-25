@@ -9,13 +9,13 @@ export class GeneralService {
   loading: any;
 
 
-  // globalUrl: string = 'https://alphaapi2.mymotion.ai/api/';
-  // globalStickmanUrl:string = 'http://alphaconnect2.mymotion.ai/api/'
-  // globalVidUrl: string = 'http://alphaconnect2.mymotion.ai/api/'
+  // globalUrl: string = 'https://alphaapi2.backfitness.ai/api/';
+  // globalStickmanUrl:string = 'http://alphaconnect2.backfitness.ai/api/'
+  // globalVidUrl: string = 'http://alphaconnect2.backfitness.ai/api/'
 
-  globalUrl: string = 'https://alphaapi2.mymotion.ai/api/';
-  globalStickmanUrl:string = 'http://alphaapi2.mymotion.ai/api/'
-  globalVidUrl: string = 'http://alphaapi2.mymotion.ai/api/'
+  globalUrl: string = 'https://alphaapi2.backfitness.ai/api/';
+  globalStickmanUrl:string = 'http://alphaapi2.backfitness.ai/api/'
+  globalVidUrl: string = 'http://alphaapi2.backfitness.ai/api/'
 
 
   constructor(

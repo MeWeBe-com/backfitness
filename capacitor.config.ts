@@ -1,8 +1,8 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.mymotion.assessment',
-  appName: 'MyMotion Business',
+  appId: 'com.backfitness.app',
+  appName: 'Back Fitness',
   webDir: 'www',
   bundledWebRuntime: false,
   plugins: {

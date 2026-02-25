@@ -1,4 +1,4 @@
-package com.mymotion.assessment.utility;
+package com.backfitness.assessment.utility;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;

@@ -401,13 +401,13 @@ export class ProfilePage implements OnInit {
     };
     const browser = this.iab.create(url, '_blank', options);
     browser.on('loadstart').subscribe((res) => {
-      if (res.url.includes('mymotion.ai/ThankYou')) {
+      if (res.url.includes('backfitness.ai/ThankYou')) {
         setTimeout(() => {
           this.thankyouModal = true;
           //this.general.presentToast('Payment Successfull!');
         }, 100);
         browser.close();
-      } else if (res.url.includes('mymotion.ai/Failed')) {
+      } else if (res.url.includes('backfitness.ai/Failed')) {
         setTimeout(() => {
           this.general.presentToast('Payment Failed!');
         }, 100);

@@ -1,4 +1,4 @@
-package com.mymotion.assessment;
+package com.backfitness.app;
 
 import android.content.pm.PackageManager;
 import android.os.Build;

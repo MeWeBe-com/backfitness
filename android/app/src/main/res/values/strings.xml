@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">MyMotion Business</string>
-    <string name="title_activity_main">MyMotion Business</string>
-    <string name="package_name">com.mymotion.assessment</string>
-    <string name="custom_url_scheme">com.mymotion.assessment</string>
+    <string name="app_name">Back Fitness</string>
+    <string name="title_activity_main">Back Fitness</string>
+    <string name="package_name">com.backfitness.app</string>
+    <string name="custom_url_scheme">com.backfitness.app</string>
 </resources>

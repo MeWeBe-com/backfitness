@@ -1,4 +1,4 @@
-package com.mymotion.assessment.interfaces;
+package com.backfitness.assessment.interfaces;
 
 import org.json.JSONObject;
 

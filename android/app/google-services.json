@@ -1,15 +1,15 @@
 {
   "project_info": {
     "project_number": "99968500207",
-    "project_id": "mymotion-alpha",
-    "storage_bucket": "mymotion-alpha.appspot.com"
+    "project_id": "backfitness-alpha",
+    "storage_bucket": "backfitness-alpha.appspot.com"
   },
   "client": [
     {
       "client_info": {
         "mobilesdk_app_id": "1:99968500207:android:b77f4d8b88069b91e3361a",
         "android_client_info": {
-          "package_name": "com.mymotion.assessment"
+          "package_name": "com.backfitness.assessment"
         }
       },
       "oauth_client": [
