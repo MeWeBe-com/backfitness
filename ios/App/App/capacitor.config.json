@@ -1,27 +1,55 @@
 {
-	"appId": "com.backfitness.assessment",
-	"appName": "backfitness Business",
+	"appId": "ai.humanbalance.app",
+	"appName": "Human Balance AI",
 	"webDir": "www",
-	"bundledWebRuntime": false,
+	"server": {
+		"url": "https://humanbalance-5ttmhq3oja-nw.a.run.app/mobileapp",
+		"allowNavigation": [
+			"humanbalance-5ttmhq3oja-nw.a.run.app",
+			"humanbalance.ai",
+			"*.humanbalance.ai"
+		],
+		"errorPath": "offline.html",
+		"cleartext": false
+	},
+	"ios": {
+		"contentInset": "automatic",
+		"scheme": "humanbalance",
+		"limitsNavigationsToAppBoundDomains": false,
+		"backgroundColor": "#0c1427"
+	},
+	"android": {
+		"backgroundColor": "#0c1427",
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	},
 	"plugins": {
 		"SplashScreen": {
-			"launchAutoHide": false,
-			"splashFullScreen": true,
-			"splashImmersive": false,
+			"launchShowDuration": 1200,
+			"launchAutoHide": true,
+			"backgroundColor": "#0c1427",
+			"showSpinner": false,
 			"androidScaleType": "CENTER_CROP"
+		},
+		"StatusBar": {
+			"style": "DARK",
+			"backgroundColor": "#0c1427",
+			"overlaysWebView": true
+		},
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_hb",
+			"iconColor": "#c8ff2e"
 		}
 	},
 	"packageClassList": [
-		"FirebaseAnalyticsPlugin",
-		"FirebaseCrashlyticsPlugin",
 		"AppPlugin",
-		"FilesystemPlugin",
+		"CAPBrowserPlugin",
+		"CAPCameraPlugin",
 		"HapticsPlugin",
-		"KeyboardPlugin",
-		"PreferencesPlugin",
+		"LocalNotificationsPlugin",
+		"SharePlugin",
 		"SplashScreenPlugin",
-		"StatusBarPlugin",
-		"ScreenOrientationPlugin",
-		"CDVPlugin"
+		"StatusBarPlugin"
 	]
 }

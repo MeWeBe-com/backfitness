@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Back Fitness</string>
-    <string name="title_activity_main">Back Fitness</string>
-    <string name="package_name">com.backfitness.app</string>
-    <string name="custom_url_scheme">com.backfitness.app</string>
+    <!-- r77: store name is "Human Balance AI"; the label under the icon stays "Human Balance" so it is not cut short on the home screen. To show the full name, change app_name to Human Balance AI. -->
+    <string name="app_name">Human Balance</string>
+    <string name="title_activity_main">Human Balance AI</string>
+    <string name="package_name">ai.humanbalance.app</string>
+    <string name="custom_url_scheme">ai.humanbalance.app</string>
 </resources>

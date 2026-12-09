@@ -1,0 +1,4 @@
+Primary category: Health & Fitness
+Secondary category: Sports
+
+Why Sports as the secondary: the app is used with professional and grassroots athletes and clubs, comparable movement and running-form apps (Exakt, Ochy, GOWOD on Google Play) sit in Sports, and Apple indexes both the primary and secondary category for search. Medical is NOT used: the app is not a medical device and does not diagnose (Apple guideline 2.3: the category must reflect the app).

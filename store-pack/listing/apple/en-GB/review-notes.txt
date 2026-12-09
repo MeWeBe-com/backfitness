@@ -1,0 +1,32 @@
+Human Balance AI is a wellbeing and performance app made by Human Balance Limited and published by Quintessence Limited. It replaces our app MyMotion Business on this account.
+
+WHAT IT DOES
+The phone camera reads the person's posture and movement (on-device pose estimation), and the app sets three exercises a day from the results and tracks change over time. It is not a medical device and makes no diagnosis: the landing screen, every result, the assistant and the terms say so.
+
+NATIVE FEATURES (the screens are our own responsive interface served from our platform inside a native shell)
+- Camera checks with a live body outline (camera permission asked when a check starts)
+- Daily exercise reminders scheduled on the phone (local notifications)
+- Haptic feedback, the native share sheet, a native splash screen and an offline screen
+- Nothing runs in the background; no web browser chrome; outside links and the Stripe payment page open in the phone's browser
+
+SIGN IN (review account with all three levels open)
+The sign-in details are in the App Review Information sign-in fields.
+
+HOW TO TEST (a few minutes)
+1. Sign in. Home opens: tap the circle to talk to the assistant ("Tap to talk" uses the iPhone's own speech recognition: the system turns speech into text and only the text reaches our assistant - no audio comes to our servers from it), or tap Skip.
+2. Measure > Level 1 · Power up > Start. Allow the camera. Prop the phone at waist height and stand 2-3 metres away: the outline turns green when the whole body is in view, the 3-2-1 starts by itself and the read takes 5 seconds. The result opens with the Power up meter.
+   If standing in front of the camera is not possible: Measure > Level 1 > Start, then "Use a photo instead" and choose any full-length photo of a standing person.
+3. Exercises: today's three, each with a Reps box; tap Done, Could not do it, or This hurts.
+4. Report: At a glance (1 day / 1 week / 12 weeks).
+5. Me > Your data: Export my data, and Delete my account (type DELETE). Deletion is immediate and is also described at https://humanbalance-5ttmhq3oja-nw.a.run.app/account-deletion
+
+PAYMENTS (guidelines 3.1.1 / 3.1.3)
+- Plans are not sold in the app and no plan prices are shown. Home plans are sold only on our website; the app has no buy buttons, links or directions for them. A person who already holds an account signs in and uses it.
+- The ONLY payment in the app is for a live one-to-one remote session with a qualified clinician (a "Reset", booked under Book), paid by card through Stripe. It is a real-time person-to-person service between the person and the clinician, so it is not an in-app purchase (3.1.3(d)). The price is shown before booking; the session itself is a video call the clinician arranges by email, outside the app.
+- Access through an employer, club, school, clinic or clinician is enterprise access sold directly to the organisation, which pays for its people (3.1.3(c)). The person enters the organisation's code, is told what the organisation will see, and agrees.
+
+PRIVACY AND AI
+The camera is used only while the person records a check or screening, or an optional video story. The microphone is used only for "Tap to talk" on Home (speech recognition by the iPhone's own speech service; only the text reaches us), the optional spoken check-in and the optional video story. Nothing runs in the background. The iOS app is iPhone-only. The optional AI answers (adults 18+, off by default) are switched on by the person in Me > Assistant after a screen that names Anthropic as the provider and lists what is sent (the question and a few scores; never name, email, photos or videos). Data is not used for tracking or advertising.
+
+CONTACT
+support@humanbalance.ai

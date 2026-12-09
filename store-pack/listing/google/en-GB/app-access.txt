@@ -1,0 +1,6 @@
+Play Console > App content > App access: choose "All or some functionality in my app is restricted", then Add instructions:
+
+Name: Review account
+Username: <REVIEW ACCOUNT EMAIL - filled in by the account owner>
+Password: <REVIEW ACCOUNT PASSWORD - filled in by the account owner>
+Any other information: The account has all three levels open. Measure > Level 1 > Start uses the camera: stand 2-3 metres from the phone until the outline turns green (or tap "Use a photo instead" and choose any full-length photo). Payments: plans are not sold in the app. The only payment is for a live one-to-one remote video session with a qualified clinician (a "Reset", booked under Book), paid by card through Stripe - a real-world professional service consumed outside the app, not digital content. Account deletion: Me > Your data > type DELETE (https://humanbalance-5ttmhq3oja-nw.a.run.app/account-deletion).

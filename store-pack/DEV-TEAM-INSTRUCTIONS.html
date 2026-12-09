@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Balance AI: publishing instructions for the development team</title>
+<style>
+  :root { --ink:#0c1427; --lime:#9cff00; --muted:#5b6478; --line:#dfe3ea; --warn:#8a5a00; --warnbg:#fff6e0; }
+  body { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.55; margin: 0; background: #fff; }
+  header { background: var(--ink); color: #fff; padding: 28px 32px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; color: #c9d1e0; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 32px 64px; }
+  h2 { border-bottom: 3px solid var(--lime); padding-bottom: 4px; margin-top: 40px; }
+  h3 { margin-top: 24px; }
+  code, pre { font-family: Consolas, "SF Mono", monospace; font-size: 13px; background: #f3f5f9; border-radius: 4px; }
+  code { padding: 1px 5px; }
+  pre { padding: 12px 14px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f9; }
+  .note { background: var(--warnbg); border-left: 4px solid #e0a800; padding: 10px 14px; margin: 14px 0; color: #4a3500; }
+  .ok { background: #effbe0; border-left: 4px solid #6cbf00; padding: 10px 14px; margin: 14px 0; }
+  nav ol { columns: 2; font-size: 14px; }
+  .muted { color: var(--muted); }
+  @media print { header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--ink); } header p { color: var(--muted); } a { color: var(--ink); } h2 { page-break-after: avoid; } pre, table { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Human Balance AI: publishing instructions</h1>
+  <p>For the development team publishing the app on the Apple App Store and Google Play. Prepared 8 December 2026 (round r77).</p>
+</header>
+<main>
+
+<nav>
+<h2 style="margin-top:8px">Contents</h2>
+<ol>
+  <li><a href="#what">What the app is and how it is built</a></li>
+  <li><a href="#pack">What is in this pack</a></li>
+  <li><a href="#before">Before you start: accounts and tools</a></li>
+  <li><a href="#ids">Identifiers and versions</a></li>
+  <li><a href="#android">Android: build and publish</a></li>
+  <li><a href="#ios">iOS: build and publish</a></li>
+  <li><a href="#listing">Store listings: where each item goes</a></li>
+  <li><a href="#forms">Privacy, data safety and health forms</a></li>
+  <li><a href="#review">App review notes and the test account</a></li>
+  <li><a href="#risks">Review risks and how the app meets them</a></li>
+  <li><a href="#mymotion">Removing the old "My Motion Business" app</a></li>
+  <li><a href="#after">After launch</a></li>
+  <li><a href="#timing">Realistic timing for 11 December</a></li>
+  <li><a href="#check">Final checklist</a></li>
+</ol>
+</nav>
+
+<h2 id="what">1. What the app is and how it is built</h2>
+<p>Human Balance AI is a posture, balance and movement app. The person stands in front of the phone camera, the app measures posture and balance (on the phone, with Google's MediaPipe pose model), and it gives them a daily set of three exercises, reminders and progress over time.</p>
+<p>The store app is a <strong>Capacitor 8</strong> native shell. Its screens are not bundled. The WebView loads the live platform at <code>https://humanbalance-5ttmhq3oja-nw.a.run.app/mobileapp</code> (<code>server.url</code> in <code>capacitor.config.ts</code>). One web deploy therefore updates the website and both store apps. A native rebuild is only needed when the shell itself changes.</p>
+<p>The shell adds native features the website cannot offer:</p>
+<ul>
+  <li>Local notification reminders (the daily exercise and weekly check reminders, set in Me → Reminders).</li>
+  <li>Haptic feedback.</li>
+  <li>The native share sheet.</li>
+  <li>Outside links open outside the app, in the phone's browser. That includes the Stripe payment page for a Reset: <code>checkout.stripe.com</code> is not in <code>server.allowNavigation</code>, so Capacitor hands it to Safari / Chrome. After paying, the person returns to the app by switching back; the booking shows under Book.</li>
+  <li>Camera permission handling, splash screen and status bar.</li>
+  <li>An offline screen (<code>www/offline.html</code>) when there is no connection.</li>
+</ul>
+<p>This matters for Apple guideline 4.2 (minimum functionality); see <a href="#risks">section 10</a>.</p>
+
+<h2 id="pack">2. What is in this pack</h2>
+<table>
+  <tr><th>Folder / file</th><th>What it is</th></tr>
+  <tr><td><code>DEV-TEAM-INSTRUCTIONS.html</code></td><td>This document.</td></tr>
+  <tr><td><code>mobile/</code></td><td>The native project (no <code>node_modules</code>): <code>capacitor.config.ts</code>, <code>package.json</code> + <code>package-lock.json</code>, <code>android/</code> (Gradle project), <code>ios/</code> (Xcode project, Swift Package Manager, no CocoaPods), <code>resources/</code> (icon and splash sources), <code>www/</code> (offline page).</td></tr>
+  <tr><td><code>listing/</code></td><td>Store text for both stores, ready to paste: app name, subtitle / short description, promotional text, full description, keywords, what's new, categories, URLs. <code>store-listing.html</code> shows it all on one page with character counts.</td></tr>
+  <tr><td><code>graphics/</code></td><td>The 1024 App Store icon, the 512 Play icon, the 1024×500 Play feature graphic, and screenshots: iPhone 6.9" and 6.5", Android phone 9:16. No iPad set: the iOS app is iPhone-only, so on an iPad it runs in iPhone mode.</td></tr>
+  <tr><td><code>forms/</code></td><td>Suggested answers for Apple App Privacy, Google Data safety, the Google Health apps declaration, content ratings, the age rating and export compliance.</td></tr>
+  <tr><td><code>research/</code></td><td>The research on what makes people download health and fitness apps, which the listing follows.</td></tr>
+</table>
+
+<h2 id="before">3. Before you start: accounts and tools</h2>
+<h3>Accounts: use the existing Quintessence Limited developer accounts</h3>
+<ul>
+  <li><strong>Apple:</strong> the existing account, seller <strong>Quintessence Limited</strong> (<a href="https://apps.apple.com/us/developer/quintessence-limited/id1064964567">developer page</a>). It already publishes MyMotion Business, C14Pad, SwipeStory, ISTI and CAFMAI. Human Balance AI is a new app in the same App Store Connect account. The app is free, so the existing agreements cover it.</li>
+  <li><strong>Google Play:</strong> the existing account, developer <strong>Quintessence Limited</strong> (<a href="https://play.google.com/store/apps/dev?id=7267383081635649740">developer page</a>, id 7267383081635649740).
+    <div class="note">Google's "12 testers for 14 days" closed-test rule applies only to <strong>personal</strong> accounts created after 13 November 2023. This account already has five live apps, so it is expected <strong>not</strong> to apply. Play Console says so on the app's dashboard if it does; please check this first. If it does apply, start the closed test the same day, because production cannot open until 14 days later.</div></li>
+  <li><strong>Your role:</strong> your login needs the <em>Admin</em> or <em>App Manager</em> role in App Store Connect, and in Play Console permission to create apps and manage releases and store presence (Admin is simplest). Ask the account holder to add you before you start.</li>
+  <li>Copyright line for both listings: <code>© 2026 Human Balance Limited</code>. The seller shown in the stores will be Quintessence Limited, the account holder.</li>
+</ul>
+<h3>Tools</h3>
+<table>
+  <tr><th>For</th><th>Version</th></tr>
+  <tr><td>Node.js</td><td>22 or newer (the Capacitor 8 CLI refuses older)</td></tr>
+  <tr><td>iOS</td><td>A Mac with <strong>Xcode 26</strong> or newer. Apple requires uploads to be built with the iOS 26 SDK; check the current minimum on Apple's "Upcoming requirements" page on the day.</td></tr>
+  <tr><td>Android</td><td>Android Studio (current stable), JDK 21 (bundled with Android Studio), Android SDK platform 36</td></tr>
+</table>
+
+<h2 id="ids">4. Identifiers and versions</h2>
+<table>
+  <tr><th>Item</th><th>Value</th><th>Where it is set</th></tr>
+  <tr><td>Store name</td><td>App Store: <strong>Human Balance AI</strong>. Google Play: <strong>Human Balance AI: Posture</strong> (brand plus the main search word; plain &quot;Human Balance AI&quot; is the alternative, see <code>listing/</code>)</td><td>App Store Connect / Play Console listing</td></tr>
+  <tr><td>Name under the icon</td><td>Human Balance (fits a home screen without being cut short)</td><td>iOS <code>CFBundleDisplayName</code> in <code>ios/App/App/Info.plist</code>; Android <code>app_name</code> in <code>android/app/src/main/res/values/strings.xml</code>. Change both to "Human Balance AI" if the owner prefers.</td></tr>
+  <tr><td>Bundle ID / application ID</td><td><code>ai.humanbalance.app</code></td><td>Xcode target; <code>android/app/build.gradle</code>. Never uploaded before. <strong>It cannot change after the first upload.</strong> (Path B in section 11 uses MyMotion's IDs instead.)</td></tr>
+  <tr><td>Version</td><td>1.0 (build 1)</td><td>iOS <code>MARKETING_VERSION</code> / <code>CURRENT_PROJECT_VERSION</code>; Android <code>versionName</code> / <code>versionCode</code>. Raise the build number on every upload.</td></tr>
+  <tr><td>Android SDK levels</td><td>min 24, compile 36, target 36</td><td><code>android/variables.gradle</code> (target 36 meets Google's 2026 requirement)</td></tr>
+  <tr><td>iOS minimum</td><td>iOS 15.0</td><td>Xcode target (<code>IPHONEOS_DEPLOYMENT_TARGET</code>)</td></tr>
+  <tr><td>Primary category</td><td>Health &amp; Fitness (both stores)</td><td>Listing</td></tr>
+  <tr><td>Price</td><td>Free. <strong>No in-app purchases</strong> in this version.</td><td>Listing</td></tr>
+</table>
+
+<h2 id="android">5. Android: build and publish</h2>
+<pre>cd mobile
+npm ci
+npx cap sync android
+npx cap open android</pre>
+<ol>
+  <li>In Play Console: <em>All apps &rarr; Create app</em>. App name <strong>Human Balance AI: Posture</strong>, default language English (UK), App, Free, and accept the declarations.</li>
+  <li>In Android Studio let Gradle sync finish. Then <em>Build → Generate Signed App Bundle / APK → Android App Bundle</em>.</li>
+  <li>Create an <strong>upload keystore</strong> the first time. Keep it and its passwords safe and backed up, outside the repository. Use <strong>Play App Signing</strong> (the default), so Google holds the app signing key.</li>
+  <li>Build the <code>release</code> variant and upload <code>app-release.aab</code> to Play Console, testing track first (internal testing is instant).</li>
+  <li>Install from the internal test track on a real phone and walk the checks in <a href="#check">section 14</a>.</li>
+  <li>Fill in <em>App content</em>: privacy policy, app access (the test account), ads (none), content rating, target audience (16-17 and 18+, see the forms), data safety, the <strong>Health apps declaration</strong>, and the account deletion URL. Then the main store listing from <code>listing/</code> and <code>graphics/</code>.</li>
+  <li>Create the production release, or the closed test if the account is a new personal one (<a href="#before">section 3</a>), and send it for review.</li>
+</ol>
+<p class="muted">Permissions declared: INTERNET, CAMERA, RECORD_AUDIO and MODIFY_AUDIO_SETTINGS (only for the optional spoken check-in and a video story with sound), and POST_NOTIFICATIONS for reminders. The camera is not marked as required hardware. <code>SCHEDULE_EXACT_ALARM</code>, which the notifications plugin declares, is removed in the app manifest (<code>tools:node="remove"</code>), because Google Play restricts exact alarms to alarm and calendar apps. Reminders arrive within a few minutes of the chosen time.</p>
+
+<h2 id="ios">6. iOS: build and publish</h2>
+<pre>cd mobile
+npm ci
+npx cap sync ios
+npx cap open ios        # opens ios/App/App.xcodeproj; Xcode resolves the Swift packages</pre>
+<ol>
+  <li>The target is <strong>iPhone-only</strong> (<code>TARGETED_DEVICE_FAMILY = 1</code>): no iPad screenshots are needed. Target <em>App</em> → <em>Signing &amp; Capabilities</em>: choose the Quintessence Limited team and keep "Automatically manage signing". The bundle ID is already <code>ai.humanbalance.app</code>.</li>
+  <li>Already filled in (please do not remove):
+    <ul>
+      <li>the camera, microphone, speech-recognition and photo-library usage texts in <code>Info.plist</code>;</li>
+      <li><code>ITSAppUsesNonExemptEncryption = NO</code> (the app uses only standard HTTPS);</li>
+      <li><code>PrivacyInfo.xcprivacy</code> (no tracking; data collected for app functionality only), already added to the target's resources.</li>
+    </ul>
+  </li>
+  <li>In App Store Connect create the app: name <strong>Human Balance AI</strong>, bundle ID <code>ai.humanbalance.app</code>, SKU e.g. <code>HBAI-001</code>, primary language English (UK).</li>
+  <li>In Xcode, <em>Product → Archive</em>, then in the Organizer <em>Distribute App → App Store Connect</em>. Test via TestFlight on a real iPhone (<a href="#check">section 14</a>).</li>
+  <li>Fill in the listing from <code>listing/</code>, screenshots from <code>graphics/</code>, App Privacy from <code>forms/</code>, the age rating questionnaire, and the review notes (<a href="#review">section 9</a>). Also: <em>Pricing and Availability</em> &rarr; Free, in the territories the owner chooses (all, by default); <em>App Information &rarr; Content Rights</em> from <code>forms/content-rights.txt</code>; export compliance is already answered in Info.plist (<code>forms/export-compliance.txt</code>). &quot;What&#39;s New&quot; is not asked for a first version: keep <code>whats-new.txt</code> for 1.1. Then submit for review.</li>
+</ol>
+<div class="note">No push notifications: the app uses <strong>local</strong> notifications only, so no APNs key, push capability or Firebase file is needed. The push plugin was removed in r77 because nothing used it.</div>
+
+<h2 id="listing">7. Store listings: where each item goes</h2>
+<p>All text is in <code>listing/</code>, with lengths already checked against each store's limits. The usual mapping:</p>
+<table>
+  <tr><th>Apple App Store Connect</th><th>Google Play Console</th></tr>
+  <tr><td>Name (30), Subtitle (30), Promotional text (170), Description (4000), Keywords (100, comma separated, no spaces), What's New, Support URL, Marketing URL, Privacy Policy URL</td><td>App name (30), Short description (80), Full description (4000), App icon 512, Feature graphic 1024×500, Phone screenshots, Contact email, Website, Privacy policy</td></tr>
+</table>
+<h3>Links</h3>
+<table>
+  <tr><th>Link</th><th>Address (live today)</th></tr>
+  <tr><td>Privacy policy</td><td><code>https://humanbalance-5ttmhq3oja-nw.a.run.app/privacy</code></td></tr>
+  <tr><td>Terms</td><td><code>https://humanbalance-5ttmhq3oja-nw.a.run.app/terms</code></td></tr>
+  <tr><td>Support</td><td><code>https://humanbalance-5ttmhq3oja-nw.a.run.app/support</code></td></tr>
+  <tr><td>Account deletion (Google requires this; Apple asks for in-app deletion, which is in Me → Your data)</td><td><code>https://humanbalance-5ttmhq3oja-nw.a.run.app/account-deletion</code></td></tr>
+  <tr><td>Marketing / website</td><td><code>https://humanbalance.ai</code></td></tr>
+  <tr><td>Contact email</td><td>support@humanbalance.ai</td></tr>
+</table>
+<p class="muted">Each link above returned HTTP 200 on 8 December 2026. Once <code>app.humanbalance.ai</code> (or similar) points at the platform, the listing links can switch to it at any time, with no app update.</p>
+
+<h2 id="forms">8. Privacy, data safety and health forms</h2>
+<p>Suggested answers are in <code>forms/</code>. In short:</p>
+<ul>
+  <li><strong>Collected</strong> (the same list as <code>ios/App/App/PrivacyInfo.xcprivacy</code>, which is already in the project): name, email, user ID, health, fitness, sensitive info (body landmark positions), photos and videos, audio (the optional spoken check-in and video story), other user content, other data (date of birth, height), and <strong>purchase history</strong> (the record that a clinician Reset was booked and paid for; the card itself is entered on Stripe&#39;s page and never reaches us). Apple: Purchases &rarr; Purchase History (App Functionality). Google: Financial info &rarr; Purchase history. Exact purposes per type are in <code>forms/apple-app-privacy.txt</code> and <code>forms/google-data-safety.txt</code>.</li>
+  <li><strong>Talk to the assistant (Home):</strong> uses the phone's own speech recognition. The phone turns speech into text and only the text reaches us. This is why <code>NSSpeechRecognitionUsageDescription</code> is in Info.plist.</li>
+  <li><strong>Not:</strong> used for tracking or advertising, no advertising ID, not sold, encrypted in transit.</li>
+  <li><strong>Deletion:</strong> in the app (Me → Your data → Delete my account).</li>
+  <li><strong>Third-party AI (Apple 5.1.2(i)):</strong> the optional assistant sends the question the person types, with a few of their scores, to Anthropic (Claude). It is off unless the person turns it on, never on for under-18s, and the app says so where it is switched on. Declare it in the App Privacy answers and the review notes.</li>
+  <li><strong>Google Health apps declaration:</strong> wellbeing and fitness; <strong>not</strong> a medical device and it does not diagnose. The app shows a safety line and advises seeing a clinician where a result suggests it.</li>
+</ul>
+
+<h2 id="review">9. App review notes and the test account</h2>
+<p>Both stores need a working sign-in for the reviewer. <strong>The owner (Human Balance) must create this account</strong> on the live platform before submitting, with the plan set so every level is open (an admin can give a full free plan for a period: client page → Plan). Put its email and password only into the store forms, never in this pack.</p>
+<p>Apple: paste <code>listing/apple/en-GB/review-notes.txt</code> into <em>App Review Information → Notes</em>, and put the demo account's email and password in that page's sign-in fields, never in the note. Google: <em>App content → App access</em> from <code>listing/google/en-GB/app-access.txt</code>; its Username and Password fields are filled in with the demo account. The note already says that Human Balance AI replaces MyMotion Business.</p>
+
+<h2 id="risks">10. Review risks and how the app meets them</h2>
+<table>
+  <tr><th>Rule</th><th>Risk</th><th>What is in place</th></tr>
+  <tr><td>Apple 4.2 Minimum functionality</td><td>Medium. The app loads its screens from the web.</td><td>Camera measurement on the device, native local reminders, haptics, share sheet, offline screen. The review note points straight at these.</td></tr>
+  <tr><td>Apple 3.1.1 / 3.1.3, Google Play billing</td><td><strong>The main risk.</strong> Home plans are sold on the website (Stripe). Apple's 3.1.3(b) lets an app unlock a plan bought elsewhere only if that plan is <em>also</em> sold as in-app purchase. Apple also names unlock codes in 3.1.1.</td><td>Since r77 a store build shows no prices, no plan buttons and no link to buy elsewhere. Access given by an organisation, club, school or clinician fits Apple 3.1.3(c), enterprise services. The only payment inside the app is a live one-to-one remote session with a clinician (a "Reset", paid by card through Stripe), a real-time person-to-person service under 3.1.3(d). The review note says so. The Reset&#39;s price is shown before booking, as the booking terms promise. Two honest caveats: 3.1.3(c) is written for apps sold only to organisations, and this app also has consumer accounts, so a reviewer may still look at the consumer side under 3.1.3(b); and 3.1.3(f) (free stand-alone companion apps) does not apply because the Reset is sold in the app. <strong>If Apple rejects on 3.1.1 / 3.1.3(b)</strong>, reply that consumer purchase is not offered in the app, and tell us. The lasting fix is in-app purchase for the home plans (StoreKit / Play Billing), a separate piece of work for the owner to decide on.</td></tr>
+  <tr><td>Google Play Payments policy (the Reset)</td><td>Medium.</td><td>Section 3 exempts payments for <em>physical</em> services and does not name remote one-to-one sessions. The Reset is a video call the clinician arranges by email, outside the app (the app has no calling feature), paid through Stripe. <strong>If Google objects</strong>, the fallback for Android is to take the request in the app and send the payment link by email when the time is confirmed (the platform already supports &quot;payment is taken on confirmation&quot;), or to sell the Reset through Play Billing. Tell us and we switch it for Android only.</td></tr>
+  <tr><td>Who publishes the app (Apple 5.1.1(ix), Google developer identity)</td><td>Low to medium.</td><td>The app and its privacy notice are Human Balance Limited&#39;s; the seller is Quintessence Limited. Apple expects apps that offer services in regulated fields such as healthcare to be submitted by the provider; this is a wellbeing app (not a medical device) and the clinicians are independent professionals, so we expect no issue. The privacy notice and the account deletion page name Quintessence Limited as the publisher of the store app. <strong>If a reviewer asks</strong>, explain the relationship (Quintessence publishes for Human Balance), or move the app to a Human Balance Limited account later.</td></tr>
+  <tr><td>Apple 5.1.1(v) account deletion</td><td>Low</td><td>In-app: Me → Your data → Delete account; web page for Google.</td></tr>
+  <tr><td>Apple 1.4.1 / Google Health</td><td>Low to medium</td><td>Listing text and the app make no diagnosis or treatment claims; safety line; "not a medical device".</td></tr>
+  <tr><td>Apple 5.1.2(i) third-party AI</td><td>Low</td><td>Opt-in, off for under-18s, disclosed in the app and the privacy answers.</td></tr>
+  <tr><td>Apple 2.1 completeness</td><td>Low</td><td>The demo account must work, with every level open. Test it from TestFlight before submitting.</td></tr>
+  <tr><td>Name availability</td><td>Unknown</td><td>Apple and Google hold names per store. Apple: if "Human Balance AI" is taken, use "Human Balance AI: Posture". Google: if "Human Balance AI: Posture" is taken, use "Human Balance: Posture Check". Tell the owner either way.</td></tr>
+</table>
+
+<h2 id="mymotion">11. Removing the old "My Motion Business" app (&quot;Mymotion can go&quot;)</h2>
+<p>MyMotion Business is live in both accounts: Google Play package <code>com.mymotion.assessment</code>; App Store app id <code>1632908835</code>, Health &amp; Fitness, version 3.5. Apple guideline 4.3 (spam) objects to two similar apps from the same seller, and MyMotion is a Health &amp; Fitness movement app like Human Balance AI. <strong>So MyMotion must not stay on sale next to Human Balance AI.</strong> There are two ways to do this. Path A is the one this pack is set up for.</p>
+<h3>Path A (recommended, as packed): a new app, MyMotion removed</h3>
+<ol>
+  <li>Create Human Balance AI as a new app, bundle / application ID <code>ai.humanbalance.app</code> (already in the project).</li>
+  <li><strong>On the day you submit Human Balance AI</strong>, remove MyMotion Business from sale:
+    <ul>
+      <li>App Store Connect: MyMotion Business → <em>Pricing and Availability</em> → <em>Remove from sale</em>. This can be undone, and existing installs keep working.</li>
+      <li>Play Console: MyMotion Business → <em>Publishing overview</em> → <em>Unpublish</em>.</li>
+    </ul>
+  </li>
+</ol>
+<h3>Path B (alternative): ship Human Balance AI as an update to the MyMotion listing</h3>
+<p>This keeps MyMotion's existing users (they receive the update) and its ratings. On the other hand, the old bundle ID stays forever and the old reviews carry over. It needs MyMotion's own identifiers and, on Android, MyMotion's upload key, which you hold. Use it only if Human Balance (Rob) asks for it.</p>
+<ol>
+  <li>Android: in <code>android/app/build.gradle</code> set <code>applicationId "com.mymotion.assessment"</code>. Leave <code>namespace</code> as it is. Set <code>versionCode</code> above MyMotion's current one and <code>versionName "4.0"</code>.</li>
+  <li>iOS: in Xcode set the target's bundle identifier to MyMotion's bundle ID (shown in App Store Connect → MyMotion → App Information) and the version to 4.0.</li>
+  <li><code>capacitor.config.ts</code>: set <code>appId</code> to the same value, then run <code>npx cap sync</code>.</li>
+  <li>In both stores, change the listing name to Human Balance AI and replace all listing text, graphics and privacy answers with this pack's.</li>
+</ol>
+<h2 id="after">12. After launch</h2>
+<ol>
+  <li>Send the two store links to Human Balance. The platform shows the store badges on its "Get the app" page once the Cloud Run environment variables <code>APP_STORE_URL</code> and <code>PLAY_STORE_URL</code> are set (one line each in <code>cloudbuild.yaml</code>, then a deploy).</li>
+  <li>Day-to-day content changes need no store release, because the app loads the live platform. A new store build is needed for shell changes (plugins, icons, permissions, name). <strong>Significant new features should also go out with a store update, so Apple reviews them</strong> (Apple guideline 2.5.2: an app may not change its features without review).</li>
+  <li>Reply to reviews within a day or two; ask for a rating only after a success moment (a completed week), not on first open.</li>
+</ol>
+
+<h2 id="timing">13. Realistic timing for 11 December</h2>
+<p>Everything on our side is ready now: the project, the listing, the graphics and the forms. Apple review often takes one to three days and Google review a few days. Neither store gives a date, and a first submission is sometimes asked questions. <strong>Live by 11 December is possible but not guaranteed.</strong> The safest route:</p>
+<ul>
+  <li>Submit both stores on the same day the accounts are ready.</li>
+  <li>Answer reviewer questions the same day.</li>
+  <li>Publish from the existing Quintessence Limited Google account, which already has live apps, so the 14-day test should not apply (check this first, section 3).</li>
+  <li>The website and the in-browser app at <code>/mobileapp</code> are live today and can be shared while review runs.</li>
+</ul>
+
+<h2 id="check">14. Final checklist (test on a real phone before submitting)</h2>
+<ol>
+  <li>The app opens on the sign-in screen (not the offline page) with a connection; with flight mode on it shows "You are offline" and Try again works once reconnected.</li>
+  <li>Sign in with the demo account; Home loads.</li>
+  <li>Measure → Level 1: the camera permission prompt appears with our text; the check completes and shows a result.</li>
+  <li>Exercises: videos play; Done / Could not / This hurts work.</li>
+  <li>Me → Reminders: turning on a reminder asks for notification permission; a test reminder arrives.</li>
+  <li>Me → Your plan: <strong>no prices and no "See the plans" buttons</strong> in the store build. The same on Book for an account that cannot book a Reset, and on Measure, Exercises, Me → Family and every result screen.</li>
+  <li>Book a Reset with a Stripe <strong>test</strong> card (on a test-mode setup) or, on live, stop at the Stripe page: the price is shown before you book, Stripe opens in the phone&#39;s browser, and back in the app the request shows under Book.</li>
+  <li>Turn the phone sideways on a camera screen. If the layout breaks, set Xcode <em>General &rarr; Device Orientation</em> to Portrait only (and <code>android:screenOrientation="portrait"</code> on the activity) before uploading.</li>
+  <li>An outside link (one not on the platform, e.g. a store or social link) opens outside the app, in the phone browser, rather than replacing the app screen.</li>
+  <li>Open the live <code>/privacy</code> and <code>/account-deletion</code> pages: both name Quintessence Limited as the publisher of the store app.</li>
+  <li>Me → Your data: export works; delete shows its confirmation (do not delete the demo account).</li>
+  <li>Icon, name under the icon, and splash screen look right in light and dark mode.</li>
+</ol>
+<div class="ok">Prepared and checked by the Human Balance build team. The native project was generated and checked file by file on Windows (Info.plist and the privacy manifest parse, Android resources are valid XML, the test suite <code>test-r77-store</code> passes). It has <strong>not</strong> been compiled with Xcode or Android Studio here: that build is the first step in sections 5 and 6.</div>
+</main>
+</body>
+</html>

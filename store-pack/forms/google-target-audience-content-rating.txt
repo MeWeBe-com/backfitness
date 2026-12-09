@@ -1,0 +1,27 @@
+GOOGLE PLAY - TARGET AUDIENCE AND CONTENT RATING
+
+TARGET AUDIENCE AND CONTENT (App content > Target audience and content)
+- Target age groups ............ 16-17 and 18 and over   (tick these two only)
+  Why: under-16s cannot register - sign-up refuses them. A child can be added only by a parent or guardian, on the
+  parent's own phone, inside a family plan; the child has no account or login. The app is not designed for children
+  and is not in the Families programme. Do not tick any under-13 or 13-15 group.
+- Could the app unintentionally appeal to children? .. NO (no child-oriented characters, games or marketing)
+- Store listing: no imagery or wording aimed at children.
+
+CONTENT RATING - IARC questionnaire (App content > Content rating)
+- Email for the certificate .... support@humanbalance.ai
+- Category ..................... "All other app types" / Utility, productivity, communication or other (health & fitness
+                                  apps fall here; not a game, not social, not a store)
+- Violence ..................... NO        - Sexuality / nudity .............. NO
+- Language (profanity) ......... NO        - Controlled substances ........... NO
+- Crude humour ................. NO        - Fear / horror ................... NO
+- Gambling or simulated gambling NO
+- Users can interact or exchange content with each other .. NO (no messaging or feeds between users)
+- Shares the user's current physical location with others .. NO
+- Allows users to purchase digital goods ..................... NO (no digital goods are sold; the only payment is for a
+                                                                  live remote session with a clinician, a real-world service)
+- Unrestricted internet / web browser ........................ NO
+- Generative AI: if the questionnaire asks, answer YES - an optional AI assistant gives text answers, adults only,
+  off by default, wellbeing information only, with a rule base that answers urgent and medical questions itself.
+EXPECTED RESULT: Everyone / PEGI 3 / USK 0 / ESRB Everyone (IARC calculates it).
+The exact IARC question wording could not be checked from outside the console: answer the nearest question with the facts above.

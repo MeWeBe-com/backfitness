@@ -1,0 +1,44 @@
+FACTS THESE ANSWERS ARE BASED ON (checked in the platform code, 8 Dec 2026)
+- Accounts: name, email, password, date of birth (sign-up refuses under 16: app/mobileapp/register/page.tsx). Height and the
+  About-you answers (aims, challenges, goals, an optional diary line) are asked in the app.
+- Measurements: posture checks (scores, centimetre offsets, the 33 body points of the 5-second read, an optional photo),
+  Optimise and Master screenings (short videos of the person moving, the body points computed from them, scores, fascia
+  line readings), exercises done / could not / this hurts, a 0-10 pain score, a mood tap.
+- Microphone: only when the person chooses - "Tap to talk" on Home, the optional spoken check-in and the optional video
+  story (Me > Your story). Never in the background (Info.plist NSMicrophoneUsageDescription).
+- Speech recognition (iOS, Home "Tap to talk"): the phone's own speech recognition turns speech into text
+  (NSSpeechRecognitionUsageDescription). The audio goes only to the phone's speech service (Apple), never to our servers;
+  only the resulting text reaches us, as part of the assistant conversation (declared as Other User Content). Where the
+  phone's browser engine has no speech recognition (the Android WebView), the button still shows "Tap to talk"; when tapped
+  it shows "Type below" and the person types instead.
+- iOS build: iPhone only (TARGETED_DEVICE_FAMILY = 1), arm64. Android: phones (tablets may install it, no tablet listing).
+- Camera: only while the person records a check, a screening or a story. Photos: an optional full-length photo can be chosen
+  instead of the camera (system file picker).
+- Assistant: Home keeps the conversation (up to 500 characters a turn; only the topic for under-18s). Optional AI answers:
+  18+, off by default, switched on in Me > Assistant after text naming Anthropic; the question and a few scores are sent,
+  never name, email, photos or videos (src/lib/mobile/ai-rules.ts, assistant-form.tsx; privacy notice section 6).
+- Age: under-16s cannot register (sign-up refuses them). Families: a holder adds up to three people; a child is added only
+  by a parent or guardian, on the parent's own phone, with guardian confirmation - the child has no account or login of
+  their own. Target audience in both stores: 16-17 and 18+.
+- Organisation codes: the person is told what the organisation will see and agrees before joining (privacy section 5).
+- Account deletion: in the app, Me > Your data > type DELETE (data-controls.tsx), and the public page /account-deletion.
+- No advertising, no tracking, no advertising identifier (no IDFA / AAID, no AdSupport or play-services-ads), no analytics or
+  crash-reporting SDKs (none in package.json), no location, no contacts.
+- Privacy manifest: ios/App/App/PrivacyInfo.xcprivacy is ALREADY in the Xcode project (r77). It lists exactly: Name, Email
+  Address, User ID, Health, Fitness, Sensitive Info, Photos or Videos, Audio Data, Other User Content, Other Data Types,
+  Purchase History (the record of a booked and paid clinician Reset) -
+  all linked to the user, none used for tracking, NSPrivacyTracking = false, no tracking domains, plus the UserDefaults
+  required-reason entry. The App Privacy label below matches it one for one.
+- Push notifications: REMOVED from the native shell (r77); reminders are local notifications scheduled on the phone, so no
+  device or push token is collected.
+- Processors: Google Cloud (London) hosting, the email provider, Stripe (card payments for website plans and for the
+  clinician Reset), Anthropic (AI answers only, when switched on: the question and a few scores). Personal data is not sold
+  or shared with advertisers.
+- Payments: plans are not sold in the app and no plan prices are shown (store builds hide them: WebOnly component,
+  Capacitor.isNativePlatform). The ONLY payment in the app is for a live one-to-one remote video session with a qualified
+  clinician (a "Reset", booked under Book; mobileapp/(app)/book/page.tsx), paid by card through Stripe Checkout. Apple:
+  a real-time person-to-person service (3.1.3(d)). Google: the session is held by video call, which the clinician
+  arranges by email outside the app (the app has no calling feature). Google's Payments policy (section 3) exempts
+  physical services and does not name remote one-to-one sessions, so this is a stated risk (instructions section 10).
+  Card details go to Stripe; we never see or store them. Organisation, club, school and clinician access is enterprise
+  access (Apple 3.1.3(c)).

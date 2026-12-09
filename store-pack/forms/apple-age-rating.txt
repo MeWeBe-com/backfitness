@@ -1,0 +1,29 @@
+APPLE - AGE RATING (App Store Connect > App Information > Age Rating; the 2025 questionnaire, ratings 4+ / 9+ / 13+ / 16+ / 18+)
+
+IN-APP CONTROLS
+- Parental Controls ........................ NO
+- Age Assurance ............................ NO  (sign-up asks a date of birth; Apple's examples of age assurance are
+                                               age estimation, ID checks or the Declared Age Range API - none used)
+CAPABILITIES
+- Unrestricted Web Access .................. NO  (the app opens only its own platform; outside links go to the system browser)
+- User-Generated Content ................... NO  (nothing a person records is shown to other users in the app; a shared
+                                               review appears only on the website, by the person's choice)
+- Messaging and Chat ....................... NO  (no person-to-person messaging; the assistant is not a chat with other users)
+- Advertising .............................. NO
+- Shared Location (from Nov 2026) .......... NO
+MATURE THEMES / CONTENT - all NONE
+- Profanity or Crude Humor, Horror/Fear Themes, Alcohol, Tobacco or Drug Use or References, Mature or Suggestive Themes,
+  Cartoon or Fantasy Violence, Realistic Violence, Prolonged Graphic or Sadistic Realistic Violence, Guns or Other Weapons,
+  Sexual Content or Nudity, Graphic Sexual Content and Nudity, Dating and Relationships (from Nov 2026),
+  Simulated Gambling, Gambling, Contests, Loot Boxes ........................................... NONE / NO
+MEDICAL OR WELLNESS
+- Health or Wellness Topics ................ YES  (exercise recommendations and wellbeing information)
+- Medical or Treatment Information ......... NONE (the app gives no diagnosis or guidance on managing a medical condition; it
+                                               refers the person to a clinician or GP. If Apple's reviewer disagrees,
+                                               the next answer is "Infrequent", which gives 13+ and does not affect
+                                               the audience - own accounts are 16+.)
+EXPECTED RESULT: 9+ (Apple calculates it from the answers). Do NOT set "Made for Kids" and do not choose the Kids category.
+Audience: 16-17 and 18+ (under-16s cannot register; a child is added only by a parent on the parent's own phone).
+The age rating describes the content, not the audience, so 9+ is consistent with a 16+ audience.
+Note: the assistant's answers are wellbeing-only and refuse medical topics (ai-rules.ts), which Apple asks developers to
+factor into the frequency answers.

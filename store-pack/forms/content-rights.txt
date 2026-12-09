@@ -1,0 +1,15 @@
+CONTENT RIGHTS
+
+APPLE (App Store Connect > App Information > Content Rights)
+- "Does your app contain, show, or access third-party content?" .... YES
+- "Do you have all necessary rights to that third-party content?" .. YES - to be CONFIRMED by the owner before answering:
+  the exercise animation library includes licensed third-party animations (Animatic and Vital, recorded in the platform's
+  CLAUDE.md, "the licence question went to Rob"). The licence must cover showing them in a mobile app to signed-in users,
+  and store screenshot 02 shows one frame of a library animation, so it must also cover store marketing.
+  The fascia artwork is our own AI-generated imagery; the app's other images and texts are Human Balance's own.
+
+GOOGLE PLAY
+- No separate question; the Developer Programme Policies (intellectual property) apply. Same confirmation as above.
+- Ads: "Does your app contain ads?" .... NO
+- Advertising ID: NO (see google-data-safety.txt)
+- News app: NO.  Government app: NO.  Financial features: NONE.  COVID-19 contact tracing: NO.

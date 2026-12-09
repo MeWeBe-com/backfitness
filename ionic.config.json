@@ -1,7 +1,7 @@
 {
-  "name": "assessmentapp",
+  "name": "Human Balance",
   "integrations": {
     "capacitor": {}
   },
-  "type": "angular"
+  "type": "custom"
 }

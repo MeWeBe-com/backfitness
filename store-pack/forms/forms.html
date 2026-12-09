@@ -1,0 +1,271 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Human Balance AI - store forms (r77)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:960px;margin:24px auto;padding:0 18px;color:#111;line-height:1.45}
+h2{border-bottom:3px solid #9bfe00;padding-bottom:4px;margin-top:34px} pre{white-space:pre-wrap;background:#f5f7fa;border:1px solid #dde3ea;border-radius:6px;padding:12px;font-size:13px}
+.file{font-size:13px;color:#555} .note{background:#fffbe6;border:1px solid #f0d878;padding:10px 12px;border-radius:6px}
+@media print{nav{page-break-after:always} section{page-break-before:always}}</style></head><body>
+<h1>Human Balance AI - console forms, answered</h1>
+<p>Round r77, 8 December 2026. Target audience in both stores: 16-17 and 18+. Every answer comes from what the app does today, checked in the platform code (the first
+section lists the facts and where they were checked). Seller: Quintessence Limited (existing developer accounts). If the app
+changes - a new permission, an SDK, push notifications, ads - these answers must be updated before the next release.</p>
+<p class="note">Three answers need the owner: the review account's email and password (never written here); the confirmation
+that the exercise-animation licences cover the mobile app and the store screenshots (Content rights); and whether the record
+of a booked, paid clinician Reset counts as "Purchases" (Apple) / "Purchase history" (Google) - see the CHECK notes.</p>
+<nav><h2>Contents</h2><ol><li><a href="#facts">Facts the answers are based on</a> <small>(facts.txt)</small></li><li><a href="#apple-app-privacy">Apple App Privacy (privacy &#x27;nutrition label&#x27;)</a> <small>(apple-app-privacy.txt)</small></li><li><a href="#apple-age-rating">Apple age rating (2025 questionnaire)</a> <small>(apple-age-rating.txt)</small></li><li><a href="#google-data-safety">Google Play Data safety</a> <small>(google-data-safety.txt)</small></li><li><a href="#google-health-apps-declaration">Google Play Health apps declaration</a> <small>(google-health-apps-declaration.txt)</small></li><li><a href="#google-target-audience-content-rating">Google Play target audience and content rating (IARC)</a> <small>(google-target-audience-content-rating.txt)</small></li><li><a href="#export-compliance">Export compliance</a> <small>(export-compliance.txt)</small></li><li><a href="#content-rights">Content rights (and other App content answers)</a> <small>(content-rights.txt)</small></li></ol></nav>
+<section id="facts"><h2>Facts the answers are based on</h2><p class="file">file: <code>forms/facts.txt</code></p><pre>FACTS THESE ANSWERS ARE BASED ON (checked in the platform code, 8 Dec 2026)
+- Accounts: name, email, password, date of birth (sign-up refuses under 16: app/mobileapp/register/page.tsx). Height and the
+  About-you answers (aims, challenges, goals, an optional diary line) are asked in the app.
+- Measurements: posture checks (scores, centimetre offsets, the 33 body points of the 5-second read, an optional photo),
+  Optimise and Master screenings (short videos of the person moving, the body points computed from them, scores, fascia
+  line readings), exercises done / could not / this hurts, a 0-10 pain score, a mood tap.
+- Microphone: only when the person chooses - &quot;Tap to talk&quot; on Home, the optional spoken check-in and the optional video
+  story (Me &gt; Your story). Never in the background (Info.plist NSMicrophoneUsageDescription).
+- Speech recognition (iOS, Home &quot;Tap to talk&quot;): the phone&#x27;s own speech recognition turns speech into text
+  (NSSpeechRecognitionUsageDescription). The audio goes only to the phone&#x27;s speech service (Apple), never to our servers;
+  only the resulting text reaches us, as part of the assistant conversation (declared as Other User Content). Where the
+  phone&#x27;s browser engine has no speech recognition (the Android WebView), the button still shows &quot;Tap to talk&quot;; when tapped
+  it shows &quot;Type below&quot; and the person types instead.
+- iOS build: iPhone only (TARGETED_DEVICE_FAMILY = 1), arm64. Android: phones (tablets may install it, no tablet listing).
+- Camera: only while the person records a check, a screening or a story. Photos: an optional full-length photo can be chosen
+  instead of the camera (system file picker).
+- Assistant: Home keeps the conversation (up to 500 characters a turn; only the topic for under-18s). Optional AI answers:
+  18+, off by default, switched on in Me &gt; Assistant after text naming Anthropic; the question and a few scores are sent,
+  never name, email, photos or videos (src/lib/mobile/ai-rules.ts, assistant-form.tsx; privacy notice section 6).
+- Age: under-16s cannot register (sign-up refuses them). Families: a holder adds up to three people; a child is added only
+  by a parent or guardian, on the parent&#x27;s own phone, with guardian confirmation - the child has no account or login of
+  their own. Target audience in both stores: 16-17 and 18+.
+- Organisation codes: the person is told what the organisation will see and agrees before joining (privacy section 5).
+- Account deletion: in the app, Me &gt; Your data &gt; type DELETE (data-controls.tsx), and the public page /account-deletion.
+- No advertising, no tracking, no advertising identifier (no IDFA / AAID, no AdSupport or play-services-ads), no analytics or
+  crash-reporting SDKs (none in package.json), no location, no contacts.
+- Privacy manifest: ios/App/App/PrivacyInfo.xcprivacy is ALREADY in the Xcode project (r77). It lists exactly: Name, Email
+  Address, User ID, Health, Fitness, Sensitive Info, Photos or Videos, Audio Data, Other User Content, Other Data Types,
+  Purchase History (the record of a booked and paid clinician Reset) -
+  all linked to the user, none used for tracking, NSPrivacyTracking = false, no tracking domains, plus the UserDefaults
+  required-reason entry. The App Privacy label below matches it one for one.
+- Push notifications: REMOVED from the native shell (r77); reminders are local notifications scheduled on the phone, so no
+  device or push token is collected.
+- Processors: Google Cloud (London) hosting, the email provider, Stripe (card payments for website plans and for the
+  clinician Reset), Anthropic (AI answers only, when switched on: the question and a few scores). Personal data is not sold
+  or shared with advertisers.
+- Payments: plans are not sold in the app and no plan prices are shown (store builds hide them: WebOnly component,
+  Capacitor.isNativePlatform). The ONLY payment in the app is for a live one-to-one remote video session with a qualified
+  clinician (a &quot;Reset&quot;, booked under Book; mobileapp/(app)/book/page.tsx), paid by card through Stripe Checkout. Apple:
+  a real-time person-to-person service (3.1.3(d)). Google: the session is held by video call, which the clinician
+  arranges by email outside the app (the app has no calling feature). Google&#x27;s Payments policy (section 3) exempts
+  physical services and does not name remote one-to-one sessions, so this is a stated risk (instructions section 10).
+  Card details go to Stripe; we never see or store them. Organisation, club, school and clinician access is enterprise
+  access (Apple 3.1.3(c)).</pre></section><section id="apple-app-privacy"><h2>Apple App Privacy (privacy &#x27;nutrition label&#x27;)</h2><p class="file">file: <code>forms/apple-app-privacy.txt</code></p><pre>APPLE - APP PRIVACY (App Store Connect &gt; your app &gt; App Privacy)
+
+Do you or your third-party partners collect data from this app?  YES
+
+Data types to select, and for each: Purposes / Linked to the user? / Used for tracking?
+Tick exactly these eleven types - the same eleven as the privacy manifest already in the Xcode project
+(ios/App/App/PrivacyInfo.xcprivacy). Do not add Customer Support or any other type.
+
+CONTACT INFO
+- Name ........................ App Functionality | Linked: YES | Tracking: NO
+- Email Address ............... App Functionality | Linked: YES | Tracking: NO
+
+HEALTH &amp; FITNESS
+- Health ...................... App Functionality, Product Personalization | Linked: YES | Tracking: NO
+    (pain score 0-10, mood, challenges and goals, first-visit consultation answers)
+- Fitness ..................... App Functionality, Product Personalization, Analytics | Linked: YES | Tracking: NO
+    (posture and movement measurements, scores, fascia line readings, exercises done)
+    Analytics: the privacy notice says measurements are used to improve the measurement and, without identifiers,
+    for population norms.
+
+SENSITIVE INFO (recommended, cautious)
+- Sensitive Info .............. App Functionality | Linked: YES | Tracking: NO
+    (body landmark positions computed from the person&#x27;s video - can be read as biometric data; Apple lists
+    &quot;biometric data&quot; under Sensitive Info)
+
+PURCHASES
+- Purchase History ............ App Functionality | Linked: YES | Tracking: NO
+    (the record that a clinician Reset was booked and paid for; the card is entered on Stripe&#x27;s page)
+
+USER CONTENT
+- Photos or Videos ............ App Functionality | Linked: YES | Tracking: NO
+    (screening videos, the optional posture photo, the optional video story)
+- Audio Data .................. App Functionality | Linked: YES | Tracking: NO
+    (the optional spoken check-in and the sound of the optional video story)
+    Home &quot;Tap to talk&quot; is NOT a source of audio data for us: the audio goes only to the iPhone&#x27;s own speech
+    recognition service and our servers receive only the text.
+- Other User Content .......... App Functionality | Linked: YES | Tracking: NO
+    (conversations with the assistant on Home - typed, or spoken and turned into text by the phone - the About-you
+    diary line, story text)
+
+IDENTIFIERS
+- User ID ..................... App Functionality | Linked: YES | Tracking: NO   (the account id)
+- Device ID ................... NOT collected (no push token since r77; no advertising identifier / IDFA, no App
+                                Tracking Transparency prompt needed)
+
+OTHER DATA
+- Other Data Types ............ App Functionality | Linked: YES | Tracking: NO   (date of birth, height)
+
+NOT COLLECTED (leave unticked)
+Financial Info (Reset card payments are entered on Stripe&#x27;s page; we never see card details), Location, Contacts,
+Browsing History, Search History, Usage Data, Diagnostics, Customer Support (support email is outside the app), Device ID, Physical Address, Phone
+Number, Other Contact Info, Emails or Text Messages, Gameplay Content, Advertising Data, Other Usage Data, Crash Data,
+Performance Data, Other Diagnostic Data, Environment Scanning, Hands, Head, Credit Info, Payment Info.
+
+Third-party AI (guideline 5.1.2(i)): the AI answers send the question and a few scores to Anthropic as our service provider,
+only after the person switches them on in Me &gt; Assistant (the switch names Anthropic and lists what is sent). The data types
+above already cover it (Health, Fitness, Other User Content). Anthropic does not use it to train models (privacy section 6).
+
+PURCHASES - TICKED (decided 8 Dec): Purchases &gt; Purchase History, for the record that a person booked and paid for a
+clinician Reset (the payment is made on Stripe&#x27;s page; no card details reach us). App Functionality, Linked, no
+tracking. PrivacyInfo.xcprivacy declares the matching NSPrivacyCollectedDataTypePurchaseHistory.
+
+TRACKING: NO. The app does not link its data with other companies&#x27; data for advertising, and shares nothing with data brokers.
+
+Privacy manifest: ios/App/App/PrivacyInfo.xcprivacy is ALREADY in the Xcode project - nothing to add. It declares
+NSPrivacyTracking = false, no tracking domains, the eleven data types above (same purposes, all linked, none tracking) and the
+UserDefaults required-reason entry. Optional check before upload: Xcode &gt; Product &gt; Archive &gt; right-click the archive &gt;
+Generate Privacy Report, and confirm it shows the same eleven types.</pre></section><section id="apple-age-rating"><h2>Apple age rating (2025 questionnaire)</h2><p class="file">file: <code>forms/apple-age-rating.txt</code></p><pre>APPLE - AGE RATING (App Store Connect &gt; App Information &gt; Age Rating; the 2025 questionnaire, ratings 4+ / 9+ / 13+ / 16+ / 18+)
+
+IN-APP CONTROLS
+- Parental Controls ........................ NO
+- Age Assurance ............................ NO  (sign-up asks a date of birth; Apple&#x27;s examples of age assurance are
+                                               age estimation, ID checks or the Declared Age Range API - none used)
+CAPABILITIES
+- Unrestricted Web Access .................. NO  (the app opens only its own platform; outside links go to the system browser)
+- User-Generated Content ................... NO  (nothing a person records is shown to other users in the app; a shared
+                                               review appears only on the website, by the person&#x27;s choice)
+- Messaging and Chat ....................... NO  (no person-to-person messaging; the assistant is not a chat with other users)
+- Advertising .............................. NO
+- Shared Location (from Nov 2026) .......... NO
+MATURE THEMES / CONTENT - all NONE
+- Profanity or Crude Humor, Horror/Fear Themes, Alcohol, Tobacco or Drug Use or References, Mature or Suggestive Themes,
+  Cartoon or Fantasy Violence, Realistic Violence, Prolonged Graphic or Sadistic Realistic Violence, Guns or Other Weapons,
+  Sexual Content or Nudity, Graphic Sexual Content and Nudity, Dating and Relationships (from Nov 2026),
+  Simulated Gambling, Gambling, Contests, Loot Boxes ........................................... NONE / NO
+MEDICAL OR WELLNESS
+- Health or Wellness Topics ................ YES  (exercise recommendations and wellbeing information)
+- Medical or Treatment Information ......... NONE (the app gives no diagnosis or guidance on managing a medical condition; it
+                                               refers the person to a clinician or GP. If Apple&#x27;s reviewer disagrees,
+                                               the next answer is &quot;Infrequent&quot;, which gives 13+ and does not affect
+                                               the audience - own accounts are 16+.)
+EXPECTED RESULT: 9+ (Apple calculates it from the answers). Do NOT set &quot;Made for Kids&quot; and do not choose the Kids category.
+Audience: 16-17 and 18+ (under-16s cannot register; a child is added only by a parent on the parent&#x27;s own phone).
+The age rating describes the content, not the audience, so 9+ is consistent with a 16+ audience.
+Note: the assistant&#x27;s answers are wellbeing-only and refuse medical topics (ai-rules.ts), which Apple asks developers to
+factor into the frequency answers.</pre></section><section id="google-data-safety"><h2>Google Play Data safety</h2><p class="file">file: <code>forms/google-data-safety.txt</code></p><pre>GOOGLE PLAY - DATA SAFETY (Play Console &gt; App content &gt; Data safety)
+
+DATA COLLECTION AND SECURITY
+- Does your app collect or share any of the required user data types? ........ YES
+- Is all of the user data collected by your app encrypted in transit? ........ YES (HTTPS only; cleartext off)
+- Which of the following methods of account creation does your app support? .. Username/email and password (in the app and on the website)
+- Delete account URL ........................................................ https://humanbalance-5ttmhq3oja-nw.a.run.app/account-deletion
+- Do you provide a way for users to request that some or all of their data is deleted, without deleting the account? .. YES
+  (screening videos can be deleted from a report; assistant conversations by email to support@humanbalance.ai - privacy
+  sections 6a and 10)
+
+DATA TYPES (Collected = YES, Shared = NO for every type below. Service providers acting on our behalf - Google Cloud,
+the email provider, Anthropic for opt-in AI answers - are not &quot;sharing&quot; under Google&#x27;s definition, and an organisation
+the person chooses to join sees their data only after an explicit in-app disclosure and agreement.)
+For each: Processed ephemerally? NO | Required or optional? | Purposes
+
+These are the same data as the Apple label and the iOS privacy manifest (Name, Email, User ID, Health, Fitness,
+Sensitive Info, Photos/Videos, Audio, Other User Content, Other data, Purchase history) in Google&#x27;s categories. Google has no &quot;Sensitive
+info&quot; type: the body points computed from videos are declared under Fitness info. Nothing for customer support is declared.
+
+PERSONAL INFO
+- Name ................. Required | App functionality, Account management
+- Email address ........ Required | App functionality, Account management
+- User IDs ............. Required | App functionality, Account management
+- Other info ........... Required | App functionality   (date of birth, height)
+HEALTH AND FITNESS
+- Health info .......... Optional | App functionality, Personalization   (pain score, mood, challenges, consultation answers)
+- Fitness info ......... Required | App functionality, Personalization, Analytics   (posture and movement measurements,
+                          the body points computed from them, scores, fascia line readings, exercises done)
+PHOTOS AND VIDEOS
+- Photos ............... Optional | App functionality   (optional posture photo)
+- Videos ............... Optional | App functionality   (screening recordings for Levels 2-3, the optional video story)
+AUDIO
+- Voice or sound recordings .. Optional | App functionality   (spoken check-in, video story sound)
+APP ACTIVITY
+- Other user-generated content .. Optional | App functionality   (assistant conversations on Home, About-you diary line, story text)
+  Home talk: where the phone&#x27;s browser engine has no speech recognition (the Android WebView) the person types instead -
+  the button shows &quot;Tap to talk&quot; and, when tapped, &quot;Type below&quot;. No audio is sent from it.
+
+FINANCIAL INFO
+- Purchase history ..... Optional | App functionality   (the record of a booked and paid clinician Reset)
+  Card details are entered on Stripe&#x27;s page and are not collected by us: leave card / bank account numbers unticked.
+
+NOT COLLECTED: Location, Financial info other than purchase history (card details are entered on Stripe&#x27;s page), Messages, Contacts,
+Calendar, Files and docs, Web browsing, App info and performance (no crash or diagnostics SDK), Device or other IDs
+(no push token since r77; no advertising ID).
+
+Data used for: no advertising or marketing, no fraud-prevention profiling, no selling.
+
+ADVERTISING ID (Play Console &gt; App content &gt; Advertising ID)
+- Does your app use advertising ID? .... NO
+  (no ads or analytics SDKs; the manifest does not declare com.google.android.gms.permission.AD_ID. If a library ever
+  merges that permission into the built manifest, remove it with tools:node=&quot;remove&quot; or change this answer.)</pre></section><section id="google-health-apps-declaration"><h2>Google Play Health apps declaration</h2><p class="file">file: <code>forms/google-health-apps-declaration.txt</code></p><pre>GOOGLE PLAY - HEALTH APPS DECLARATION (Play Console &gt; App content &gt; Health apps)
+
+Does your app have health features?  YES
+Tick (the nearest options Play Console shows; wording may differ slightly):
+- Activity and fitness ............. YES  (posture and movement checks, exercise programmes, progress tracking)
+- Health and wellbeing / stress .... optional - tick only if the console&#x27;s definition fits the assistant&#x27;s wellbeing talk
+- Medical device ................... NO   (the app is not a medical device and makes no diagnosis)
+- Health research, clinical, medication, period tracking, nutrition, sleep ...... NO
+- Health Connect ................... NOT used (no Health Connect permissions)
+
+Required disclaimer in the full description - present, word for word:
+&quot;not a medical device and does not diagnose, treat, cure, or prevent any medical condition&quot;, plus the reminder to talk to
+a healthcare professional.
+Sensor disclosure: the description says the app uses the phone&#x27;s camera.
+Account type: Google says health apps should be published from an ORGANISATION account. The Quintessence Limited
+developer account (id 7267383081635649740) should be checked in Play Console &gt; Settings &gt; Developer account: if it is a
+personal account created after 13 Nov 2023, the 12-tester / 14-day closed test applies before production.</pre></section><section id="google-target-audience-content-rating"><h2>Google Play target audience and content rating (IARC)</h2><p class="file">file: <code>forms/google-target-audience-content-rating.txt</code></p><pre>GOOGLE PLAY - TARGET AUDIENCE AND CONTENT RATING
+
+TARGET AUDIENCE AND CONTENT (App content &gt; Target audience and content)
+- Target age groups ............ 16-17 and 18 and over   (tick these two only)
+  Why: under-16s cannot register - sign-up refuses them. A child can be added only by a parent or guardian, on the
+  parent&#x27;s own phone, inside a family plan; the child has no account or login. The app is not designed for children
+  and is not in the Families programme. Do not tick any under-13 or 13-15 group.
+- Could the app unintentionally appeal to children? .. NO (no child-oriented characters, games or marketing)
+- Store listing: no imagery or wording aimed at children.
+
+CONTENT RATING - IARC questionnaire (App content &gt; Content rating)
+- Email for the certificate .... support@humanbalance.ai
+- Category ..................... &quot;All other app types&quot; / Utility, productivity, communication or other (health &amp; fitness
+                                  apps fall here; not a game, not social, not a store)
+- Violence ..................... NO        - Sexuality / nudity .............. NO
+- Language (profanity) ......... NO        - Controlled substances ........... NO
+- Crude humour ................. NO        - Fear / horror ................... NO
+- Gambling or simulated gambling NO
+- Users can interact or exchange content with each other .. NO (no messaging or feeds between users)
+- Shares the user&#x27;s current physical location with others .. NO
+- Allows users to purchase digital goods ..................... NO (no digital goods are sold; the only payment is for a
+                                                                  live remote session with a clinician, a real-world service)
+- Unrestricted internet / web browser ........................ NO
+- Generative AI: if the questionnaire asks, answer YES - an optional AI assistant gives text answers, adults only,
+  off by default, wellbeing information only, with a rule base that answers urgent and medical questions itself.
+EXPECTED RESULT: Everyone / PEGI 3 / USK 0 / ESRB Everyone (IARC calculates it).
+The exact IARC question wording could not be checked from outside the console: answer the nearest question with the facts above.</pre></section><section id="export-compliance"><h2>Export compliance</h2><p class="file">file: <code>forms/export-compliance.txt</code></p><pre>EXPORT COMPLIANCE (both stores)
+
+APPLE
+- Info.plist: ITSAppUsesNonExemptEncryption = NO  (add it so the question is not asked on every upload)
+- If App Store Connect asks: the app uses only the encryption built into the operating system (HTTPS / TLS through the
+  WebView and URLSession). Answer the algorithm question with &quot;None of the algorithms mentioned above&quot; - standard
+  encryption accessed through Apple&#x27;s operating system, which is exempt. No export documentation is needed.
+- France: no separate declaration needed for an app that uses only exempt encryption.
+
+GOOGLE PLAY
+- No separate form. Play Console&#x27;s distribution terms cover export rules; the app uses only standard HTTPS.</pre></section><section id="content-rights"><h2>Content rights (and other App content answers)</h2><p class="file">file: <code>forms/content-rights.txt</code></p><pre>CONTENT RIGHTS
+
+APPLE (App Store Connect &gt; App Information &gt; Content Rights)
+- &quot;Does your app contain, show, or access third-party content?&quot; .... YES
+- &quot;Do you have all necessary rights to that third-party content?&quot; .. YES - to be CONFIRMED by the owner before answering:
+  the exercise animation library includes licensed third-party animations (Animatic and Vital, recorded in the platform&#x27;s
+  CLAUDE.md, &quot;the licence question went to Rob&quot;). The licence must cover showing them in a mobile app to signed-in users,
+  and store screenshot 02 shows one frame of a library animation, so it must also cover store marketing.
+  The fascia artwork is our own AI-generated imagery; the app&#x27;s other images and texts are Human Balance&#x27;s own.
+
+GOOGLE PLAY
+- No separate question; the Developer Programme Policies (intellectual property) apply. Same confirmation as above.
+- Ads: &quot;Does your app contain ads?&quot; .... NO
+- Advertising ID: NO (see google-data-safety.txt)
+- News app: NO.  Government app: NO.  Financial features: NONE.  COVID-19 contact tracing: NO.</pre></section></body></html>

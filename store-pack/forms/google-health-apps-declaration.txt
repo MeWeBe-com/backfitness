@@ -1,0 +1,17 @@
+GOOGLE PLAY - HEALTH APPS DECLARATION (Play Console > App content > Health apps)
+
+Does your app have health features?  YES
+Tick (the nearest options Play Console shows; wording may differ slightly):
+- Activity and fitness ............. YES  (posture and movement checks, exercise programmes, progress tracking)
+- Health and wellbeing / stress .... optional - tick only if the console's definition fits the assistant's wellbeing talk
+- Medical device ................... NO   (the app is not a medical device and makes no diagnosis)
+- Health research, clinical, medication, period tracking, nutrition, sleep ...... NO
+- Health Connect ................... NOT used (no Health Connect permissions)
+
+Required disclaimer in the full description - present, word for word:
+"not a medical device and does not diagnose, treat, cure, or prevent any medical condition", plus the reminder to talk to
+a healthcare professional.
+Sensor disclosure: the description says the app uses the phone's camera.
+Account type: Google says health apps should be published from an ORGANISATION account. The Quintessence Limited
+developer account (id 7267383081635649740) should be checked in Play Console > Settings > Developer account: if it is a
+personal account created after 13 Nov 2023, the 12-tester / 14-day closed test applies before production.

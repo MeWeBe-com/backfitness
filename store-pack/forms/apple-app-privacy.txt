@@ -1,0 +1,68 @@
+APPLE - APP PRIVACY (App Store Connect > your app > App Privacy)
+
+Do you or your third-party partners collect data from this app?  YES
+
+Data types to select, and for each: Purposes / Linked to the user? / Used for tracking?
+Tick exactly these eleven types - the same eleven as the privacy manifest already in the Xcode project
+(ios/App/App/PrivacyInfo.xcprivacy). Do not add Customer Support or any other type.
+
+CONTACT INFO
+- Name ........................ App Functionality | Linked: YES | Tracking: NO
+- Email Address ............... App Functionality | Linked: YES | Tracking: NO
+
+HEALTH & FITNESS
+- Health ...................... App Functionality, Product Personalization | Linked: YES | Tracking: NO
+    (pain score 0-10, mood, challenges and goals, first-visit consultation answers)
+- Fitness ..................... App Functionality, Product Personalization, Analytics | Linked: YES | Tracking: NO
+    (posture and movement measurements, scores, fascia line readings, exercises done)
+    Analytics: the privacy notice says measurements are used to improve the measurement and, without identifiers,
+    for population norms.
+
+SENSITIVE INFO (recommended, cautious)
+- Sensitive Info .............. App Functionality | Linked: YES | Tracking: NO
+    (body landmark positions computed from the person's video - can be read as biometric data; Apple lists
+    "biometric data" under Sensitive Info)
+
+PURCHASES
+- Purchase History ............ App Functionality | Linked: YES | Tracking: NO
+    (the record that a clinician Reset was booked and paid for; the card is entered on Stripe's page)
+
+USER CONTENT
+- Photos or Videos ............ App Functionality | Linked: YES | Tracking: NO
+    (screening videos, the optional posture photo, the optional video story)
+- Audio Data .................. App Functionality | Linked: YES | Tracking: NO
+    (the optional spoken check-in and the sound of the optional video story)
+    Home "Tap to talk" is NOT a source of audio data for us: the audio goes only to the iPhone's own speech
+    recognition service and our servers receive only the text.
+- Other User Content .......... App Functionality | Linked: YES | Tracking: NO
+    (conversations with the assistant on Home - typed, or spoken and turned into text by the phone - the About-you
+    diary line, story text)
+
+IDENTIFIERS
+- User ID ..................... App Functionality | Linked: YES | Tracking: NO   (the account id)
+- Device ID ................... NOT collected (no push token since r77; no advertising identifier / IDFA, no App
+                                Tracking Transparency prompt needed)
+
+OTHER DATA
+- Other Data Types ............ App Functionality | Linked: YES | Tracking: NO   (date of birth, height)
+
+NOT COLLECTED (leave unticked)
+Financial Info (Reset card payments are entered on Stripe's page; we never see card details), Location, Contacts,
+Browsing History, Search History, Usage Data, Diagnostics, Customer Support (support email is outside the app), Device ID, Physical Address, Phone
+Number, Other Contact Info, Emails or Text Messages, Gameplay Content, Advertising Data, Other Usage Data, Crash Data,
+Performance Data, Other Diagnostic Data, Environment Scanning, Hands, Head, Credit Info, Payment Info.
+
+Third-party AI (guideline 5.1.2(i)): the AI answers send the question and a few scores to Anthropic as our service provider,
+only after the person switches them on in Me > Assistant (the switch names Anthropic and lists what is sent). The data types
+above already cover it (Health, Fitness, Other User Content). Anthropic does not use it to train models (privacy section 6).
+
+PURCHASES - TICKED (decided 8 Dec): Purchases > Purchase History, for the record that a person booked and paid for a
+clinician Reset (the payment is made on Stripe's page; no card details reach us). App Functionality, Linked, no
+tracking. PrivacyInfo.xcprivacy declares the matching NSPrivacyCollectedDataTypePurchaseHistory.
+
+TRACKING: NO. The app does not link its data with other companies' data for advertising, and shares nothing with data brokers.
+
+Privacy manifest: ios/App/App/PrivacyInfo.xcprivacy is ALREADY in the Xcode project - nothing to add. It declares
+NSPrivacyTracking = false, no tracking domains, the eleven data types above (same purposes, all linked, none tracking) and the
+UserDefaults required-reason entry. Optional check before upload: Xcode > Product > Archive > right-click the archive >
+Generate Privacy Report, and confirm it shows the same eleven types.

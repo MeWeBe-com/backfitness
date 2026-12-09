@@ -1,0 +1,11 @@
+EXPORT COMPLIANCE (both stores)
+
+APPLE
+- Info.plist: ITSAppUsesNonExemptEncryption = NO  (add it so the question is not asked on every upload)
+- If App Store Connect asks: the app uses only the encryption built into the operating system (HTTPS / TLS through the
+  WebView and URLSession). Answer the algorithm question with "None of the algorithms mentioned above" - standard
+  encryption accessed through Apple's operating system, which is exempt. No export documentation is needed.
+- France: no separate declaration needed for an app that uses only exempt encryption.
+
+GOOGLE PLAY
+- No separate form. Play Console's distribution terms cover export rules; the app uses only standard HTTPS.
